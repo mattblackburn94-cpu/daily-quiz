@@ -1,4 +1,4 @@
-// Looks up images (Wikipedia) and 30s audio previews (Apple Music, then Deezer) for each question.
+// Looks up images (Wikipedia) and 30s audio previews (Apple Music) for each question.
 const UA = "DailyQuizGenerator/1.0 (quiz generator script)";
 
 // Mixes the answer in with the wrong answers. The order depends only on the seed and the option text,
@@ -122,7 +122,8 @@ export async function enrichMusic(items, count, onFail = () => {}) {
     if (out.length >= count) break;
     let temporary = false;
     let found = null;
-    for (const source of [applePreview, deezerPreview]) {
+    // Apple only: Deezer's preview links expire within minutes, which broke songs for players
+    for (const source of [applePreview]) {
       try {
         found = await source(item);
       } catch (err) {

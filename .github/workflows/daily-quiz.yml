@@ -39,8 +39,10 @@ jobs:
           git add public/quizzes generator/*.json
           git diff --cached --quiet || git commit -m "Quiz for $(TZ=Europe/London date +%F)"
           git push
+      - name: Build site with version stamps
+        run: node generator/build-site.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
-        with: { path: public }
+        with: { path: _site }
       - id: deploy
         uses: actions/deploy-pages@v4

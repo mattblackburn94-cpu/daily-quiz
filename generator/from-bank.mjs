@@ -9,7 +9,7 @@ import { writeQuiz, readJson, today, ROOT, QUIZ_DIR } from "./store.mjs";
 const BANK = path.join(ROOT, "bank");
 const USED_FILE = path.join(ROOT, "generator", "bank-used.json");
 const PLAN = { easy: 3, medium: 4, hard: 3, picture: 5, music: 5 };
-const SPARES = 6; // extra candidates in case a picture or song can't be found
+const SPARES = 8; // extra candidates in case a picture or song can't be found
 
 async function readLines(file) {
   const text = await fs.readFile(path.join(BANK, file), "utf8");

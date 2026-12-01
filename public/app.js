@@ -2,7 +2,7 @@ import { initAccounts, accountsEnabled, signedIn, onAccountChange, openAccountDi
 
 const CLIP_STEPS = [2, 5, 10, 30]; // seconds of audio unlocked at each step
 const MUSIC_POINTS = [3, 2, 1, 1];
-const PICTURE_POINTS = { blurred: 2, revealed: 1 };
+const PICTURE_POINTS = 2; // per correct picture
 // Each round is a Tube line
 const LINES = {
   general: { name: "General Knowledge line", colour: "var(--central)" },
@@ -27,12 +27,12 @@ let quiz, state;
 
 async function loadQuiz() {
   const wanted = new URLSearchParams(location.search).get("date") ?? londonToday();
-  let res = await fetch(`quizzes/${wanted}.json`);
+  let res = await fetch(`quizzes/${wanted}.json`, { cache: "no-cache" });
   if (!res.ok) {
     // Today's not generated yet (or a bad date): fall back to the latest available quiz
-    const index = await fetch("quizzes/index.json").then((r) => (r.ok ? r.json() : null));
+    const index = await fetch("quizzes/index.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null));
     if (!index?.latest) throw new Error("No quizzes available yet");
-    res = await fetch(`quizzes/${index.latest}.json`);
+    res = await fetch(`quizzes/${index.latest}.json`, { cache: "no-cache" });
   }
   return res.json();
 }
@@ -41,7 +41,7 @@ function save() { store.set(`quiz:${quiz.date}`, state); }
 const line = (r) => LINES[quiz.rounds[r].id] ?? LINES.general;
 
 function maxPoints(q) {
-  return q.type === "music" ? MUSIC_POINTS[0] : q.type === "picture" ? PICTURE_POINTS.blurred : 1;
+  return q.type === "music" ? MUSIC_POINTS[0] : q.type === "picture" ? PICTURE_POINTS : 1;
 }
 
 function stopAudio() { clearTimeout(stopTimer); audio.pause(); }
@@ -204,7 +204,7 @@ function renderRoundIntro(round) {
   const r = state.round;
   const blurb = {
     general: "Ten questions, a point each. Easy to start, tougher as you go.",
-    picture: "Name what's in the picture. Answer while it's blurred for 2 points, or reveal it for 1.",
+    picture: "Five pictures, 2 points each. Name what you can see.",
     music: "Hear 2 seconds of a song. Need more? Each extra listen costs a point (3, 2, 1).",
   }[round.id];
   $screen.innerHTML = `
@@ -246,11 +246,9 @@ function renderQuestion(round, q) {
 
   let media = "";
   if (q.type === "picture") {
-    const blurred = stage === 0 && !done;
     media = `
-      <div class="frame"><img class="picture" id="pic" src="${esc(q.image)}" alt="Mystery picture" style="filter:${blurred ? "blur(18px)" : "none"}"></div>
-      ${done ? `<p class="credit muted">${q.creditUrl ? `<a href="${esc(q.creditUrl)}" target="_blank" rel="noopener">${esc(q.credit)}</a>` : esc(q.credit ?? "")}</p>` : ""}
-      ${!done && stage === 0 ? `<button class="secondary" id="reveal">Reveal picture (worth 1 point)</button>` : ""}`;
+      <div class="frame"><img class="picture" id="pic" src="${esc(q.image)}" alt="Mystery picture"></div>
+      ${done ? `<p class="credit muted">${q.creditUrl ? `<a href="${esc(q.creditUrl)}" target="_blank" rel="noopener">${esc(q.credit)}</a>` : esc(q.credit ?? "")}</p>` : ""}`;
   } else if (q.type === "music") {
     const secs = done ? CLIP_STEPS.at(-1) : CLIP_STEPS[stage];
     media = `
@@ -288,7 +286,6 @@ function renderQuestion(round, q) {
 
   $screen.querySelectorAll(".opt").forEach((b) => (b.onclick = () => answer(q, key, Number(b.dataset.i))));
   const on = (id, fn) => { const el = document.getElementById(id); if (el) el.onclick = fn; };
-  on("reveal", () => { state.stage[key] = 1; save(); render(); });
   on("more", () => { state.stage[key] = stage + 1; save(); render(); play(q, CLIP_STEPS[stage + 1]); });
   on("play", () => play(q, done ? CLIP_STEPS.at(-1) : CLIP_STEPS[stage]));
   on("next", next);
@@ -340,7 +337,7 @@ function answer(q, key, choice) {
   const stage = state.stage[key] ?? 0;
   let points = 0;
   if (choice === q.answerIndex) {
-    points = q.type === "music" ? MUSIC_POINTS[stage] : q.type === "picture" ? (stage ? PICTURE_POINTS.revealed : PICTURE_POINTS.blurred) : 1;
+    points = q.type === "music" ? MUSIC_POINTS[stage] : q.type === "picture" ? PICTURE_POINTS : 1;
   }
   state.answers[key] = { choice, text: q.options[choice], points };
   save();
