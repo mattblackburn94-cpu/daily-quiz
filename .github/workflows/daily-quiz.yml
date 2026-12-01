@@ -1,6 +1,8 @@
 name: Daily quiz
 
 on:
+  push:
+    branches: [main] # redeploy the site whenever the code changes
   schedule:
     - cron: "17 0 * * *" # just after midnight UK (GMT); 01:17 BST in summer
   workflow_dispatch:
