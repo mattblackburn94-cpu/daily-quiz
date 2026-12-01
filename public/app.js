@@ -3,15 +3,21 @@ import { initAccounts, accountsEnabled, signedIn, onAccountChange, openAccountDi
 const CLIP_STEPS = [2, 5, 10, 30]; // seconds of audio unlocked at each step
 const MUSIC_POINTS = [3, 2, 1, 1];
 const PICTURE_POINTS = { blurred: 2, revealed: 1 };
+// Each round is a Tube line
+const LINES = {
+  general: { name: "General Knowledge line", colour: "var(--central)" },
+  picture: { name: "Picture line", colour: "var(--piccadilly)" },
+  music: { name: "Song line", colour: "var(--elizabeth)" },
+};
 
 const $screen = document.getElementById("screen");
 const $dateLine = document.getElementById("date-line");
+const $toolbar = document.getElementById("toolbar");
 const audio = new Audio();
-let stopTimer;
+let stopTimer, countdownTimer;
 
 const londonToday = () => new Date().toLocaleDateString("en-CA", { timeZone: "Europe/London" });
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-
 const store = {
   get(key) { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } },
   set(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch {} },
@@ -32,6 +38,7 @@ async function loadQuiz() {
 }
 
 function save() { store.set(`quiz:${quiz.date}`, state); }
+const line = (r) => LINES[quiz.rounds[r].id] ?? LINES.general;
 
 function maxPoints(q) {
   return q.type === "music" ? MUSIC_POINTS[0] : q.type === "picture" ? PICTURE_POINTS.blurred : 1;
@@ -39,28 +46,166 @@ function maxPoints(q) {
 
 function stopAudio() { clearTimeout(stopTimer); audio.pause(); }
 
+/* ---------- Scoring, joker and history ---------- */
+
+// Joker: double or nothing on one round. Score at least half the round's points to double them.
+function roundScore(r) {
+  const round = quiz.rounds[r];
+  const raw = round.questions.reduce((s, _, i) => s + (state.answers[`${r}:${i}`]?.points ?? 0), 0);
+  const max = round.questions.reduce((s, q) => s + maxPoints(q), 0);
+  const joker = state.joker === r;
+  const won = joker && raw >= max / 2;
+  return { raw, max, joker, won, got: joker ? (won ? raw * 2 : 0) : raw };
+}
+
+function totals() {
+  const rounds = quiz.rounds.map((_, r) => roundScore(r));
+  const got = rounds.reduce((s, x) => s + x.got, 0);
+  const max = rounds.reduce((s, x) => s + x.max, 0);
+  return { rounds, got, max };
+}
+
+const history = () => store.get("history") ?? {};
+
+function recordResult() {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(quiz.date)) return; // the sample quiz doesn't count
+  const h = history();
+  if (h[quiz.date]) return; // first finished attempt counts
+  const { got, max, rounds } = totals();
+  h[quiz.date] = { score: got, max, joker: state.joker ?? null, jokerWon: state.joker != null ? rounds[state.joker].won : null };
+  store.set("history", h);
+}
+
+function dayBefore(date) {
+  const d = new Date(date + "T12:00:00Z");
+  d.setUTCDate(d.getUTCDate() - 1);
+  return d.toISOString().slice(0, 10);
+}
+
+function streaks() {
+  const h = history();
+  const dates = Object.keys(h).sort();
+  let best = 0, run = 0, prev = null;
+  for (const d of dates) {
+    run = prev && dayBefore(d) === prev ? run + 1 : 1;
+    best = Math.max(best, run);
+    prev = d;
+  }
+  // The current streak survives until the end of today, so count back from today or yesterday
+  let day = h[londonToday()] ? londonToday() : dayBefore(londonToday());
+  let current = 0;
+  while (h[day]) { current++; day = dayBefore(day); }
+  return { current, best };
+}
+
+/* ---------- Header toolbar ---------- */
+
+function renderToolbar() {
+  const { current } = streaks();
+  $toolbar.innerHTML = `
+    <span class="streak" title="Days in a row">${current > 0 ? `<b>${current}</b> day streak` : "Start a streak today"}</span>
+    <button class="chip" id="open-stats">Your stats</button>`;
+  document.getElementById("open-stats").onclick = openStats;
+}
+
+function openStats() {
+  const h = history();
+  const games = Object.values(h);
+  const { current, best } = streaks();
+  const pcts = games.map((g) => Math.round((g.score / g.max) * 100));
+  const avg = pcts.length ? Math.round(pcts.reduce((a, b) => a + b, 0) / pcts.length) : 0;
+  const top = pcts.length ? Math.max(...pcts) : 0;
+  const jokers = games.filter((g) => g.joker != null);
+  const jokerWins = jokers.filter((g) => g.jokerWon).length;
+  // Score distribution in 20% bands (scores above 100% thanks to the joker go in the top band)
+  const bands = ["0–19%", "20–39%", "40–59%", "60–79%", "80%+"];
+  const counts = bands.map((_, i) => pcts.filter((p) => Math.min(4, Math.floor(p / 20)) === i).length);
+  const biggest = Math.max(1, ...counts);
+
+  let dialog = document.getElementById("stats-dialog");
+  if (!dialog) { dialog = document.createElement("dialog"); dialog.id = "stats-dialog"; document.body.appendChild(dialog); }
+  dialog.innerHTML = `
+    <div class="stats">
+      <h2>Your journey so far</h2>
+      <div class="stat-grid">
+        <div><b>${games.length}</b><span>Played</span></div>
+        <div><b>${avg}%</b><span>Average</span></div>
+        <div><b>${current}</b><span>Streak</span></div>
+        <div><b>${best}</b><span>Best streak</span></div>
+      </div>
+      <h3>Scores</h3>
+      ${games.length ? `<div class="bars">${bands.map((b, i) => `
+        <div class="bar-row"><span>${b}</span><div class="bar-track"><div class="bar-fill" style="width:${(counts[i] / biggest) * 100}%"></div></div><b>${counts[i]}</b></div>`).join("")}</div>`
+        : `<p class="muted">Finish today's quiz to start your stats.</p>`}
+      <p class="muted">Best score: ${top}%. Joker: ${jokers.length ? `won ${jokerWins} of ${jokers.length}` : "not played yet"}.</p>
+      <p class="muted small">Stats are saved on this device.</p>
+      <button class="primary" id="close-stats">Close</button>
+    </div>`;
+  dialog.querySelector("#close-stats").onclick = () => dialog.close();
+  dialog.showModal();
+}
+
+/* ---------- Screens ---------- */
+
 function render() {
   stopAudio();
+  clearInterval(countdownTimer);
+  renderToolbar();
   if (state.round >= quiz.rounds.length) return renderResults();
   const round = quiz.rounds[state.round];
   if (state.q === -1) return renderRoundIntro(round);
   renderQuestion(round, round.questions[state.q]);
 }
 
+function lineBadge(r) {
+  const l = line(r);
+  return `<span class="line-badge" style="--line:${l.colour}">${esc(l.name)}</span>`;
+}
+
 function renderRoundIntro(round) {
+  const r = state.round;
   const blurb = {
     general: "Ten questions, a point each. Easy to start, tougher as you go.",
     picture: "Name what's in the picture. Answer while it's blurred for 2 points, or reveal it for 1.",
-    music: "Hear the first 2 seconds. Need more? Each extra listen costs a point (3, 2, 1).",
+    music: "Hear 2 seconds of a song. Need more? Each extra listen costs a point (3, 2, 1).",
   }[round.id];
+  const jokerFree = state.joker == null;
+  const lastChance = r === quiz.rounds.length - 1;
   $screen.innerHTML = `
-    <div class="card round-intro">
-      <p class="category">Round ${state.round + 1} of ${quiz.rounds.length}</p>
+    <div class="card round-intro" style="--line:${line(r).colour}">
+      <p class="eyebrow">Round ${r + 1} of ${quiz.rounds.length}</p>
+      ${lineBadge(r)}
       <h2>${esc(round.name)}</h2>
       <p>${blurb}</p>
+      ${jokerFree ? `
+        <label class="joker-toggle" for="joker">
+          <input type="checkbox" id="joker">
+          <span><strong>Play your joker on this round?</strong>
+          Double or nothing: score at least half this round's points and they're doubled. Score less and this round scores nothing. One joker per quiz${lastChance ? ", and this is the last round" : ""}.</span>
+        </label>` : state.joker != null ? `<p class="muted small">Joker played on round ${state.joker + 1}.</p>` : ""}
       <button class="primary" id="go">Start round</button>
     </div>`;
-  document.getElementById("go").onclick = () => { state.q = 0; save(); render(); };
+  document.getElementById("go").onclick = () => {
+    if (document.getElementById("joker")?.checked) state.joker = r;
+    state.q = 0;
+    save();
+    render();
+  };
+}
+
+function stations(r, done) {
+  const total = quiz.rounds[r].questions.length;
+  const passed = state.q + (done ? 1 : 0);
+  const dots = Array.from({ length: total }, (_, i) => {
+    const left = total === 1 ? 50 : (i / (total - 1)) * 100;
+    const cls = i < passed ? "on" : i === state.q ? "here" : "";
+    return `<span class="${cls}" style="left:${left}%"></span>`;
+  }).join("");
+  return `
+    <div class="tube-line" style="--line:${line(r).colour}" role="img" aria-label="Question ${state.q + 1} of ${total}">
+      <div class="track" style="--done:${(Math.max(0, passed - 1) / Math.max(1, total - 1)) * 100}%"></div>${dots}
+    </div>
+    <div class="stops"><span>${esc(quiz.rounds[r].name)}</span><span>Stop ${state.q + 1} of ${total}</span></div>`;
 }
 
 function renderQuestion(round, q) {
@@ -73,26 +218,29 @@ function renderQuestion(round, q) {
   if (q.type === "picture") {
     const blurred = stage === 0 && !done;
     media = `
-      <img class="picture" id="pic" src="${esc(q.image)}" alt="Mystery picture" style="filter:${blurred ? "blur(18px)" : "none"}">
+      <div class="frame"><img class="picture" id="pic" src="${esc(q.image)}" alt="Mystery picture" style="filter:${blurred ? "blur(18px)" : "none"}"></div>
       ${done ? `<p class="credit muted">${q.creditUrl ? `<a href="${esc(q.creditUrl)}" target="_blank" rel="noopener">${esc(q.credit)}</a>` : esc(q.credit ?? "")}</p>` : ""}
-      ${!done && stage === 0 ? `<button id="reveal">Reveal picture (worth 1 point)</button>` : ""}`;
+      ${!done && stage === 0 ? `<button class="secondary" id="reveal">Reveal picture (worth 1 point)</button>` : ""}`;
   } else if (q.type === "music") {
     const secs = done ? CLIP_STEPS.at(-1) : CLIP_STEPS[stage];
     media = `
       <div class="player">
-        <div class="clip-steps">${CLIP_STEPS.map((_, i) => `<span class="${i <= (done ? CLIP_STEPS.length - 1 : stage) ? "on" : ""}"></span>`).join("")}</div>
+        <div class="clip-steps" aria-label="Clip length">${CLIP_STEPS.map((s, i) => `<span class="${i <= (done ? CLIP_STEPS.length - 1 : stage) ? "on" : ""}">${s}s</span>`).join("")}</div>
         <div class="player-row">
-          <button id="play">▶ Play ${secs}s</button>
-          ${!done && stage < CLIP_STEPS.length - 1 ? `<button id="more">More (+${CLIP_STEPS[stage + 1] - secs}s, −1 pt)</button>` : ""}
+          <button class="secondary" id="play">▶ Play ${secs}s</button>
+          ${!done && stage < CLIP_STEPS.length - 1 ? `<button class="secondary" id="more">Longer clip (−1 pt)</button>` : ""}
         </div>
       </div>`;
   }
 
+  const isLast = state.q + 1 >= total;
   $screen.innerHTML = `
-    <div class="progress"><span>${esc(round.name)}</span><span>${state.q + 1} / ${total}</span></div>
-    <div class="bar"><div style="width:${((state.q + (done ? 1 : 0)) / total) * 100}%"></div></div>
-    <div class="card">
-      ${q.category ? `<div class="category">${esc(q.category)}</div>` : ""}
+    ${stations(state.round, done)}
+    <div class="card" style="--line:${line(state.round).colour}">
+      <div class="q-head">
+        ${q.category ? `<span class="category">${esc(q.category)}</span>` : `<span></span>`}
+        ${state.joker === state.round ? `<span class="joker-pill">Joker</span>` : ""}
+      </div>
       ${done && q.cover ? `<img class="cover" src="${esc(q.cover)}" alt="">` : ""}
       <div class="question">${esc(q.question)}</div>
       ${media}
@@ -103,9 +251,9 @@ function renderQuestion(round, q) {
         }).join("")}
       </div>
       ${done ? `
-        <div class="fact"><strong>${done.points > 0 ? `Correct! +${done.points}` : "Not quite."}</strong>
+        <div class="fact"><strong>${done.points > 0 ? `Correct, +${done.points}` : "Not quite."}</strong>
           ${q.year ? ` (${q.year})` : ""} ${esc(q.fact ?? "")}</div>
-        <button class="primary" id="next">${state.q + 1 < total ? "Next question" : state.round + 1 < quiz.rounds.length ? "Next round" : "See results"}</button>` : ""}
+        <button class="primary" id="next">${!isLast ? "Next stop" : state.round + 1 < quiz.rounds.length ? "Change for the next line" : "End of the line: see results"}</button>` : ""}
     </div>`;
 
   $screen.querySelectorAll(".opt").forEach((b) => (b.onclick = () => answer(q, key, Number(b.dataset.i))));
@@ -113,6 +261,7 @@ function renderQuestion(round, q) {
   on("reveal", () => { state.stage[key] = 1; save(); render(); });
   on("more", () => { state.stage[key] = stage + 1; save(); render(); play(q, CLIP_STEPS[stage + 1]); });
   on("play", () => play(q, done ? CLIP_STEPS.at(-1) : CLIP_STEPS[stage]));
+  on("next", next);
 
   const pic = document.getElementById("pic");
   if (pic) pic.onerror = () => {
@@ -120,7 +269,6 @@ function renderQuestion(round, q) {
     else pic.insertAdjacentHTML("afterend", `<p class="notice">This picture didn't load. Try refreshing the page.</p>`);
   };
   if (q.type === "music") prepareAudio(q);
-  on("next", next);
 }
 
 // Deezer preview links expire after about 15 minutes, so fetch a fresh one when the song comes up.
@@ -173,43 +321,63 @@ function next() {
   const round = quiz.rounds[state.round];
   if (state.q + 1 < round.questions.length) state.q++;
   else { state.round++; state.q = -1; }
+  if (state.round >= quiz.rounds.length) recordResult();
   save();
   render();
 }
 
-function roundScore(r) {
-  const round = quiz.rounds[r];
-  const got = round.questions.reduce((s, _, i) => s + (state.answers[`${r}:${i}`]?.points ?? 0), 0);
-  const max = round.questions.reduce((s, q) => s + maxPoints(q), 0);
-  return { got, max };
+/* ---------- Results ---------- */
+
+// Time until the next quiz at midnight UK time
+function untilMidnightUK() {
+  const now = new Date();
+  const parts = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "numeric", minute: "numeric", second: "numeric", hourCycle: "h23" })
+    .formatToParts(now).map((p) => [p.type, Number(p.value)]));
+  const secs = 86400 - (parts.hour * 3600 + parts.minute * 60 + parts.second);
+  return { h: Math.floor(secs / 3600), m: Math.floor((secs % 3600) / 60), s: secs % 60 };
+}
+
+function renderCountdown() {
+  const el = document.getElementById("countdown");
+  if (!el) return clearInterval(countdownTimer);
+  const { h, m, s } = untilMidnightUK();
+  el.textContent = `${h}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
 }
 
 function renderResults() {
-  const scores = quiz.rounds.map((_, r) => roundScore(r));
-  const got = scores.reduce((s, x) => s + x.got, 0);
-  const max = scores.reduce((s, x) => s + x.max, 0);
-  const emoji = { 0: "⬛", 1: "🟨", 2: "🟩", 3: "🟩" };
+  recordResult();
+  const { rounds, got, max } = totals();
+  const { current } = streaks();
   const grid = quiz.rounds
     .map((round, r) => round.questions.map((q, i) => {
       const p = state.answers[`${r}:${i}`]?.points ?? 0;
-      return p === 0 ? "🟥" : p === maxPoints(q) ? "🟩" : emoji[1];
-    }).join(""))
+      return p === 0 ? "🟥" : p === maxPoints(q) ? "🟩" : "🟨";
+    }).join("") + (rounds[r].joker ? (rounds[r].won ? " 🃏✅" : " 🃏❌") : ""))
     .join("\n");
-  const share = `The Daily Quiz ${quiz.date}\n${got}/${max}\n${grid}`;
+  const shortDate = new Date(quiz.date + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  const link = location.origin + location.pathname;
+  const share = [`The Daily Quiz · ${shortDate}`, `${got}/${max}${current > 1 ? ` · 🔥 ${current}-day streak` : ""}`, grid, link].join("\n");
 
   $screen.innerHTML = `
-    <div class="card">
-      <p class="category">Final score</p>
-      <div class="score-big">${got} / ${max}</div>
+    <div class="card results">
+      <p class="eyebrow">End of the line</p>
+      <div class="score-big">${got}<small> / ${max}</small></div>
       <ul class="round-scores">
-        ${quiz.rounds.map((round, r) => `<li><span>${esc(round.name)}</span><strong>${scores[r].got} / ${scores[r].max}</strong></li>`).join("")}
+        ${quiz.rounds.map((round, r) => {
+          const x = rounds[r];
+          const jokerNote = x.joker ? `<span class="joker-pill ${x.won ? "won" : "lost"}">${x.won ? "Joker ×2" : "Joker lost"}</span>` : "";
+          return `<li style="--line:${line(r).colour}"><span class="dot"></span><span class="name">${esc(round.name)} ${jokerNote}</span><strong>${x.got} / ${x.max}</strong></li>`;
+        }).join("")}
       </ul>
       <div class="grid">${grid}</div>
       <div class="rank" id="rank" ${accountsEnabled() ? "" : "hidden"}></div>
+      <div class="streak-box">${current > 0 ? `<b>${current}</b> day streak. Come back tomorrow to keep it going.` : ""}</div>
+      <div class="next-quiz">Next quiz in <span id="countdown"></span></div>
       <button class="primary" id="share">Share result</button>
-      <p class="muted" style="text-align:center">New quiz every day at midnight (UK time).</p>
     </div>`;
-  showRank(got, max, scores);
+  renderCountdown();
+  countdownTimer = setInterval(renderCountdown, 1000);
+  showRank(got, max, rounds);
   document.getElementById("share").onclick = async () => {
     const btn = document.getElementById("share");
     try { await navigator.share({ text: share }); return; } catch (e) { if (e?.name === "AbortError") return; }
@@ -218,19 +386,21 @@ function renderResults() {
   };
 }
 
-async function showRank(got, max, scores) {
+async function showRank(got, max, rounds) {
   const box = document.getElementById("rank");
   if (!box || !accountsEnabled()) return;
   if (!signedIn()) {
     box.innerHTML = `<p>See how you rank against everyone else who played today.</p>
-      <button id="rank-signup">Create a free account</button>`;
+      <button class="secondary" id="rank-signup">Create a free account</button>`;
     document.getElementById("rank-signup").onclick = () => openAccountDialog("signup");
     return;
   }
   box.innerHTML = `<p class="muted">Saving your score…</p>`;
   try {
-    const rounds = quiz.rounds.map((r, i) => ({ id: r.id, score: scores[i].got, max: scores[i].max }));
-    const rank = await submitScore(quiz.date, got, max, rounds);
+    // With the joker, a score can exceed the base maximum by that round's points
+    const ceiling = max + (state.joker != null ? rounds[state.joker].max : 0);
+    const detail = quiz.rounds.map((r, i) => ({ id: r.id, score: rounds[i].got, max: rounds[i].max, joker: rounds[i].joker }));
+    const rank = await submitScore(quiz.date, got, ceiling, detail);
     box.innerHTML = describeRank(rank, got);
   } catch (err) {
     box.innerHTML = `<p class="notice">Couldn't save your score: ${esc(err.message)}</p>`;
@@ -244,9 +414,9 @@ try {
   await initAccounts().catch((err) => console.error("Accounts unavailable", err));
   quiz = await loadQuiz();
   $dateLine.textContent = new Date(quiz.date + "T12:00:00").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) + (quiz.theme ? ` · ${quiz.theme}` : "");
-  state = store.get(`quiz:${quiz.date}`) ?? { round: 0, q: -1, answers: {}, stage: {} };
+  state = store.get(`quiz:${quiz.date}`) ?? { round: 0, q: -1, answers: {}, stage: {}, joker: null };
   render();
 } catch (err) {
-  $screen.innerHTML = `<div class="card"><p>Sorry, today's quiz isn't ready yet. Please try again shortly.</p></div>`;
+  $screen.innerHTML = `<div class="card"><p>Today's quiz isn't ready yet. Try again in a few minutes.</p></div>`;
   console.error(err);
 }

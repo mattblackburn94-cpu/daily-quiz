@@ -2,15 +2,23 @@
 <html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1014" media="(prefers-color-scheme: dark)">
   <title>The Daily Quiz</title>
+  <meta name="description" content="A daily British quiz: general knowledge, a picture round and guess the song.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600;700;800&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main id="app">
     <header class="masthead">
-      <h1>The Daily Quiz</h1>
-      <p id="date-line" class="muted"></p>
+      <div class="roundel" aria-hidden="true"><span>THE DAILY QUIZ</span></div>
+      <h1 class="visually-hidden">The Daily Quiz</h1>
+      <p id="date-line" class="date-line"></p>
+      <div id="toolbar" class="toolbar"></div>
       <div id="account-bar" class="account-bar"></div>
     </header>
     <section id="screen" aria-live="polite"><p class="muted">Loading today's quiz…</p></section>

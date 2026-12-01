@@ -6,7 +6,13 @@ A UK-leaning daily quiz in three rounds:
 2. **Picture Round**: 5 images, starting blurred (2 pts blurred, 1 pt after revealing)
 3. **Guess the Song**: 5 songs, heard in growing clips of 2s → 5s → 10s → 30s (3 / 2 / 1 pts)
 
-Everyone gets the same quiz each day. Progress is saved in the browser, and the results screen has a shareable emoji grid.
+Everyone gets the same quiz each day. Each round is styled as a London Underground line, and each question is a stop.
+
+Also included, all saved on the player's device:
+- **Joker:** before any round, a player can play their joker, once per quiz and only if they want to. It's double or nothing: score at least half the round's points and they're doubled; score less and the round scores zero.
+- **Streaks and stats:** a daily streak, plus games played, average and best scores, and a score chart.
+- **Countdown** to the next quiz at midnight UK time.
+- **Share:** score, streak, emoji grid and a link.
 
 ## How it works
 
