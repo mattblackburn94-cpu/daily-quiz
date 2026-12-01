@@ -24,7 +24,12 @@
     "music:Duffy|Mercy": "2026-12-01",
     "music:The Stone Roses|I Wanna Be Adored": "2026-12-01",
     "music:The 1975|Somebody Else": "2026-12-01",
-    "music:Queen|Bohemian Rhapsody": "2026-12-01"
+    "music:Queen|Bohemian Rhapsody": "2026-12-01",
+    "music:Amy Winehouse|Back to Black": "2026-12-01",
+    "music:Girls Aloud|The Promise": "2026-12-01",
+    "music:The Police|Roxanne": "2026-12-01",
+    "music:Muse|Supermassive Black Hole": "2026-12-01",
+    "music:The Police|Message in a Bottle": "2026-12-01"
   },
   "broken": [
     "music:Muse|Starlight"
