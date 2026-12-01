@@ -1,12 +1,15 @@
 // Looks up images (Wikipedia) and 30s audio previews (Apple Music, then Deezer) for each question.
 const UA = "DailyQuizGenerator/1.0 (quiz generator script)";
 
-export function shuffleOptions(answer, distractors) {
-  const options = [answer, ...distractors.slice(0, 3)];
-  for (let i = options.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [options[i], options[j]] = [options[j], options[i]];
-  }
+// Mixes the answer in with the wrong answers. The order depends only on the seed and the option text,
+// so rebuilding a day's quiz gives the same order and players' saved progress still lines up.
+export function shuffleOptions(answer, distractors, seed = "") {
+  const hash = (text) => {
+    let h = 2166136261;
+    for (const c of text) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+    return h >>> 0;
+  };
+  const options = [answer, ...distractors.slice(0, 3)].sort((a, b) => hash(`${seed}|${a}`) - hash(`${seed}|${b}`));
   return { options, answerIndex: options.indexOf(answer) };
 }
 
@@ -82,7 +85,7 @@ export async function enrichPictures(items, count, onFail = () => {}) {
         credit: `Image: Wikipedia — ${page.title}`,
         creditUrl: page.content_urls?.desktop?.page,
         fact: item.fact || firstSentence(page.extract),
-        ...shuffleOptions(item.answer, item.distractors),
+        ...shuffleOptions(item.answer, item.distractors, `${item.seed ?? ""}|${item.key ?? item.answer}`),
       });
     } catch (err) {
       // Network problems and rate limits are retried another day; real "not found" results are remembered
@@ -141,7 +144,7 @@ export async function enrichMusic(items, count, onFail = () => {}) {
       ...found,
       year: item.year,
       fact: item.fact,
-      ...shuffleOptions(label(item), item.distractors.map(label)),
+      ...shuffleOptions(label(item), item.distractors.map(label), `${item.seed ?? ""}|${item.key ?? label(item)}`),
     });
   }
   return out;

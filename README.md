@@ -85,6 +85,11 @@ Limits to know about:
 - The answers are in each day's quiz file, so a determined player could cheat. The rankings are for fun, not prizes.
 - Storing emails makes you responsible for them under UK GDPR. Add a short privacy notice before inviting the public.
 
+## Testing tips
+
+- Add `?reset` to the quiz address to restart today's quiz. Stats and streaks are kept, and only the first finished attempt counts towards them.
+- Rebuilding a day's quiz keeps each question's options in the same order. Saved answers are matched by their text, so a player's progress survives a rebuild. If a question is replaced, that question is cleared so it can be answered again.
+
 ## Known limitations
 
 - **"Intro" clips aren't always the intro.** Free preview APIs (Deezer, Apple) give a 30-second excerpt that is often taken from the middle of the track. Playing true intros needs a licensed full-track source, such as the Spotify Web Playback SDK, which requires each player to log in with Spotify Premium.

@@ -342,7 +342,7 @@ function answer(q, key, choice) {
   if (choice === q.answerIndex) {
     points = q.type === "music" ? MUSIC_POINTS[stage] : q.type === "picture" ? (stage ? PICTURE_POINTS.revealed : PICTURE_POINTS.blurred) : 1;
   }
-  state.answers[key] = { choice, points };
+  state.answers[key] = { choice, text: q.options[choice], points };
   save();
   render();
 }
@@ -437,6 +437,26 @@ async function showRank(got, max, rounds) {
   }
 }
 
+// If the day's quiz was rebuilt, match saved answers to the options by their text.
+// An answer whose option no longer exists (the question changed) is cleared so it can be answered again.
+function realignAnswers() {
+  for (const [key, ans] of Object.entries(state.answers)) {
+    const [r, i] = key.split(":").map(Number);
+    const q = quiz.rounds[r]?.questions[i];
+    if (!q) { delete state.answers[key]; continue; }
+    if (!ans.text) continue; // saved before answer text was recorded
+    const idx = q.options.indexOf(ans.text);
+    if (idx === -1) delete state.answers[key];
+    else ans.choice = idx;
+  }
+  // Don't leave the player past a question that now needs answering
+  if (state.round < quiz.rounds.length && state.q > -1) {
+    const round = quiz.rounds[state.round];
+    const firstOpen = round.questions.findIndex((_, i) => !state.answers[`${state.round}:${i}`]);
+    if (firstOpen !== -1 && firstOpen < state.q) state.q = firstOpen;
+  }
+}
+
 // Re-draw when someone signs in or out, e.g. so the results screen shows their ranking
 onAccountChange(() => { if (quiz && state) render(); });
 
@@ -444,7 +464,15 @@ try {
   await initAccounts().catch((err) => console.error("Accounts unavailable", err));
   quiz = await loadQuiz();
   $dateLine.textContent = new Date(quiz.date + "T12:00:00").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) + (quiz.theme ? ` · ${quiz.theme}` : "");
+  // Testing: add ?reset to the address to restart today's quiz. Stats and streaks are kept.
+  const params = new URLSearchParams(location.search);
+  if (params.has("reset")) {
+    try { localStorage.removeItem(`quiz:${quiz.date}`); } catch {}
+    params.delete("reset");
+    window.history.replaceState(null, "", location.pathname + (params.size ? `?${params}` : "") + location.hash);
+  }
   state = store.get(`quiz:${quiz.date}`) ?? { round: 0, q: -1, answers: {}, stage: {}, joker: null, jokerDecided: false };
+  realignAnswers();
   render();
 } catch (err) {
   $screen.innerHTML = `<div class="card"><p>Today's quiz isn't ready yet. Try again in a few minutes.</p></div>`;

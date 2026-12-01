@@ -103,6 +103,7 @@ export async function buildFromBank(date, bank, used) {
   }
   const pictureItems = picCandidates.map((p) => ({
     ...p,
+    seed: date,
     prompt: PICTURE_PROMPTS[p.group] ?? (p.group.startsWith("person") ? "Who is this?" : "What is this?"),
     distractors: shuffle(bank.pictures.filter((o) => o.group === p.group && o.answer !== p.answer), rand)
       .slice(0, 3)
@@ -119,7 +120,7 @@ export async function buildFromBank(date, bank, used) {
       others = bank.music.filter((o) => o.artist !== s.artist && Math.abs(o.year - s.year) <= window);
       window += 5;
     }
-    return { ...s, distractors: shuffle(others, rand).slice(0, 3), fact: "" };
+    return { ...s, seed: date, distractors: shuffle(others, rand).slice(0, 3), fact: "" };
   });
 
   const failed = [];
@@ -135,7 +136,7 @@ export async function buildFromBank(date, bank, used) {
       {
         id: "general",
         name: "General Knowledge",
-        questions: general.map((q) => ({ type: "text", key: q.key, question: q.question, category: q.category, fact: q.fact, ...shuffleOptions(q.answer, q.distractors) })),
+        questions: general.map((q) => ({ type: "text", key: q.key, question: q.question, category: q.category, fact: q.fact, ...shuffleOptions(q.answer, q.distractors, `${date}|${q.key}`) })),
       },
       { id: "picture", name: "Picture Round", questions: pictures },
       { id: "music", name: "Guess the Song", questions: music },

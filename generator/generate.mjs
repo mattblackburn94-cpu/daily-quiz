@@ -110,7 +110,7 @@ export async function buildQuiz(raw, date) {
           question: q.question,
           category: q.category,
           fact: q.fact,
-          ...shuffleOptions(q.answer, q.distractors),
+          ...shuffleOptions(q.answer, q.distractors, `${date}|${q.question}`),
         })),
       },
       { id: "picture", name: "Picture Round", questions: pictures },
