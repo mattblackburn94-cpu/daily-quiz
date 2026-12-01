@@ -1,0 +1,39 @@
+name: Daily quiz
+
+on:
+  schedule:
+    - cron: "17 0 * * *" # just after midnight UK (GMT); 01:17 BST in summer
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency: { group: daily-quiz, cancel-in-progress: false }
+
+jobs:
+  generate-and-deploy:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.deploy.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Generate today's quiz
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: npm run generate
+      - name: Commit quiz
+        run: |
+          git config user.name "daily-quiz-bot"
+          git config user.email "daily-quiz-bot@users.noreply.github.com"
+          git add public/quizzes generator/history.json
+          git diff --cached --quiet || git commit -m "Quiz for $(TZ=Europe/London date +%F)"
+          git push
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: public }
+      - id: deploy
+        uses: actions/deploy-pages@v4

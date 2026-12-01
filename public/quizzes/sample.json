@@ -1,0 +1,294 @@
+{
+  "date": "2026-11-29",
+  "theme": "Sample quiz (placeholder media)",
+  "rounds": [
+    {
+      "id": "general",
+      "name": "General Knowledge",
+      "questions": [
+        {
+          "type": "text",
+          "category": "Geography",
+          "question": "What is the longest river in the United Kingdom?",
+          "fact": "The Severn runs about 220 miles from Wales to the Bristol Channel.",
+          "options": [
+            "River Severn",
+            "River Tay",
+            "River Thames",
+            "River Trent"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "type": "text",
+          "category": "TV",
+          "question": "Which BBC soap is set in the fictional London borough of Walford?",
+          "fact": "EastEnders first aired on 19 February 1985.",
+          "options": [
+            "EastEnders",
+            "Hollyoaks",
+            "Emmerdale",
+            "Coronation Street"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "type": "text",
+          "category": "Sport",
+          "question": "At which ground is the Ashes urn kept?",
+          "fact": "The urn rarely leaves the MCC Museum at Lord's.",
+          "options": [
+            "Lord's",
+            "The Oval",
+            "Headingley",
+            "Edgbaston"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "type": "text",
+          "category": "History",
+          "question": "In which year did the Battle of Hastings take place?",
+          "fact": "The Domesday Book followed twenty years later, in 1086.",
+          "options": [
+            "1066",
+            "1415",
+            "1086",
+            "1215"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "type": "text",
+          "category": "Food",
+          "question": "Which county is Stilton cheese traditionally associated with, despite the village being in Cambridgeshire?",
+          "fact": "By law Stilton can only be made in Leicestershire, Derbyshire and Nottinghamshire.",
+          "options": [
+            "Somerset",
+            "Cheshire",
+            "Derbyshire",
+            "Leicestershire"
+          ],
+          "answerIndex": 3
+        },
+        {
+          "type": "text",
+          "category": "Royalty",
+          "question": "What was the name of Queen Elizabeth II's royal yacht?",
+          "fact": "HMY Britannia is now moored in Leith, Edinburgh.",
+          "options": [
+            "Sovereign",
+            "Albion",
+            "Victoria",
+            "Britannia"
+          ],
+          "answerIndex": 3
+        },
+        {
+          "type": "text",
+          "category": "Science",
+          "question": "Which Scottish scientist discovered penicillin?",
+          "fact": "Fleming noticed the mould in 1928 at St Mary's Hospital, London.",
+          "options": [
+            "James Watt",
+            "John Logie Baird",
+            "Joseph Lister",
+            "Alexander Fleming"
+          ],
+          "answerIndex": 3
+        },
+        {
+          "type": "text",
+          "category": "Language",
+          "question": "In Cockney rhyming slang, what are your 'plates of meat'?",
+          "fact": "Often shortened to just 'plates'.",
+          "options": [
+            "Hands",
+            "Eyes",
+            "Feet",
+            "Teeth"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "type": "text",
+          "category": "Politics",
+          "question": "Who was the first female Prime Minister of the United Kingdom?",
+          "fact": "She served from 1979 to 1990.",
+          "options": [
+            "Barbara Castle",
+            "Margaret Thatcher",
+            "Theresa May",
+            "Liz Truss"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "type": "text",
+          "category": "Geography",
+          "question": "What is the smallest city in the UK by population?",
+          "fact": "St Davids in Pembrokeshire has fewer than 2,000 residents.",
+          "options": [
+            "St Davids",
+            "Armagh",
+            "Wells",
+            "Ely"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "picture",
+      "name": "Picture Round",
+      "questions": [
+        {
+          "type": "picture",
+          "question": "Name this London landmark",
+          "image": "sample/pic0.svg",
+          "credit": "Placeholder image",
+          "fact": "In the real quiz this is a Wikipedia photo.",
+          "options": [
+            "Big Ben",
+            "The Shard",
+            "St Paul's Cathedral",
+            "Tower Bridge"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "type": "picture",
+          "question": "Which British dish is this?",
+          "image": "sample/pic1.svg",
+          "credit": "Placeholder image",
+          "fact": "In the real quiz this is a Wikipedia photo.",
+          "options": [
+            "Toad in the hole",
+            "Ploughman's lunch",
+            "Cornish pasty",
+            "Full English breakfast"
+          ],
+          "answerIndex": 3
+        },
+        {
+          "type": "picture",
+          "question": "Name this Scottish castle",
+          "image": "sample/pic2.svg",
+          "credit": "Placeholder image",
+          "fact": "In the real quiz this is a Wikipedia photo.",
+          "options": [
+            "Edinburgh Castle",
+            "Stirling Castle",
+            "Balmoral",
+            "Eilean Donan"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "type": "picture",
+          "question": "Which stadium is this?",
+          "image": "sample/pic3.svg",
+          "credit": "Placeholder image",
+          "fact": "In the real quiz this is a Wikipedia photo.",
+          "options": [
+            "Wembley Stadium",
+            "Old Trafford",
+            "Anfield",
+            "Murrayfield"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "type": "picture",
+          "question": "Name this Welsh mountain",
+          "image": "sample/pic4.svg",
+          "credit": "Placeholder image",
+          "fact": "In the real quiz this is a Wikipedia photo.",
+          "options": [
+            "Snowdon (Yr Wyddfa)",
+            "Pen y Fan",
+            "Ben Nevis",
+            "Scafell Pike"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "music",
+      "name": "Name That Intro",
+      "questions": [
+        {
+          "type": "music",
+          "question": "Name that tune",
+          "audio": "sample/tune0.wav",
+          "year": 1995,
+          "fact": "In the real quiz this is a Deezer preview clip.",
+          "options": [
+            "Wonderwall — Oasis",
+            "Parklife — Blur",
+            "Common People — Pulp",
+            "Bitter Sweet Symphony — The Verve"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "type": "music",
+          "question": "Name that tune",
+          "audio": "sample/tune1.wav",
+          "year": 1996,
+          "fact": "In the real quiz this is a Deezer preview clip.",
+          "options": [
+            "Don't Look Back in Anger — Oasis",
+            "Disco 2000 — Pulp",
+            "Song 2 — Blur",
+            "Alright — Supergrass"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "type": "music",
+          "question": "Name that tune",
+          "audio": "sample/tune2.wav",
+          "year": 2004,
+          "fact": "In the real quiz this is a Deezer preview clip.",
+          "options": [
+            "I Predict a Riot — Kaiser Chiefs",
+            "Mr. Brightside — The Killers",
+            "Chelsea Dagger — The Fratellis",
+            "Take Me Out — Franz Ferdinand"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "type": "music",
+          "question": "Name that tune",
+          "audio": "sample/tune3.wav",
+          "year": 1967,
+          "fact": "In the real quiz this is a Deezer preview clip.",
+          "options": [
+            "Penny Lane — The Beatles",
+            "Waterloo Sunset — The Kinks",
+            "Paint It Black — The Rolling Stones",
+            "My Generation — The Who"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "type": "music",
+          "question": "Name that tune",
+          "audio": "sample/tune4.wav",
+          "year": 2017,
+          "fact": "In the real quiz this is a Deezer preview clip.",
+          "options": [
+            "Shape of You — Ed Sheeran",
+            "Someone You Loved — Lewis Capaldi",
+            "Watermelon Sugar — Harry Styles",
+            "As It Was — Harry Styles"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    }
+  ]
+}
