@@ -9,7 +9,7 @@ A UK-leaning daily quiz in three rounds:
 Everyone gets the same quiz each day. Each round is styled as a London Underground line, and each question is a stop.
 
 Also included, all saved on the player's device:
-- **Joker:** before any round, a player can play their joker, once per quiz and only if they want to. It's double or nothing: score at least half the round's points and they're doubled; score less and the round scores zero.
+- **Joker:** before the quiz starts, a player can pick one round for their joker, or play without one. It's all or nothing: answer every question in that round correctly and its points are doubled; one wrong answer and the round scores zero.
 - **Streaks and stats:** a daily streak, plus games played, average and best scores, and a score chart.
 - **Countdown** to the next quiz at midnight UK time.
 - **Share:** score, streak, emoji grid and a link.

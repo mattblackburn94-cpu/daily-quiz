@@ -48,14 +48,17 @@ function stopAudio() { clearTimeout(stopTimer); audio.pause(); }
 
 /* ---------- Scoring, joker and history ---------- */
 
-// Joker: double or nothing on one round. Score at least half the round's points to double them.
+// Joker: all or nothing on one round, chosen before the quiz starts.
+// Answer every question in that round correctly to double its points; one wrong answer and it scores zero.
 function roundScore(r) {
   const round = quiz.rounds[r];
   const raw = round.questions.reduce((s, _, i) => s + (state.answers[`${r}:${i}`]?.points ?? 0), 0);
   const max = round.questions.reduce((s, q) => s + maxPoints(q), 0);
   const joker = state.joker === r;
-  const won = joker && raw >= max / 2;
-  return { raw, max, joker, won, got: joker ? (won ? raw * 2 : 0) : raw };
+  const anyWrong = round.questions.some((_, i) => state.answers[`${r}:${i}`] && state.answers[`${r}:${i}`].points === 0);
+  const allAnswered = round.questions.every((_, i) => state.answers[`${r}:${i}`]);
+  const won = joker && allAnswered && !anyWrong;
+  return { raw, max, joker, won, anyWrong, got: joker ? (won ? raw * 2 : 0) : raw };
 }
 
 function totals() {
@@ -152,6 +155,9 @@ function render() {
   clearInterval(countdownTimer);
   renderToolbar();
   if (state.round >= quiz.rounds.length) return renderResults();
+  // Quizzes started before the joker screen existed skip it
+  if (state.jokerDecided === undefined) state.jokerDecided = state.round > 0 || state.q > -1 || state.joker != null;
+  if (!state.jokerDecided) return renderJokerPick();
   const round = quiz.rounds[state.round];
   if (state.q === -1) return renderRoundIntro(round);
   renderQuestion(round, round.questions[state.q]);
@@ -162,6 +168,38 @@ function lineBadge(r) {
   return `<span class="line-badge" style="--line:${l.colour}">${esc(l.name)}</span>`;
 }
 
+function renderJokerPick() {
+  const blurb = { general: "10 questions", picture: "5 pictures", music: "5 songs" };
+  $screen.innerHTML = `
+    <div class="card joker-pick">
+      <p class="eyebrow">Before you set off</p>
+      <h2>Play your joker?</h2>
+      <p>Pick one round to play your joker on. It's all or nothing: <strong>answer every question in that round correctly and its points are doubled</strong>. Get even one wrong and the whole round scores nothing.</p>
+      <fieldset class="joker-options">
+        <legend class="visually-hidden">Choose a round for your joker</legend>
+        ${quiz.rounds.map((round, r) => `
+          <label class="joker-option" style="--line:${line(r).colour}">
+            <input type="radio" name="joker" value="${r}">
+            <span class="dot"></span>
+            <span class="label"><strong>${esc(round.name)}</strong><span class="muted">${blurb[round.id] ?? ""}</span></span>
+          </label>`).join("")}
+        <label class="joker-option none">
+          <input type="radio" name="joker" value="none" checked>
+          <span class="dot"></span>
+          <span class="label"><strong>No joker today</strong><span class="muted">Play it safe</span></span>
+        </label>
+      </fieldset>
+      <button class="primary" id="start-quiz">Start the quiz</button>
+    </div>`;
+  document.getElementById("start-quiz").onclick = () => {
+    const pick = document.querySelector('input[name="joker"]:checked')?.value;
+    state.joker = pick && pick !== "none" ? Number(pick) : null;
+    state.jokerDecided = true;
+    save();
+    render();
+  };
+}
+
 function renderRoundIntro(round) {
   const r = state.round;
   const blurb = {
@@ -169,24 +207,16 @@ function renderRoundIntro(round) {
     picture: "Name what's in the picture. Answer while it's blurred for 2 points, or reveal it for 1.",
     music: "Hear 2 seconds of a song. Need more? Each extra listen costs a point (3, 2, 1).",
   }[round.id];
-  const jokerFree = state.joker == null;
-  const lastChance = r === quiz.rounds.length - 1;
   $screen.innerHTML = `
     <div class="card round-intro" style="--line:${line(r).colour}">
       <p class="eyebrow">Round ${r + 1} of ${quiz.rounds.length}</p>
       ${lineBadge(r)}
       <h2>${esc(round.name)}</h2>
       <p>${blurb}</p>
-      ${jokerFree ? `
-        <label class="joker-toggle" for="joker">
-          <input type="checkbox" id="joker">
-          <span><strong>Play your joker on this round?</strong>
-          Double or nothing: score at least half this round's points and they're doubled. Score less and this round scores nothing. One joker per quiz${lastChance ? ", and this is the last round" : ""}.</span>
-        </label>` : state.joker != null ? `<p class="muted small">Joker played on round ${state.joker + 1}.</p>` : ""}
+      ${state.joker === r ? `<p class="joker-note"><span class="joker-pill">Joker</span> All or nothing: get every question right to double this round.</p>` : ""}
       <button class="primary" id="go">Start round</button>
     </div>`;
   document.getElementById("go").onclick = () => {
-    if (document.getElementById("joker")?.checked) state.joker = r;
     state.q = 0;
     save();
     render();
@@ -239,7 +269,7 @@ function renderQuestion(round, q) {
     <div class="card" style="--line:${line(state.round).colour}">
       <div class="q-head">
         ${q.category ? `<span class="category">${esc(q.category)}</span>` : `<span></span>`}
-        ${state.joker === state.round ? `<span class="joker-pill">Joker</span>` : ""}
+        ${state.joker === state.round ? (roundScore(state.round).anyWrong ? `<span class="joker-pill lost">Joker lost</span>` : `<span class="joker-pill">Joker</span>`) : ""}
       </div>
       ${done && q.cover ? `<img class="cover" src="${esc(q.cover)}" alt="">` : ""}
       <div class="question">${esc(q.question)}</div>
@@ -414,7 +444,7 @@ try {
   await initAccounts().catch((err) => console.error("Accounts unavailable", err));
   quiz = await loadQuiz();
   $dateLine.textContent = new Date(quiz.date + "T12:00:00").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) + (quiz.theme ? ` · ${quiz.theme}` : "");
-  state = store.get(`quiz:${quiz.date}`) ?? { round: 0, q: -1, answers: {}, stage: {}, joker: null };
+  state = store.get(`quiz:${quiz.date}`) ?? { round: 0, q: -1, answers: {}, stage: {}, joker: null, jokerDecided: false };
   render();
 } catch (err) {
   $screen.innerHTML = `<div class="card"><p>Today's quiz isn't ready yet. Try again in a few minutes.</p></div>`;
