@@ -4,7 +4,7 @@ A UK-leaning daily quiz in three rounds:
 
 1. **General Knowledge**: 10 multiple-choice questions, easy to hard (1 pt each)
 2. **Picture Round**: 5 images, starting blurred (2 pts blurred, 1 pt after revealing)
-3. **Name That Intro**: 5 songs, heard in growing clips of 2s → 5s → 10s → 30s (3 / 2 / 1 pts)
+3. **Guess the Song**: 5 songs, heard in growing clips of 2s → 5s → 10s → 30s (3 / 2 / 1 pts)
 
 Everyone gets the same quiz each day. Progress is saved in the browser, and the results screen has a shareable emoji grid.
 
@@ -61,6 +61,23 @@ To try it offline: `npm run sample`, then open `http://localhost:8080/?date=samp
 1. Push to GitHub.
 2. Settings → Pages → Source: **GitHub Actions**.
 3. Actions → **Daily quiz** → **Run workflow**, to make the first quiz.
+
+## Accounts and rankings (Supabase)
+
+Players can create an account (display name, email, password). Signed-in players' scores are saved, and the results screen shows what percentage of today's other players they beat. Only a player's first finished attempt each day counts.
+
+Accounts stay switched off until `public/config.js` has a Supabase project URL and publishable key. Without them the quiz works as normal.
+
+Setup:
+1. Create a free project at supabase.com. Choose the London region.
+2. SQL Editor → New query: paste in `supabase/schema.sql` and press Run.
+3. Authentication → Sign In / Providers → Email: turn off **Confirm email**. The free built-in email service only sends to your own team's addresses, so confirmation emails won't reach players until you connect an email provider such as Resend (Authentication → Emails → SMTP settings).
+4. Authentication → URL Configuration: set Site URL to your GitHub Pages address.
+5. Project Settings → API Keys: copy the Project URL and the **publishable** key (or legacy "anon" key) into `public/config.js`. This key is meant to be public. Never use the secret or service_role key.
+
+Limits to know about:
+- The answers are in each day's quiz file, so a determined player could cheat. The rankings are for fun, not prizes.
+- Storing emails makes you responsible for them under UK GDPR. Add a short privacy notice before inviting the public.
 
 ## Known limitations
 

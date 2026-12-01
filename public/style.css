@@ -72,3 +72,21 @@ button:disabled { cursor: default; }
 .round-scores li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--line); }
 .grid { font-size: 1.4rem; text-align: center; letter-spacing: 2px; white-space: pre-line; }
 .notice { font-size: .9rem; color: var(--bad); }
+.account-bar { margin-top: 6px; font-size: .9rem; min-height: 1.5em; }
+button.link { background: none; border: 0; padding: 4px 2px; color: var(--accent); text-decoration: underline; text-align: center; }
+.rank { margin-top: 16px; padding: 16px; border: 1px solid var(--line); border-radius: 10px; text-align: center; }
+.rank p { margin: 0 0 8px; }
+.rank button { text-align: center; width: 100%; }
+.rank .pct { font-size: 2.4rem; font-weight: 700; color: var(--accent); line-height: 1.1; margin-bottom: 4px; }
+dialog { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); color: var(--ink);
+  width: min(420px, calc(100vw - 32px)); padding: 20px; }
+dialog::backdrop { background: rgb(0 0 0 / .45); }
+.account-form { display: flex; flex-direction: column; gap: 6px; }
+.account-form h2 { margin: 0; }
+.account-form p { margin: 0 0 6px; }
+.account-form label { font-weight: 600; font-size: .9rem; margin-top: 6px; }
+.account-form input { font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+.account-form input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.account-form .hint { font-size: .8rem; }
+.account-form .switch { text-align: center; margin-top: 8px; font-size: .9rem; }
+.account-form .close { align-self: center; color: var(--muted); }

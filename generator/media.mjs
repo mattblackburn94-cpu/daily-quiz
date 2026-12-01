@@ -137,7 +137,7 @@ export async function enrichMusic(items, count, onFail = () => {}) {
     out.push({
       type: "music",
       key: item.key,
-      question: "Name that tune",
+      question: "Which song is this?",
       ...found,
       year: item.year,
       fact: item.fact,

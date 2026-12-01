@@ -1,3 +1,5 @@
+import { initAccounts, accountsEnabled, signedIn, onAccountChange, openAccountDialog, submitScore, describeRank } from "./account.js";
+
 const CLIP_STEPS = [2, 5, 10, 30]; // seconds of audio unlocked at each step
 const MUSIC_POINTS = [3, 2, 1, 1];
 const PICTURE_POINTS = { blurred: 2, revealed: 1 };
@@ -203,9 +205,11 @@ function renderResults() {
         ${quiz.rounds.map((round, r) => `<li><span>${esc(round.name)}</span><strong>${scores[r].got} / ${scores[r].max}</strong></li>`).join("")}
       </ul>
       <div class="grid">${grid}</div>
+      <div class="rank" id="rank" ${accountsEnabled() ? "" : "hidden"}></div>
       <button class="primary" id="share">Share result</button>
       <p class="muted" style="text-align:center">New quiz every day at midnight (UK time).</p>
     </div>`;
+  showRank(got, max, scores);
   document.getElementById("share").onclick = async () => {
     const btn = document.getElementById("share");
     try { await navigator.share({ text: share }); return; } catch (e) { if (e?.name === "AbortError") return; }
@@ -214,7 +218,30 @@ function renderResults() {
   };
 }
 
+async function showRank(got, max, scores) {
+  const box = document.getElementById("rank");
+  if (!box || !accountsEnabled()) return;
+  if (!signedIn()) {
+    box.innerHTML = `<p>See how you rank against everyone else who played today.</p>
+      <button id="rank-signup">Create a free account</button>`;
+    document.getElementById("rank-signup").onclick = () => openAccountDialog("signup");
+    return;
+  }
+  box.innerHTML = `<p class="muted">Saving your score…</p>`;
+  try {
+    const rounds = quiz.rounds.map((r, i) => ({ id: r.id, score: scores[i].got, max: scores[i].max }));
+    const rank = await submitScore(quiz.date, got, max, rounds);
+    box.innerHTML = describeRank(rank, got);
+  } catch (err) {
+    box.innerHTML = `<p class="notice">Couldn't save your score: ${esc(err.message)}</p>`;
+  }
+}
+
+// Re-draw when someone signs in or out, e.g. so the results screen shows their ranking
+onAccountChange(() => { if (quiz && state) render(); });
+
 try {
+  await initAccounts().catch((err) => console.error("Accounts unavailable", err));
   quiz = await loadQuiz();
   $dateLine.textContent = new Date(quiz.date + "T12:00:00").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) + (quiz.theme ? ` · ${quiz.theme}` : "");
   state = store.get(`quiz:${quiz.date}`) ?? { round: 0, q: -1, answers: {}, stage: {} };

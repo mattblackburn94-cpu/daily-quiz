@@ -49,7 +49,7 @@ const quiz = {
   rounds: [
     { id: "general", name: "General Knowledge", questions: gk.map(([category, question, a, d, fact]) => ({ type: "text", category, question, fact, ...opts(a, d) })) },
     { id: "picture", name: "Picture Round", questions: pics.map(([question, a, d], i) => ({ type: "picture", question, image: `sample/pic${i}.svg`, credit: "Placeholder image", fact: "In the real quiz this is a Wikipedia photo.", ...opts(a, d) })) },
-    { id: "music", name: "Name That Intro", questions: songs.map(([a, year, d], i) => ({ type: "music", question: "Name that tune", audio: `sample/tune${i}.wav`, year, fact: "In the real quiz this is a Deezer preview clip.", ...opts(a, d) })) },
+    { id: "music", name: "Guess the Song", questions: songs.map(([a, year, d], i) => ({ type: "music", question: "Which song is this?", audio: `sample/tune${i}.wav`, year, fact: "In the real quiz this is a Deezer preview clip.", ...opts(a, d) })) },
   ],
 };
 fs.writeFileSync("public/quizzes/sample.json", JSON.stringify(quiz, null, 2));

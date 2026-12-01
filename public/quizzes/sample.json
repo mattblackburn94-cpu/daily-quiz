@@ -216,11 +216,11 @@
     },
     {
       "id": "music",
-      "name": "Name That Intro",
+      "name": "Guess the Song",
       "questions": [
         {
           "type": "music",
-          "question": "Name that tune",
+          "question": "Which song is this?",
           "audio": "sample/tune0.wav",
           "year": 1995,
           "fact": "In the real quiz this is a Deezer preview clip.",
@@ -234,7 +234,7 @@
         },
         {
           "type": "music",
-          "question": "Name that tune",
+          "question": "Which song is this?",
           "audio": "sample/tune1.wav",
           "year": 1996,
           "fact": "In the real quiz this is a Deezer preview clip.",
@@ -248,7 +248,7 @@
         },
         {
           "type": "music",
-          "question": "Name that tune",
+          "question": "Which song is this?",
           "audio": "sample/tune2.wav",
           "year": 2004,
           "fact": "In the real quiz this is a Deezer preview clip.",
@@ -262,7 +262,7 @@
         },
         {
           "type": "music",
-          "question": "Name that tune",
+          "question": "Which song is this?",
           "audio": "sample/tune3.wav",
           "year": 1967,
           "fact": "In the real quiz this is a Deezer preview clip.",
@@ -276,7 +276,7 @@
         },
         {
           "type": "music",
-          "question": "Name that tune",
+          "question": "Which song is this?",
           "audio": "sample/tune4.wav",
           "year": 2017,
           "fact": "In the real quiz this is a Deezer preview clip.",

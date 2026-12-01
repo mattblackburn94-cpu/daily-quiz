@@ -114,7 +114,7 @@ export async function buildQuiz(raw, date) {
         })),
       },
       { id: "picture", name: "Picture Round", questions: pictures },
-      { id: "music", name: "Name That Intro", questions: music },
+      { id: "music", name: "Guess the Song", questions: music },
     ],
   };
 }
