@@ -20,12 +20,11 @@ permissions:
 concurrency: { group: daily-quiz, cancel-in-progress: false }
 
 jobs:
-  generate-and-deploy:
+  build:
     runs-on: ubuntu-latest
-    environment: { name: github-pages, url: "${{ steps.deploy.outputs.page_url }}" }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - name: Generate today's quiz
@@ -38,11 +37,29 @@ jobs:
           git config user.email "daily-quiz-bot@users.noreply.github.com"
           git add public/quizzes generator/*.json
           git diff --cached --quiet || git commit -m "Quiz for $(TZ=Europe/London date +%F)"
+          git pull --rebase origin main
           git push
       - name: Build site with version stamps
         run: node generator/build-site.mjs
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with: { path: _site }
+
+  # Publishing runs as its own job once the upload has finished, and retries once,
+  # because GitHub occasionally can't find a just-uploaded site straight away.
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url || steps.retry.outputs.page_url }}
+    steps:
       - id: deploy
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: Wait before retrying
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 45
+      - id: retry
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
