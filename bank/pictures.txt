@@ -1,0 +1,275 @@
+# group|Wikipedia article title|answer shown to players (optional, defaults to the title)
+# Wrong answers are picked automatically from other entries in the same group.
+landmark|Big Ben
+landmark|Tower Bridge
+landmark|The Shard
+landmark|London Eye
+landmark|Buckingham Palace
+landmark|Stonehenge
+landmark|Angel of the North
+landmark|Blackpool Tower
+landmark|Royal Liver Building
+landmark|Clifton Suspension Bridge
+landmark|Forth Bridge
+landmark|The Kelpies
+landmark|Palace of Westminster|Houses of Parliament
+landmark|Nelson's Column
+landmark|Royal Albert Hall
+landmark|Brighton Palace Pier
+landmark|Royal Pavilion|Royal Pavilion, Brighton
+landmark|Spinnaker Tower
+landmark|30 St Mary Axe|The Gherkin
+landmark|National Wallace Monument|Wallace Monument
+landmark|Humber Bridge
+landmark|The Iron Bridge|Ironbridge
+landmark|Radcliffe Camera
+landmark|Millennium Bridge, London|Millennium Bridge
+landmark|Titanic Belfast
+landmark|Gateshead Millennium Bridge
+landmark|Marble Arch
+landmark|Cutty Sark
+landmark|Tate Modern
+landmark|Royal Crescent|Royal Crescent, Bath
+landmark|Roman Baths (Bath)|Roman Baths, Bath
+landmark|Hadrian's Wall
+landmark|Glenfinnan Viaduct
+landmark|Ribblehead Viaduct
+landmark|Pontcysyllte Aqueduct
+landmark|Falkirk Wheel
+landmark|Eden Project
+landmark|Battersea Power Station
+landmark|BT Tower
+landmark|Tower of London
+castle|Edinburgh Castle
+castle|Windsor Castle
+castle|Caernarfon Castle
+castle|Conwy Castle
+castle|Eilean Donan
+castle|Stirling Castle
+castle|Warwick Castle
+castle|Bamburgh Castle
+castle|Alnwick Castle
+castle|Dover Castle
+castle|Leeds Castle
+castle|Harlech Castle
+castle|Carrickfergus Castle
+castle|Dunnottar Castle
+castle|Corfe Castle
+castle|Urquhart Castle
+castle|Balmoral Castle
+castle|Cardiff Castle
+castle|Bodiam Castle
+castle|Beaumaris Castle
+castle|Glamis Castle
+castle|Dunluce Castle
+castle|Inveraray Castle
+castle|Pembroke Castle
+castle|Lindisfarne Castle
+castle|Arundel Castle
+cathedral|St Paul's Cathedral
+cathedral|Westminster Abbey
+cathedral|York Minster
+cathedral|Canterbury Cathedral
+cathedral|Durham Cathedral
+cathedral|Salisbury Cathedral
+cathedral|Lincoln Cathedral
+cathedral|Liverpool Cathedral
+cathedral|Ely Cathedral
+cathedral|Wells Cathedral
+cathedral|Coventry Cathedral
+cathedral|Glasgow Cathedral
+cathedral|St Davids Cathedral
+cathedral|Winchester Cathedral
+cathedral|Exeter Cathedral
+cathedral|Liverpool Metropolitan Cathedral
+cathedral|St Giles' Cathedral
+cathedral|Bath Abbey
+cathedral|Hereford Cathedral
+cathedral|Norwich Cathedral
+stadium|Wembley Stadium
+stadium|Old Trafford
+stadium|Anfield
+stadium|Millennium Stadium|Principality Stadium
+stadium|Murrayfield Stadium
+stadium|Twickenham Stadium
+stadium|Hampden Park
+stadium|Lord's
+stadium|Celtic Park
+stadium|City of Manchester Stadium|Etihad Stadium
+stadium|St James' Park
+stadium|Emirates Stadium
+stadium|Tottenham Hotspur Stadium
+stadium|Villa Park
+stadium|Elland Road
+stadium|Ibrox Stadium
+person-historic|William Shakespeare
+person-historic|Winston Churchill
+person-historic|Queen Victoria
+person-historic|Henry VIII
+person-historic|Elizabeth I
+person-historic|Charles Darwin
+person-historic|Isaac Newton
+person-historic|Florence Nightingale
+person-historic|Isambard Kingdom Brunel
+person-historic|Alan Turing
+person-historic|Charles Dickens
+person-historic|Jane Austen
+person-historic|Emmeline Pankhurst
+person-historic|Oliver Cromwell
+person-historic|Robert Burns
+person-historic|Horatio Nelson, 1st Viscount Nelson|Admiral Nelson
+person-music|Paul McCartney
+person-music|Freddie Mercury
+person-music|Adele
+person-music|Ed Sheeran
+person-music|Amy Winehouse
+person-music|David Bowie
+person-music|Mick Jagger
+person-music|Elton John
+person-music|Tom Jones
+person-music|Kate Bush
+person-music|Harry Styles
+person-music|Dua Lipa
+person-music|Lewis Capaldi
+person-music|Shirley Bassey
+person-sport|David Beckham
+person-sport|Andy Murray
+person-sport|Lewis Hamilton
+person-sport|Harry Kane
+person-sport|Ronnie O'Sullivan
+person-sport|Mo Farah
+person-sport|Jessica Ennis-Hill
+person-sport|Bobby Moore
+person-sport|George Best
+person-sport|Wayne Rooney
+person-sport|Phil Taylor (darts player)|Phil Taylor
+person-sport|Gareth Bale
+person-sport|Emma Raducanu
+person-sport|Chris Hoy
+person-screen|Judi Dench
+person-screen|Helen Mirren
+person-screen|Daniel Craig
+person-screen|Rowan Atkinson
+person-screen|David Attenborough
+person-screen|Gordon Ramsay
+person-screen|Mary Berry
+person-screen|Michael Caine
+person-screen|Emma Watson
+person-screen|Idris Elba
+person-screen|Benedict Cumberbatch
+person-screen|Kate Winslet
+person-screen|Anthony Hopkins
+person-screen|Olivia Colman
+person-politics|Margaret Thatcher
+person-politics|Tony Blair
+person-politics|Charles III
+person-politics|Elizabeth II
+person-politics|Diana, Princess of Wales
+person-politics|William, Prince of Wales
+person-politics|Gordon Brown
+person-politics|David Cameron
+dish|Full breakfast|Full English breakfast
+dish|Fish and chips
+dish|Sunday roast
+dish|Yorkshire pudding
+dish|Pasty|Cornish pasty
+dish|Scotch egg
+dish|Toad in the hole
+dish|Shepherd's pie
+dish|Bangers and mash
+dish|Haggis
+dish|Welsh rarebit
+dish|Sticky toffee pudding
+dish|Eton mess
+dish|Victoria sponge
+dish|Bakewell tart
+dish|Spotted dick
+dish|Trifle
+dish|Scone
+dish|Crumpet
+dish|Eccles cake
+dish|Black pudding
+dish|Pork pie
+dish|Chicken tikka masala
+dish|Cullen skink
+dish|Bara brith
+dish|Welsh cake
+dish|Beef Wellington
+dish|Ploughman's lunch
+dish|Jam roly-poly
+dish|Bread and butter pudding
+dish|Lancashire hotpot
+dish|Jellied eels
+dish|Pie and mash
+dish|Mince pie
+dish|Christmas pudding
+dish|Treacle tart
+dish|Kedgeree
+dish|Crumble
+animal|Red squirrel
+animal|European badger|Badger
+animal|Red fox
+animal|European hedgehog|Hedgehog
+animal|Eurasian otter|Otter
+animal|Red deer
+animal|Atlantic puffin|Puffin
+animal|European robin|Robin
+animal|Highland cattle
+animal|Shetland pony
+animal|Golden eagle
+animal|Barn owl
+animal|Grey seal
+animal|Vipera berus|Adder
+animal|Common kingfisher|Kingfisher
+animal|European pine marten|Pine marten
+animal|Mountain hare
+animal|European hare|Brown hare
+animal|Lucanus cervus|Stag beetle
+animal|Pembroke Welsh Corgi|Corgi
+animal|Border Collie
+animal|Herdwick|Herdwick sheep
+object|Red telephone box
+object|AEC Routemaster|Routemaster bus
+object|Hackney carriage|Black cab
+object|Pillar box|Post box
+object|Mini
+object|LNER Class A3 4472 Flying Scotsman|Flying Scotsman
+object|Supermarine Spitfire|Spitfire
+object|Concorde
+object|Imperial State Crown
+object|Union Jack
+object|Penny Black
+object|Lewis chessmen
+object|Sutton Hoo helmet
+object|LNER Class A4 4468 Mallard|Mallard
+object|Land Rover Defender
+object|Jaguar E-Type
+object|Aston Martin DB5
+object|Avro Vulcan|Vulcan bomber
+object|Great Highland bagpipe|Bagpipes
+object|Dalek
+natural|Giant's Causeway
+natural|Old Man of Hoy
+natural|Durdle Door
+natural|Cheddar Gorge
+natural|White Cliffs of Dover
+natural|Seven Sisters, Sussex|Seven Sisters
+natural|Old Harry Rocks
+natural|Malham Cove
+natural|Fingal's Cave
+natural|The Needles
+natural|Old Man of Storr
+natural|Ben Nevis
+natural|Snowdon
+natural|Scafell Pike
+natural|Loch Ness
+natural|Windermere
+natural|Brimham Rocks
+natural|Aira Force
+natural|Kynance Cove
+natural|Pen y Fan
+natural|Arthur's Seat
+natural|Glen Coe
+natural|Lulworth Cove
+natural|St Michael's Mount
+natural|Lindisfarne

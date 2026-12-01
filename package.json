@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "description": "UK-leaning daily quiz: general knowledge, picture and music intro rounds",
   "scripts": {
-    "generate": "node generator/generate.mjs",
+    "generate": "node generator/from-bank.mjs",
+    "generate:ai": "node generator/generate.mjs",
+    "check": "node generator/check-bank.mjs",
     "sample": "node generator/make-sample.mjs",
     "serve": "npx --yes http-server public -p 8080 -c-1"
   },

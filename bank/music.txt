@@ -1,0 +1,206 @@
+# artist|song title|year it charted in the UK
+# Wrong answers are picked automatically from other songs within a few years.
+The Beatles|She Loves You|1963
+The Beatles|Help!|1965
+The Beatles|Hey Jude|1968
+The Rolling Stones|(I Can't Get No) Satisfaction|1965
+The Rolling Stones|Paint It Black|1966
+The Kinks|You Really Got Me|1964
+The Kinks|Waterloo Sunset|1967
+The Who|My Generation|1965
+Dusty Springfield|Son of a Preacher Man|1968
+Tom Jones|It's Not Unusual|1965
+Petula Clark|Downtown|1964
+Small Faces|Itchycoo Park|1967
+Procol Harum|A Whiter Shade of Pale|1967
+Cilla Black|Anyone Who Had a Heart|1964
+The Hollies|He Ain't Heavy, He's My Brother|1969
+David Bowie|Space Oddity|1969
+The Troggs|Wild Thing|1966
+The Spencer Davis Group|Keep On Running|1965
+The Searchers|Needles and Pins|1964
+Queen|Bohemian Rhapsody|1975
+Queen|Don't Stop Me Now|1979
+David Bowie|Heroes|1977
+Elton John|Your Song|1971
+Elton John|Rocket Man|1972
+T. Rex|Get It On|1971
+Slade|Merry Xmas Everybody|1973
+Sweet|Ballroom Blitz|1973
+Roxy Music|Virginia Plain|1972
+Sex Pistols|God Save the Queen|1977
+The Clash|London Calling|1979
+Kate Bush|Wuthering Heights|1978
+Electric Light Orchestra|Mr. Blue Sky|1978
+Rod Stewart|Maggie May|1971
+Thin Lizzy|The Boys Are Back in Town|1976
+The Police|Message in a Bottle|1979
+The Police|Roxanne|1979
+Squeeze|Up the Junction|1979
+Buzzcocks|Ever Fallen in Love (With Someone You Shouldn't've)|1978
+The Undertones|Teenage Kicks|1978
+Pink Floyd|Another Brick in the Wall|1979
+Status Quo|Rockin' All Over the World|1977
+Gary Numan|Cars|1979
+The Jam|Going Underground|1980
+Madness|Baggy Trousers|1980
+Madness|Our House|1982
+Duran Duran|Rio|1982
+Duran Duran|Hungry Like the Wolf|1982
+Spandau Ballet|Gold|1983
+Spandau Ballet|True|1983
+Wham!|Wake Me Up Before You Go-Go|1984
+Wham!|Last Christmas|1984
+George Michael|Faith|1987
+Culture Club|Karma Chameleon|1983
+Dexys Midnight Runners|Come On Eileen|1982
+The Human League|Don't You Want Me|1981
+Soft Cell|Tainted Love|1981
+Tears For Fears|Everybody Wants to Rule the World|1985
+Simple Minds|Don't You (Forget About Me)|1985
+Eurythmics|Sweet Dreams (Are Made of This)|1983
+Frankie Goes To Hollywood|Relax|1983
+Frankie Goes To Hollywood|Two Tribes|1984
+The Smiths|This Charming Man|1983
+New Order|Blue Monday|1983
+Depeche Mode|Just Can't Get Enough|1981
+Pet Shop Boys|West End Girls|1985
+Rick Astley|Never Gonna Give You Up|1987
+Kim Wilde|Kids in America|1981
+Bananarama|Venus|1986
+Simply Red|Holding Back the Years|1986
+Bronski Beat|Smalltown Boy|1984
+Yazoo|Only You|1982
+The Proclaimers|I'm Gonna Be (500 Miles)|1988
+Bonnie Tyler|Total Eclipse of the Heart|1983
+Kate Bush|Running Up That Hill|1985
+Queen|Radio Ga Ga|1984
+Phil Collins|In the Air Tonight|1981
+The Cure|Just Like Heaven|1987
+The Stone Roses|I Wanna Be Adored|1989
+Fine Young Cannibals|She Drives Me Crazy|1989
+Erasure|A Little Respect|1988
+UB40|Red Red Wine|1983
+Oasis|Live Forever|1994
+Oasis|Wonderwall|1995
+Oasis|Don't Look Back in Anger|1996
+Blur|Parklife|1994
+Blur|Girls & Boys|1994
+Blur|Song 2|1997
+Pulp|Common People|1995
+The Verve|Bitter Sweet Symphony|1997
+Spice Girls|Wannabe|1996
+Spice Girls|Spice Up Your Life|1997
+Take That|Back for Good|1995
+Robbie Williams|Angels|1997
+Robbie Williams|Let Me Entertain You|1998
+Supergrass|Alright|1995
+Radiohead|Creep|1992
+Radiohead|Karma Police|1997
+Manic Street Preachers|A Design for Life|1996
+The Prodigy|Firestarter|1996
+Massive Attack|Teardrop|1998
+Primal Scream|Movin' On Up|1991
+Catatonia|Mulder and Scully|1998
+Suede|Animal Nitrate|1993
+Ocean Colour Scene|The Day We Caught the Train|1996
+Fatboy Slim|The Rockafeller Skank|1998
+Fatboy Slim|Praise You|1999
+Chumbawamba|Tubthumping|1997
+Steps|5,6,7,8|1997
+All Saints|Never Ever|1997
+Seal|Kiss from a Rose|1994
+Lighthouse Family|Lifted|1995
+Jamiroquai|Virtual Insanity|1996
+Travis|Why Does It Always Rain on Me?|1999
+Boyzone|Words|1996
+Westlife|Flying Without Wings|1999
+East 17|Stay Another Day|1994
+Faithless|Insomnia|1995
+The Charlatans|The Only One I Know|1990
+Happy Mondays|Step On|1990
+James|Sit Down|1991
+S Club 7|Reach|2000
+Coldplay|Yellow|2000
+Coldplay|Clocks|2002
+Coldplay|Viva la Vida|2008
+Arctic Monkeys|I Bet You Look Good on the Dancefloor|2005
+Kaiser Chiefs|I Predict a Riot|2004
+Kaiser Chiefs|Ruby|2007
+Franz Ferdinand|Take Me Out|2004
+The Libertines|Can't Stand Me Now|2004
+Razorlight|America|2006
+The Fratellis|Chelsea Dagger|2006
+Snow Patrol|Chasing Cars|2006
+Keane|Somewhere Only We Know|2004
+Amy Winehouse|Rehab|2006
+Amy Winehouse|Back to Black|2007
+Lily Allen|Smile|2006
+Duffy|Mercy|2008
+Adele|Chasing Pavements|2008
+Girls Aloud|Sound of the Underground|2002
+Girls Aloud|The Promise|2008
+Sugababes|About You Now|2007
+Leona Lewis|Bleeding Love|2007
+Mark Ronson|Valerie|2007
+Calvin Harris|Acceptable in the 80s|2007
+Muse|Starlight|2006
+Muse|Supermassive Black Hole|2006
+Elbow|One Day Like This|2008
+The Streets|Dry Your Eyes|2004
+Gorillaz|Feel Good Inc.|2005
+Kasabian|Club Foot|2004
+Kasabian|Fire|2009
+James Blunt|You're Beautiful|2005
+KT Tunstall|Suddenly I See|2005
+Florence + The Machine|Dog Days Are Over|2009
+Scouting For Girls|She's So Lovely|2007
+The Ting Tings|That's Not My Name|2008
+Bloc Party|Banquet|2005
+The Kooks|Naive|2006
+Mumford & Sons|Little Lion Man|2009
+Tinie Tempah|Pass Out|2010
+Adele|Rolling in the Deep|2010
+Adele|Someone Like You|2011
+Adele|Hello|2015
+Ed Sheeran|The A Team|2011
+Ed Sheeran|Shape of You|2017
+Ed Sheeran|Perfect|2017
+One Direction|What Makes You Beautiful|2011
+One Direction|Story of My Life|2013
+Harry Styles|Watermelon Sugar|2019
+Harry Styles|As It Was|2022
+Little Mix|Black Magic|2015
+Little Mix|Shout Out to My Ex|2016
+Dua Lipa|New Rules|2017
+Dua Lipa|Levitating|2020
+Lewis Capaldi|Someone You Loved|2018
+Sam Smith|Stay With Me|2014
+Jess Glynne|Hold My Hand|2015
+Clean Bandit|Rather Be|2014
+George Ezra|Budapest|2014
+George Ezra|Shotgun|2018
+Ellie Goulding|Burn|2013
+Rag'n'Bone Man|Human|2016
+Stormzy|Shut Up|2015
+Stormzy|Vossi Bop|2019
+Calvin Harris|Feel So Close|2011
+Calvin Harris|Summer|2014
+Disclosure|Latch|2012
+Years & Years|King|2015
+Sam Fender|Seventeen Going Under|2021
+Jessie J|Price Tag|2011
+Emeli Sandé|Next to Me|2012
+Tom Odell|Another Love|2013
+The 1975|Somebody Else|2016
+Arctic Monkeys|Do I Wanna Know?|2013
+Rizzle Kicks|Down with the Trumpets|2011
+Wet Leg|Chaise Longue|2021
+Central Cee|Doja|2022
+Tom Grennan|Little Bit of Love|2021
+Anne-Marie|2002|2018
+Mabel|Don't Call Me Up|2019
+Royal Blood|Figure It Out|2014
+Bastille|Pompeii|2013
+Coldplay|Paradise|2011
+Paloma Faith|Only Love Can Hurt Like This|2014

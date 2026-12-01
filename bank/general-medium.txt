@@ -1,0 +1,106 @@
+# category|question|answer|wrong 1|wrong 2|wrong 3|fact (optional)
+Geography|What is the longest river in the UK?|River Severn|River Thames|River Trent|River Tay|The Severn runs about 220 miles from mid Wales to the Bristol Channel.
+Geography|What is the smallest city in the UK by population?|St Davids|Wells|Ely|St Asaph|St Davids in Pembrokeshire has fewer than 2,000 residents.
+Geography|What is the narrowest part of the English Channel called?|Strait of Dover|Menai Strait|The Solent|Strait of Gibraltar|
+Geography|Which Welsh island is reached by the Menai Suspension Bridge?|Anglesey|Bardsey|Skomer|Caldey|
+Geography|In which county is the city of Truro?|Cornwall|Devon|Somerset|Dorset|
+Geography|What is the county town of Kent?|Maidstone|Canterbury|Dover|Ashford|
+Geography|Which hills are known as "the backbone of England"?|Pennines|Cotswolds|Cheviots|Chilterns|
+Geography|Which island group lies furthest north in the UK?|Shetland|Orkney|Outer Hebrides|Inner Hebrides|
+Geography|The Giant's Causeway is in which county?|County Antrim|County Down|County Londonderry|County Tyrone|
+Geography|Which city is nicknamed "the Granite City"?|Aberdeen|Dundee|Inverness|Perth|
+Geography|Which walled city on the River Ouse is famous for its Minster?|York|Lincoln|Chester|Durham|
+History|In which year was the Battle of Hastings?|1066|1086|1215|1415|The Domesday Book followed twenty years later, in 1086.
+History|Which king was killed at the Battle of Bosworth Field in 1485?|Richard III|Henry VI|Edward IV|Richard II|His remains were found under a Leicester car park in 2012.
+History|Which queen of the Iceni led a revolt against Roman rule?|Boudica|Cartimandua|Matilda|Æthelflæd|
+History|In which year did some women first win the right to vote in UK general elections?|1918|1928|1906|1945|Equal voting rights with men followed in 1928.
+History|Who founded the Women's Social and Political Union, the Suffragettes?|Emmeline Pankhurst|Millicent Fawcett|Emily Wilding Davison|Nancy Astor|
+History|At which 1805 battle was Admiral Nelson killed?|Trafalgar|The Nile|Waterloo|Copenhagen|
+History|Who was the first woman to take her seat as an MP?|Nancy Astor|Constance Markievicz|Margaret Bondfield|Ellen Wilkinson|Markievicz was elected first, in 1918, but did not take her seat.
+History|In which year was the NHS founded?|1948|1945|1952|1939|
+History|Which Tudor warship, raised from the Solent in 1982, is now displayed in Portsmouth?|Mary Rose|Golden Hind|HMS Victory|Henry Grace à Dieu|
+History|Which king abdicated in 1936?|Edward VIII|George V|George VI|Edward VII|
+History|Which Scottish king defeated the English at Bannockburn in 1314?|Robert the Bruce|William Wallace|David I|James IV|
+History|Who led the National Union of Mineworkers during the 1984–85 strike?|Arthur Scargill|Joe Gormley|Tony Benn|Neil Kinnock|
+History|In which year did the UK switch to decimal currency?|1971|1966|1969|1975|Decimal Day was 15 February 1971.
+History|Who was the first Labour Prime Minister?|Ramsay MacDonald|Clement Attlee|Keir Hardie|Harold Wilson|
+History|Which architect designed St Paul's Cathedral after the Great Fire?|Christopher Wren|Inigo Jones|John Nash|Nicholas Hawksmoor|
+Royalty|Which royal house did Queen Victoria belong to?|Hanover|Windsor|Stuart|Tudor|
+Royalty|Who was the first monarch of the House of Windsor?|George V|Edward VII|George VI|Victoria|The name was adopted in 1917, replacing Saxe-Coburg and Gotha.
+Royalty|What is the ancient coronation stone also called the Stone of Destiny?|Stone of Scone|Blarney Stone|Rosetta Stone|Hurlers Stone|
+Science|Which Scottish-born inventor is credited with the telephone?|Alexander Graham Bell|John Logie Baird|James Watt|James Clerk Maxwell|
+Science|Who gave the first public demonstration of television in 1926?|John Logie Baird|Guglielmo Marconi|Alexander Graham Bell|Tim Berners-Lee|
+Science|Which British computer scientist invented the World Wide Web?|Tim Berners-Lee|Alan Turing|Charles Babbage|Ada Lovelace|
+Science|At which country house did Alan Turing work as a codebreaker in the Second World War?|Bletchley Park|Porton Down|Jodrell Bank|Chartwell|
+Science|Who discovered penicillin in 1928?|Alexander Fleming|Joseph Lister|Edward Jenner|Howard Florey|
+Science|What was the name of the sheep that was the first mammal cloned from an adult cell?|Dolly|Daisy|Bella|Rosie|She was born at the Roslin Institute near Edinburgh in 1996.
+Science|Edward Jenner developed a vaccine against which disease?|Smallpox|Polio|Measles|Cholera|
+Science|What is the line of 0° longitude through Greenwich called?|Prime Meridian|Equator|Tropic of Cancer|International Date Line|
+Food|What is laverbread made from?|Seaweed|Leeks|Oats|Cockles|
+Food|What coats the boiled egg in a Scotch egg?|Sausage meat|Bacon|Mashed potato|Pastry|
+Food|What is spotted dick?|A suet pudding with dried fruit|A sausage|A blue cheese|A fried bread|
+Food|What is the traditional meat in a Lancashire hotpot?|Lamb|Beef|Pork|Chicken|
+Food|Which city is credited with popularising the balti curry?|Birmingham|Bradford|Glasgow|Leicester|
+Food|Kendal mint cake comes from which modern county?|Cumbria|Lancashire|Northumberland|North Yorkshire|
+Food|In the North East, what is a "stottie"?|A flat, round bread loaf|A Scottish biscuit|A Welsh stew|A Cornish cake|
+TV|Which comedy duo performed the "Four Candles" sketch?|The Two Ronnies|Morecambe and Wise|French and Saunders|Fry and Laurie|
+TV|In which seaside town is Fawlty Towers set?|Torquay|Brighton|Bournemouth|Blackpool|
+TV|Which detective did David Suchet play for 24 years?|Hercule Poirot|Inspector Morse|Sherlock Holmes|Jonathan Creek|
+TV|What is the name of the pub in EastEnders?|The Queen Vic|The Rovers Return|The Woolpack|The Nag's Head|
+TV|What is the name of the pub in Coronation Street?|The Rovers Return|The Queen Vic|The Woolpack|The Bull|
+TV|In Blackadder, what is the name of Blackadder's dim servant?|Baldrick|Percy|Darling|Melchett|
+TV|Who presented Countdown from its launch in 1982 until 2005?|Richard Whiteley|Des Lynam|Jeff Stelling|Des O'Connor|
+TV|In which city is Peaky Blinders set?|Birmingham|Manchester|Liverpool|London|
+TV|In Gavin & Stacey, which Welsh town is Stacey from?|Barry|Cardiff|Swansea|Newport|
+TV|Which BBC drama follows the anti-corruption unit AC-12?|Line of Duty|Happy Valley|Bodyguard|Spooks|
+TV|What is the name of Postman Pat's black and white cat?|Jess|Mog|Bagpuss|Tom|
+Music|Which band did Freddie Mercury front?|Queen|Genesis|Roxy Music|Yes|
+Music|Which city do Oasis come from?|Manchester|Liverpool|London|Sheffield|
+Music|Which Welsh singer had a 1965 hit with "It's Not Unusual"?|Tom Jones|Shirley Bassey|Shakin' Stevens|Bonnie Tyler|
+Music|Which band released the album "The Dark Side of the Moon"?|Pink Floyd|Led Zeppelin|Genesis|Deep Purple|
+Music|Which Sheffield band was fronted by Jarvis Cocker?|Pulp|Arctic Monkeys|Def Leppard|The Human League|
+Music|Which Birmingham band was fronted by Ozzy Osbourne?|Black Sabbath|Judas Priest|ELO|UB40|
+Sport|Which football club is nicknamed "the Toffees"?|Everton|Liverpool|Tranmere Rovers|Burnley|
+Sport|What is the name of Newcastle United's ground?|St James' Park|Stadium of Light|Riverside Stadium|Elland Road|
+Sport|Which snooker player is nicknamed "the Rocket"?|Ronnie O'Sullivan|Steve Davis|Judd Trump|Mark Selby|
+Sport|Which darts player is nicknamed "the Power"?|Phil Taylor|Michael van Gerwen|Eric Bristow|Raymond van Barneveld|
+Sport|Who became the first British winner of the Tour de France in 2012?|Bradley Wiggins|Chris Froome|Mark Cavendish|Geraint Thomas|
+Sport|Which Scottish player won the Wimbledon men's singles in 2013 and 2016?|Andy Murray|Tim Henman|Greg Rusedski|Jamie Murray|
+Sport|At which racecourse is the Derby run?|Epsom|Ascot|Cheltenham|Newmarket|
+Sport|What is the annual rugby union championship between England, France, Ireland, Italy, Scotland and Wales?|Six Nations|Tri Nations|Home Nations|Heineken Cup|
+Sport|Which F1 driver from Stevenage has won seven world titles?|Lewis Hamilton|Jenson Button|Nigel Mansell|Damon Hill|
+Sport|Who scored a hat-trick in the 1966 World Cup final?|Geoff Hurst|Bobby Charlton|Martin Peters|Roger Hunt|
+Sport|Which ground is the home of Yorkshire County Cricket Club?|Headingley|Old Trafford|Trent Bridge|Edgbaston|
+Sport|In which city is the Crucible Theatre, home of the World Snooker Championship?|Sheffield|Nottingham|Leeds|Manchester|
+Sport|Which club won the first Premier League title in 1992–93?|Manchester United|Blackburn Rovers|Aston Villa|Arsenal|
+Literature|Which Brontë sister wrote "Wuthering Heights"?|Emily|Charlotte|Anne|Branwell|
+Literature|Who wrote "Pride and Prejudice"?|Jane Austen|Charlotte Brontë|George Eliot|Mary Shelley|
+Literature|Which poet wrote "I wandered lonely as a cloud"?|William Wordsworth|Samuel Taylor Coleridge|John Keats|Lord Byron|
+Literature|Which author created Middle-earth?|J.R.R. Tolkien|C.S. Lewis|Terry Pratchett|Lewis Carroll|
+Literature|What is the name of Winnie-the-Pooh's forest?|Hundred Acre Wood|Sherwood Forest|Wild Wood|Bluebell Wood|
+Literature|Which Welsh poet wrote "Under Milk Wood"?|Dylan Thomas|R.S. Thomas|Ted Hughes|Seamus Heaney|
+Language|In Cockney rhyming slang, what are your "plates of meat"?|Feet|Hands|Teeth|Eyes|
+Language|What does a Scouser mean by "boss"?|Brilliant|Bored|Angry|Bossy|
+Language|In northern dialect, what is a "ginnel"?|A narrow alleyway|A small stream|A pub|A sandwich|
+Language|In Scotland, what is a "wee dram"?|A small whisky|A cup of tea|A short walk|A small child|
+Language|What does "gobsmacked" mean?|Astonished|Hungry|Punched|Embarrassed|
+Politics|On which street is the Prime Minister's official residence?|Downing Street|Whitehall|Pall Mall|The Strand|
+Politics|The Scottish Parliament is often called by the name of its Edinburgh location. What is it?|Holyrood|Stormont|Westminster|Senedd|
+Politics|What is the Welsh Parliament called?|Senedd|Stormont|Holyrood|Dáil|
+Politics|In which Belfast building does the Northern Ireland Assembly sit?|Parliament Buildings, Stormont|Belfast City Hall|Hillsborough Castle|Titanic Belfast|
+Politics|Who was the UK's first female Prime Minister?|Margaret Thatcher|Theresa May|Barbara Castle|Shirley Williams|
+Politics|How many MPs sit in the House of Commons?|650|600|635|700|
+Art|Who painted "The Hay Wain"?|John Constable|J.M.W. Turner|Thomas Gainsborough|William Hogarth|
+Art|Which artist from the Salford area is famous for "matchstick men" paintings?|L.S. Lowry|David Hockney|Francis Bacon|Lucian Freud|
+Art|Which anonymous street artist is closely associated with Bristol?|Banksy|Stik|Invader|Shepard Fairey|
+Film|Which London-born director made "Psycho" and "The Birds"?|Alfred Hitchcock|David Lean|Ridley Scott|Carol Reed|
+Film|In which city is the film "Trainspotting" mainly set?|Edinburgh|Glasgow|Aberdeen|Dundee|
+Film|Which film features the cry "They may take our lives, but they'll never take our freedom!"?|Braveheart|Rob Roy|Gladiator|Outlaw King|
+Film|Who was the first actor to play James Bond in an Eon Productions film?|Sean Connery|Roger Moore|George Lazenby|David Niven|
+Film|In which fictional village is "Hot Fuzz" set?|Sandford|Ambridge|Royston Vasey|Midsomer Norton|
+Transport|Which engineer designed the Clifton Suspension Bridge?|Isambard Kingdom Brunel|Thomas Telford|George Stephenson|Robert Stephenson|
+Transport|Which locomotive was the first to be officially recorded at 100mph, in 1934?|Flying Scotsman|Mallard|Rocket|Evening Star|
+Transport|What was the name of the Stephensons' locomotive that won the 1829 Rainhill Trials?|Rocket|Puffing Billy|Locomotion|Mallard|
+Transport|Which motorway runs from London to Leeds?|M1|M6|M4|M25|
+Nature|What is the UK's largest native land mammal?|Red deer|Badger|Fallow deer|Wild boar|
+Nature|Which seabird is nicknamed the "sea parrot"?|Puffin|Gannet|Razorbill|Guillemot|

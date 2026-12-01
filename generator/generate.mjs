@@ -1,4 +1,5 @@
 // Generates today's quiz: 10 general knowledge, 5 picture, 5 music intro questions.
+// Claude-written version (needs an API key). The default daily build uses from-bank.mjs.
 // Usage: node generator/generate.mjs [YYYY-MM-DD] [--force]
 // Needs ANTHROPIC_API_KEY (or an `ant auth login` profile).
 import Anthropic from "@anthropic-ai/sdk";
@@ -8,6 +9,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { enrichPictures, enrichMusic, shuffleOptions } from "./media.mjs";
+import { writeQuiz, readJson, today } from "./store.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const QUIZ_DIR = path.join(ROOT, "public", "quizzes");
@@ -59,17 +61,6 @@ Distractors must be the same type as the answer and believable. Never put the an
 Picture round: subjects with a clear, well-known Wikipedia lead image — UK landmarks, famous Britons, British dishes, castles, cathedrals, football grounds, iconic objects. The article title must exist exactly as written. The image must not show the name as text.
 Music round: songs that charted in the UK Top 40 with recognisable intros, spread across the 1960s to today.`;
 
-function today() {
-  return new Date().toLocaleDateString("en-CA", { timeZone: "Europe/London" });
-}
-
-async function readJson(file, fallback) {
-  try {
-    return JSON.parse(await fs.readFile(file, "utf8"));
-  } catch {
-    return fallback;
-  }
-}
 
 async function askClaude(date, recentAnswers) {
   const client = new Anthropic();
@@ -148,18 +139,11 @@ async function main() {
   const raw = await askClaude(date, recentAnswers);
   const quiz = await buildQuiz(raw, date);
 
-  await fs.mkdir(QUIZ_DIR, { recursive: true });
-  await fs.writeFile(outFile, JSON.stringify(quiz, null, 2));
+  for (const round of quiz.rounds) for (const q of round.questions) delete q.key;
+  await writeQuiz(quiz);
 
   const answers = quiz.rounds.flatMap((r) => r.questions.map((q) => q.options[q.answerIndex]));
   await fs.writeFile(HISTORY_FILE, JSON.stringify([...recent, { date, answers }], null, 2));
-
-  const index = await readJson(path.join(QUIZ_DIR, "index.json"), { dates: [] });
-  index.dates = [...new Set([...index.dates, date])].sort();
-  index.latest = index.dates.at(-1);
-  await fs.writeFile(path.join(QUIZ_DIR, "index.json"), JSON.stringify(index, null, 2));
-
-  console.log(`Wrote ${path.relative(ROOT, outFile)}: ${quiz.rounds.map((r) => `${r.name} ${r.questions.length}`).join(", ")}`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

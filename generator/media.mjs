@@ -12,8 +12,11 @@ export function shuffleOptions(answer, distractors) {
 
 async function getJson(url) {
   const res = await fetch(url, { headers: { "User-Agent": UA, Accept: "application/json" } });
-  if (!res.ok) throw new Error(`${res.status} for ${url}`);
-  return res.json();
+  if (res.status === 404) throw new Error(`not found: ${url}`);
+  if (!res.ok) throw Object.assign(new Error(`${res.status} for ${url}`), { temporary: true });
+  const data = await res.json();
+  if (data?.error) throw Object.assign(new Error(`API error: ${JSON.stringify(data.error)}`), { temporary: true });
+  return data;
 }
 
 const norm = (s) =>
@@ -25,7 +28,12 @@ const norm = (s) =>
     .replace(/^the /, "")
     .replace(/[^a-z0-9]/g, "");
 
-export async function enrichPictures(items, count) {
+function firstSentence(text = "") {
+  const m = text.match(/^.*?[.!?](\s|$)/);
+  return (m ? m[0] : text).trim();
+}
+
+export async function enrichPictures(items, count, onFail = () => {}) {
   const out = [];
   for (const item of items) {
     if (out.length >= count) break;
@@ -38,21 +46,24 @@ export async function enrichPictures(items, count) {
       const src = page.thumbnail?.source?.replace(/\/\d+px-/, "/800px-") ?? img.source;
       out.push({
         type: "picture",
+        key: item.key,
         question: item.prompt,
         image: src,
         credit: `Image: Wikipedia — ${page.title}`,
         creditUrl: page.content_urls?.desktop?.page,
-        fact: item.fact,
+        fact: item.fact || firstSentence(page.extract),
         ...shuffleOptions(item.answer, item.distractors),
       });
     } catch (err) {
+      // Network problems and rate limits are retried another day; real "not found" results are remembered
+      if (!err.temporary && !(err instanceof TypeError)) onFail(item);
       console.warn(`Skipping picture "${item.wikipediaTitle}": ${err.message}`);
     }
   }
   return out;
 }
 
-export async function enrichMusic(items, count) {
+export async function enrichMusic(items, count, onFail = () => {}) {
   const out = [];
   for (const item of items) {
     if (out.length >= count) break;
@@ -66,6 +77,7 @@ export async function enrichMusic(items, count) {
       const label = (s) => `${s.title} — ${s.artist}`;
       out.push({
         type: "music",
+        key: item.key,
         question: "Name that tune",
         audio: match.preview,
         cover: match.album?.cover_medium,
@@ -75,6 +87,8 @@ export async function enrichMusic(items, count) {
         ...shuffleOptions(label(item), item.distractors.map(label)),
       });
     } catch (err) {
+      // Network problems and rate limits are retried another day; real "not found" results are remembered
+      if (!err.temporary && !(err instanceof TypeError)) onFail(item);
       console.warn(`Skipping song "${item.title}" by ${item.artist}: ${err.message}`);
     }
   }
