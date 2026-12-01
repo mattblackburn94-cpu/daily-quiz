@@ -1,4 +1,4 @@
-// Looks up images (Wikipedia) and 30s audio previews (Deezer) for generated questions.
+// Looks up images (Wikipedia) and 30s audio previews (Apple Music, then Deezer) for each question.
 const UA = "DailyQuizGenerator/1.0 (quiz generator script)";
 
 export function shuffleOptions(answer, distractors) {
@@ -33,6 +33,20 @@ function firstSentence(text = "") {
   return (m ? m[0] : text).trim();
 }
 
+// Checks a media link really loads (first 1KB), so broken links never reach players
+async function works(url) {
+  try {
+    const res = await fetch(url, { headers: { "User-Agent": UA, Range: "bytes=0-1023" } });
+    await res.body?.cancel();
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
+// Wikipedia only serves thumbnails at standard widths, so ask for one of those
+const STANDARD_WIDTHS = [960, 500, 330];
+
 export async function enrichPictures(items, count, onFail = () => {}) {
   const out = [];
   for (const item of items) {
@@ -40,15 +54,31 @@ export async function enrichPictures(items, count, onFail = () => {}) {
     try {
       const title = encodeURIComponent(item.wikipediaTitle.replace(/ /g, "_"));
       const page = await getJson(`https://en.wikipedia.org/api/rest_v1/page/summary/${title}`);
-      const img = page.originalimage ?? page.thumbnail;
-      if (page.type !== "standard" || !img?.source) throw new Error("no lead image");
-      // Prefer a ~800px thumbnail over a huge original
-      const src = page.thumbnail?.source?.replace(/\/\d+px-/, "/800px-") ?? img.source;
+      const original = page.originalimage;
+      if (page.type !== "standard" || !original?.source) throw new Error("no lead image");
+
+      const candidates = [];
+      if (page.thumbnail?.source) {
+        for (const w of STANDARD_WIDTHS) {
+          if (original.width >= w) candidates.push(page.thumbnail.source.replace(/\/\d+px-/, `/${w}px-`));
+        }
+        candidates.push(page.thumbnail.source);
+      }
+      if (original.width <= 2500) candidates.push(original.source);
+
+      const usable = [];
+      for (const url of candidates) {
+        if (await works(url)) usable.push(url);
+        if (usable.length === 2) break;
+      }
+      if (!usable.length) throw Object.assign(new Error("image links did not load"), { temporary: true });
+
       out.push({
         type: "picture",
         key: item.key,
         question: item.prompt,
-        image: src,
+        image: usable[0],
+        imageFallback: usable[1],
         credit: `Image: Wikipedia — ${page.title}`,
         creditUrl: page.content_urls?.desktop?.page,
         fact: item.fact || firstSentence(page.extract),
@@ -63,34 +93,56 @@ export async function enrichPictures(items, count, onFail = () => {}) {
   return out;
 }
 
+const matches = (item, artist, title) => norm(artist) === norm(item.artist) && norm(title).startsWith(norm(item.title));
+
+// Apple Music previews: links stay valid, so they're the first choice
+async function applePreview(item) {
+  const term = encodeURIComponent(`${item.artist} ${item.title}`);
+  const res = await getJson(`https://itunes.apple.com/search?term=${term}&media=music&entity=song&country=gb&limit=25`);
+  const t = (res.results ?? []).find((r) => r.previewUrl && matches(item, r.artistName, r.trackName));
+  if (!t || !(await works(t.previewUrl))) return null;
+  return { audio: t.previewUrl, cover: t.artworkUrl100?.replace("100x100", "300x300"), link: t.trackViewUrl };
+}
+
+// Deezer previews: links expire after about 15 minutes, so the page fetches a fresh one when played
+async function deezerPreview(item) {
+  const q = encodeURIComponent(`artist:"${item.artist}" track:"${item.title}"`);
+  const res = await getJson(`https://api.deezer.com/search?q=${q}&limit=10`);
+  const t = (res.data ?? []).find((r) => r.preview && matches(item, r.artist.name, r.title));
+  if (!t) return null;
+  return { audio: t.preview, deezerId: t.id, cover: t.album?.cover_medium, link: t.link };
+}
+
 export async function enrichMusic(items, count, onFail = () => {}) {
   const out = [];
   for (const item of items) {
     if (out.length >= count) break;
-    try {
-      const q = encodeURIComponent(`artist:"${item.artist}" track:"${item.title}"`);
-      const res = await getJson(`https://api.deezer.com/search?q=${q}&limit=10`);
-      const match = (res.data ?? []).find(
-        (t) => t.preview && norm(t.artist.name) === norm(item.artist) && norm(t.title).startsWith(norm(item.title)),
-      );
-      if (!match) throw new Error("no matching preview");
-      const label = (s) => `${s.title} — ${s.artist}`;
-      out.push({
-        type: "music",
-        key: item.key,
-        question: "Name that tune",
-        audio: match.preview,
-        cover: match.album?.cover_medium,
-        link: match.link,
-        year: item.year,
-        fact: item.fact,
-        ...shuffleOptions(label(item), item.distractors.map(label)),
-      });
-    } catch (err) {
-      // Network problems and rate limits are retried another day; real "not found" results are remembered
-      if (!err.temporary && !(err instanceof TypeError)) onFail(item);
-      console.warn(`Skipping song "${item.title}" by ${item.artist}: ${err.message}`);
+    let temporary = false;
+    let found = null;
+    for (const source of [applePreview, deezerPreview]) {
+      try {
+        found = await source(item);
+      } catch (err) {
+        temporary ||= err.temporary || err instanceof TypeError;
+        console.warn(`${source.name} failed for "${item.title}": ${err.message}`);
+      }
+      if (found) break;
     }
+    if (!found) {
+      if (!temporary) onFail(item);
+      console.warn(`Skipping song "${item.title}" by ${item.artist}: no playable preview`);
+      continue;
+    }
+    const label = (s) => `${s.title} — ${s.artist}`;
+    out.push({
+      type: "music",
+      key: item.key,
+      question: "Name that tune",
+      ...found,
+      year: item.year,
+      fact: item.fact,
+      ...shuffleOptions(label(item), item.distractors.map(label)),
+    });
   }
   return out;
 }

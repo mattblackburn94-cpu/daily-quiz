@@ -71,8 +71,8 @@ function renderQuestion(round, q) {
   if (q.type === "picture") {
     const blurred = stage === 0 && !done;
     media = `
-      <img class="picture" src="${esc(q.image)}" alt="Mystery picture" style="filter:${blurred ? "blur(18px)" : "none"}">
-      <p class="credit muted">${q.creditUrl ? `<a href="${esc(q.creditUrl)}" target="_blank" rel="noopener">${esc(q.credit)}</a>` : esc(q.credit ?? "")}</p>
+      <img class="picture" id="pic" src="${esc(q.image)}" alt="Mystery picture" style="filter:${blurred ? "blur(18px)" : "none"}">
+      ${done ? `<p class="credit muted">${q.creditUrl ? `<a href="${esc(q.creditUrl)}" target="_blank" rel="noopener">${esc(q.credit)}</a>` : esc(q.credit ?? "")}</p>` : ""}
       ${!done && stage === 0 ? `<button id="reveal">Reveal picture (worth 1 point)</button>` : ""}`;
   } else if (q.type === "music") {
     const secs = done ? CLIP_STEPS.at(-1) : CLIP_STEPS[stage];
@@ -111,7 +111,38 @@ function renderQuestion(round, q) {
   on("reveal", () => { state.stage[key] = 1; save(); render(); });
   on("more", () => { state.stage[key] = stage + 1; save(); render(); play(q, CLIP_STEPS[stage + 1]); });
   on("play", () => play(q, done ? CLIP_STEPS.at(-1) : CLIP_STEPS[stage]));
+
+  const pic = document.getElementById("pic");
+  if (pic) pic.onerror = () => {
+    if (q.imageFallback && pic.src !== q.imageFallback) pic.src = q.imageFallback;
+    else pic.insertAdjacentHTML("afterend", `<p class="notice">This picture didn't load. Try refreshing the page.</p>`);
+  };
+  if (q.type === "music") prepareAudio(q);
   on("next", next);
+}
+
+// Deezer preview links expire after about 15 minutes, so fetch a fresh one when the song comes up.
+// Deezer's API has no CORS support, so this uses its JSONP output.
+const freshLinks = {};
+function refreshDeezer(id) {
+  return (freshLinks[id] ??= new Promise((resolve) => {
+    const cb = `dz${id}_${Date.now()}`;
+    const s = document.createElement("script");
+    const done = (url) => { delete window[cb]; s.remove(); resolve(url); };
+    window[cb] = (data) => done(data?.preview || null);
+    s.onerror = () => done(null);
+    setTimeout(() => done(null), 8000);
+    s.src = `https://api.deezer.com/track/${encodeURIComponent(id)}?output=jsonp&callback=${cb}`;
+    document.head.appendChild(s);
+  }));
+}
+
+async function prepareAudio(q) {
+  if (q.deezerId) {
+    const url = await refreshDeezer(q.deezerId);
+    if (url) q.audio = url;
+  }
+  if (audio.src !== q.audio && audio.paused) { audio.src = q.audio; audio.load(); }
 }
 
 function play(q, secs) {
