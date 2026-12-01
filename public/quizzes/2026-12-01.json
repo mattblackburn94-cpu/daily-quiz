@@ -1,0 +1,309 @@
+{
+  "date": "2026-12-01",
+  "theme": "",
+  "rounds": [
+    {
+      "id": "general",
+      "name": "General Knowledge",
+      "questions": [
+        {
+          "type": "text",
+          "question": "How many legal balls are in an over in cricket?",
+          "category": "Sport",
+          "fact": "",
+          "options": [
+            "6",
+            "8",
+            "5",
+            "10"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "type": "text",
+          "question": "Which king put his seal to Magna Carta in 1215?",
+          "category": "History",
+          "fact": "",
+          "options": [
+            "Edward I",
+            "Henry II",
+            "King John",
+            "Richard I"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "type": "text",
+          "question": "What is the capital of Wales?",
+          "category": "Geography",
+          "fact": "Cardiff was officially named the capital in 1955.",
+          "options": [
+            "Swansea",
+            "Wrexham",
+            "Cardiff",
+            "Newport"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "type": "text",
+          "question": "What was the name of the sheep that was the first mammal cloned from an adult cell?",
+          "category": "Science",
+          "fact": "She was born at the Roslin Institute near Edinburgh in 1996.",
+          "options": [
+            "Rosie",
+            "Bella",
+            "Daisy",
+            "Dolly"
+          ],
+          "answerIndex": 3
+        },
+        {
+          "type": "text",
+          "question": "What was the name of the Stephensons' locomotive that won the 1829 Rainhill Trials?",
+          "category": "Transport",
+          "fact": "",
+          "options": [
+            "Locomotion",
+            "Mallard",
+            "Puffing Billy",
+            "Rocket"
+          ],
+          "answerIndex": 3
+        },
+        {
+          "type": "text",
+          "question": "In Scotland, what is a \"wee dram\"?",
+          "category": "Language",
+          "fact": "",
+          "options": [
+            "A cup of tea",
+            "A short walk",
+            "A small child",
+            "A small whisky"
+          ],
+          "answerIndex": 3
+        },
+        {
+          "type": "text",
+          "question": "Which Brontë sister wrote \"Wuthering Heights\"?",
+          "category": "Literature",
+          "fact": "",
+          "options": [
+            "Anne",
+            "Emily",
+            "Charlotte",
+            "Branwell"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "type": "text",
+          "question": "Who painted \"The Fighting Temeraire\"?",
+          "category": "Art",
+          "fact": "",
+          "options": [
+            "George Stubbs",
+            "J.M.W. Turner",
+            "John Constable",
+            "Thomas Lawrence"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "type": "text",
+          "question": "What is the collective noun for a group of crows?",
+          "category": "Nature",
+          "fact": "",
+          "options": [
+            "A gaggle",
+            "A murder",
+            "A parliament",
+            "A murmuration"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "type": "text",
+          "question": "What is a formal vote in the House of Commons called?",
+          "category": "Politics",
+          "fact": "",
+          "options": [
+            "A reading",
+            "A division",
+            "A motion",
+            "A whip"
+          ],
+          "answerIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "picture",
+      "name": "Picture Round",
+      "questions": [
+        {
+          "type": "picture",
+          "question": "Name this stadium",
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Scotland_v_Argentina_Rugby_Union_International_at_a_full_Murrayfield_-_geograph.org.uk_-_8195739.jpg/800px-Scotland_v_Argentina_Rugby_Union_International_at_a_full_Murrayfield_-_geograph.org.uk_-_8195739.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "credit": "Image: Wikipedia — Murrayfield Stadium",
+          "creditUrl": "https://en.wikipedia.org/wiki/Murrayfield_Stadium",
+          "fact": "Murrayfield Stadium is a rugby union stadium located in the area of the same name in Edinburgh, Scotland.",
+          "options": [
+            "Etihad Stadium",
+            "Murrayfield Stadium",
+            "Wembley Stadium",
+            "Celtic Park"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "type": "picture",
+          "question": "Name this dish",
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Vegan_apple_crumble_%288293111737%29.jpg/800px-Vegan_apple_crumble_%288293111737%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "credit": "Image: Wikipedia — Crumble",
+          "creditUrl": "https://en.wikipedia.org/wiki/Crumble",
+          "fact": "A crumble or crisp is a baked fruit dessert with a streusel like topping, made with flour, sugar and fat.",
+          "options": [
+            "Shepherd's pie",
+            "Victoria sponge",
+            "Crumble",
+            "Full English breakfast"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "type": "picture",
+          "question": "Name this natural landmark",
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/White_Cliffs_of_Dover_02.JPG/800px-White_Cliffs_of_Dover_02.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "credit": "Image: Wikipedia — White Cliffs of Dover",
+          "creditUrl": "https://en.wikipedia.org/wiki/White_Cliffs_of_Dover",
+          "fact": "The White Cliffs of Dover are the region of English coastline facing the Strait of Dover and France.",
+          "options": [
+            "Kynance Cove",
+            "Aira Force",
+            "Brimham Rocks",
+            "White Cliffs of Dover"
+          ],
+          "answerIndex": 3
+        },
+        {
+          "type": "picture",
+          "question": "Who is this?",
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Portrait_of_Sir_Isaac_Newton%2C_1689_%28brightened%29.jpg/800px-Portrait_of_Sir_Isaac_Newton%2C_1689_%28brightened%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "credit": "Image: Wikipedia — Isaac Newton",
+          "creditUrl": "https://en.wikipedia.org/wiki/Isaac_Newton",
+          "fact": "Sir Isaac Newton was an English polymath who was a mathematician, physicist, astronomer, alchemist, theologian, historian and inventor.",
+          "options": [
+            "Isaac Newton",
+            "Elizabeth I",
+            "Oliver Cromwell",
+            "William Shakespeare"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "type": "picture",
+          "question": "Name this landmark",
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Buckingham_Palace_London_Morning_2020_01_%28cropped%29.jpg/800px-Buckingham_Palace_London_Morning_2020_01_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "credit": "Image: Wikipedia — Buckingham Palace",
+          "creditUrl": "https://en.wikipedia.org/wiki/Buckingham_Palace",
+          "fact": "Buckingham Palace is the official residence and administrative headquarters of the monarch of the United Kingdom in London, England.",
+          "options": [
+            "Buckingham Palace",
+            "Radcliffe Camera",
+            "Tower of London",
+            "Wallace Monument"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "music",
+      "name": "Name That Intro",
+      "questions": [
+        {
+          "type": "music",
+          "question": "Name that tune",
+          "audio": "https://cdnt-preview.dzcdn.net/api/1/1/0/3/8/0/038710b50afa495e8339a056c32f9057.mp3?hdnea=exp=1796153651~acl=/api/1/1/0/3/8/0/038710b50afa495e8339a056c32f9057.mp3*~data=user_id=0,application_id=42~hmac=d440edf1474259a801a154bb043d9e8905c62dd60c53284884c66f9cc53d2c77",
+          "cover": "https://cdn-images.dzcdn.net/images/cover/1dbb7d7bee08ed2b18deabffd675bd36/250x250-000000-80-0-0.jpg",
+          "link": "https://www.deezer.com/track/69924599",
+          "year": 1979,
+          "fact": "",
+          "options": [
+            "Our House — Madness",
+            "Kids in America — Kim Wilde",
+            "God Save the Queen — Sex Pistols",
+            "London Calling — The Clash"
+          ],
+          "answerIndex": 3
+        },
+        {
+          "type": "music",
+          "question": "Name that tune",
+          "audio": "https://cdnt-preview.dzcdn.net/api/1/1/9/f/a/0/9fa175fb6191236549aafa6f05869e33.mp3?hdnea=exp=1796153651~acl=/api/1/1/9/f/a/0/9fa175fb6191236549aafa6f05869e33.mp3*~data=user_id=0,application_id=42~hmac=e0f8594ba07b6d47d8fe5f85098a5aa2ecfe2682dc8efb81dbfa5c213b9f3ccb",
+          "cover": "https://cdn-images.dzcdn.net/images/cover/48f9a8dd7fc303b3b1379c3b8f5a485b/250x250-000000-80-0-0.jpg",
+          "link": "https://www.deezer.com/track/10196781",
+          "year": 2010,
+          "fact": "",
+          "options": [
+            "Someone Like You — Adele",
+            "Hold My Hand — Jess Glynne",
+            "Pass Out — Tinie Tempah",
+            "Only Love Can Hurt Like This — Paloma Faith"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "type": "music",
+          "question": "Name that tune",
+          "audio": "https://cdnt-preview.dzcdn.net/api/1/1/6/5/f/0/65f8cdd2b5a3e63726c95e9f633bc1b3.mp3?hdnea=exp=1796153651~acl=/api/1/1/6/5/f/0/65f8cdd2b5a3e63726c95e9f633bc1b3.mp3*~data=user_id=0,application_id=42~hmac=b6c8121c834f93fbab16b3924b76d2fedf6ef939586141e4a0632727ba3a8b64",
+          "cover": "https://cdn-images.dzcdn.net/images/cover/884deb9902213e00195d3d696965b080/250x250-000000-80-0-0.jpg",
+          "link": "https://www.deezer.com/track/365067",
+          "year": 2007,
+          "fact": "",
+          "options": [
+            "Dry Your Eyes — The Streets",
+            "Club Foot — Kasabian",
+            "Somewhere Only We Know — Keane",
+            "Bleeding Love — Leona Lewis"
+          ],
+          "answerIndex": 3
+        },
+        {
+          "type": "music",
+          "question": "Name that tune",
+          "audio": "https://cdnt-preview.dzcdn.net/api/1/1/6/c/6/0/6c632a2c29c4701994198accbb2434b1.mp3?hdnea=exp=1796153651~acl=/api/1/1/6/c/6/0/6c632a2c29c4701994198accbb2434b1.mp3*~data=user_id=0,application_id=42~hmac=c3eb46eb559e986a377313dce802e202ba9fdd240da49133f46acec74547c83b",
+          "cover": "https://cdn-images.dzcdn.net/images/cover/cd7b09177d233e7c11bd93bcaf466e5e/250x250-000000-80-0-0.jpg",
+          "link": "https://www.deezer.com/track/616963582",
+          "year": 2019,
+          "fact": "",
+          "options": [
+            "Hello — Adele",
+            "Don't Call Me Up — Mabel",
+            "Seventeen Going Under — Sam Fender",
+            "Levitating — Dua Lipa"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "type": "music",
+          "question": "Name that tune",
+          "audio": "https://cdnt-preview.dzcdn.net/api/1/1/0/b/3/0/0b3d23def8a9fe0b0a861a17fd7dda61.mp3?hdnea=exp=1796153652~acl=/api/1/1/0/b/3/0/0b3d23def8a9fe0b0a861a17fd7dda61.mp3*~data=user_id=0,application_id=42~hmac=259f3c813657b14ba70b70d388ecc9511f6f514d4cf1360f70eb3d05f31785b9",
+          "cover": "https://cdn-images.dzcdn.net/images/cover/4b8ab9c1f112b63c07e3983b98e98006/250x250-000000-80-0-0.jpg",
+          "link": "https://www.deezer.com/track/4092329741",
+          "year": 1979,
+          "fact": "",
+          "options": [
+            "Don't Stop Me Now — Queen",
+            "Tainted Love — Soft Cell",
+            "In the Air Tonight — Phil Collins",
+            "Hungry Like the Wolf — Duran Duran"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    }
+  ]
+}
