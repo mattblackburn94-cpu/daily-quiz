@@ -27,8 +27,17 @@ for (const s of bank.music) {
   if (!Number.isInteger(s.year)) problems.push(`song "${s.title}" needs a year`);
 }
 
-const days = Math.min(bank.gk.easy.length / 3, bank.gk.medium.length / 4, bank.gk.hard.length / 3, bank.pictures.length / 5, bank.music.length / 5);
+const answerSeen = new Set();
+for (const r of bank.rare) {
+  if (r.answers.length < 3) problems.push(`rare question "${r.question}" needs at least 3 answers`);
+  const names = r.answers.flatMap((a) => [a.name, ...a.alts].map((x) => x.toLowerCase()));
+  const dupes = names.filter((n, i) => names.indexOf(n) !== i);
+  if (dupes.length) problems.push(`rare question "${r.question}" lists "${dupes[0]}" twice`);
+}
+
+const days = Math.min(bank.rare.length,(bank.gk.easy.length / 22) * 7, (bank.gk.medium.length / 24) * 7, (bank.gk.hard.length / 24) * 7, bank.pictures.length / 5, bank.music.length / 5);
 console.log(`General knowledge: ${bank.gk.easy.length} easy, ${bank.gk.medium.length} medium, ${bank.gk.hard.length} hard`);
+console.log(`Rare answer questions: ${bank.rare.length}`);
 console.log(`Pictures: ${bank.pictures.length} in ${Object.keys(groups).length} groups. Songs: ${bank.music.length}`);
 console.log(`Enough for about ${Math.floor(days)} days before questions start repeating.`);
 if (problems.length) {

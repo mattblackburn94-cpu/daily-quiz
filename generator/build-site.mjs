@@ -25,6 +25,9 @@ await stamp("index.html", [
   ['href="style.css"', `href="style.css?v=${version}"`],
   ['src="app.js"', `src="app.js?v=${version}"`],
 ]);
-await stamp("app.js", [['from "./account.js"', `from "./account.js?v=${version}"`]]);
+await stamp("app.js", [
+  ['from "./account.js"', `from "./account.js?v=${version}"`],
+  ['from "./match.js"', `from "./match.js?v=${version}"`],
+]);
 await stamp("account.js", [['from "./config.js"', `from "./config.js?v=${version}"`]]);
 console.log(`Built _site (version ${version})`);

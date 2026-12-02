@@ -85,6 +85,7 @@ export async function enrichPictures(items, count, onFail = () => {}) {
         credit: `Image: Wikipedia — ${page.title}`,
         creditUrl: page.content_urls?.desktop?.page,
         fact: item.fact || firstSentence(page.extract),
+        alts: item.wikipediaTitle && item.wikipediaTitle !== item.answer ? [item.wikipediaTitle.replace(/\s*\(.*\)$/, "")] : [],
         ...shuffleOptions(item.answer, item.distractors, `${item.seed ?? ""}|${item.key ?? item.answer}`),
       });
     } catch (err) {

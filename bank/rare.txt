@@ -1,0 +1,355 @@
+# Rare Answer round: one open question a day. Any valid answer scores; rarer answers score more.
+# Format: a "Q:" line, then one line per valid answer: "zone: Answer / alternative / alternative".
+# Zones run from 1 (obvious, 10 points) to 6 (very rare, 100 points). Leave a blank line between questions.
+# The list must contain EVERY valid answer, or players will be told a right answer is wrong.
+
+Q: Name a member of the Beatles (any line-up)
+1: John Lennon / Lennon / John
+1: Paul McCartney / McCartney / Paul
+2: Ringo Starr / Ringo / Starr
+3: George Harrison / Harrison / George
+6: Pete Best
+6: Stuart Sutcliffe / Stu Sutcliffe / Sutcliffe
+
+Q: Name one of Henry VIII's six wives
+2: Anne Boleyn / Boleyn
+2: Catherine of Aragon / Katherine of Aragon / Aragon
+3: Jane Seymour / Seymour
+4: Anne of Cleves / Cleves
+4: Catherine Parr / Katherine Parr / Parr
+5: Catherine Howard / Kathryn Howard / Howard
+
+Q: Name a London Underground line
+1: Central
+1: Northern
+1: Victoria
+2: Piccadilly
+2: District
+2: Jubilee
+3: Circle
+3: Bakerloo
+4: Metropolitan
+5: Hammersmith & City / Hammersmith and City
+6: Waterloo & City / Waterloo and City
+
+Q: Name one of the eight cities in Scotland
+1: Edinburgh
+1: Glasgow
+2: Aberdeen
+2: Dundee
+3: Inverness
+4: Stirling
+4: Perth
+6: Dunfermline
+
+Q: Name one of the seven cities in Wales
+1: Cardiff
+2: Swansea
+3: Newport
+4: St Davids / St David's / Saint Davids
+5: Bangor
+5: Wrexham
+6: St Asaph / Saint Asaph
+
+Q: Name one of the six cities in Northern Ireland
+1: Belfast
+2: Derry / Londonderry
+3: Armagh
+4: Newry
+4: Lisburn
+6: Bangor
+
+Q: Name a property on the UK Monopoly board (not a station or utility)
+1: Mayfair
+1: Park Lane
+1: Old Kent Road
+2: Oxford Street
+2: Regent Street
+2: Bond Street
+2: Trafalgar Square
+2: Leicester Square
+3: Piccadilly
+3: Whitechapel Road / Whitechapel
+3: Pall Mall
+3: Fleet Street
+3: Strand / The Strand
+4: Coventry Street
+4: Whitehall
+4: Euston Road
+4: Bow Street
+4: The Angel Islington / Angel Islington / The Angel
+5: Pentonville Road
+5: Marlborough Street
+5: Vine Street
+5: Northumberland Avenue
+
+Q: Name a sea area from the BBC Shipping Forecast
+1: Dogger
+2: Viking
+2: Thames
+2: Dover
+2: Irish Sea
+3: Fisher
+3: German Bight
+3: Humber
+3: Wight
+3: Portland
+3: Plymouth
+3: Biscay
+3: Rockall
+3: Malin
+3: Hebrides
+3: Fastnet
+3: Lundy
+3: Forth
+3: Tyne
+4: Cromarty
+4: Forties
+4: Shannon
+4: Fair Isle
+4: Faeroes / Faroes / Faroe
+4: Bailey
+4: Sole
+4: Trafalgar
+5: FitzRoy / Fitz Roy
+5: North Utsire
+5: South Utsire
+5: Southeast Iceland / South East Iceland
+
+Q: Name a planet in our solar system
+1: Mars
+1: Jupiter
+1: Earth
+2: Saturn
+2: Venus
+3: Mercury
+3: Neptune
+4: Uranus
+
+Q: Name a Spice Girl (real name or nickname)
+1: Victoria Beckham / Posh / Posh Spice / Victoria Adams / Victoria
+2: Geri Halliwell / Ginger / Ginger Spice / Geri Horner / Geri
+2: Mel B / Melanie Brown / Scary / Scary Spice
+3: Emma Bunton / Baby / Baby Spice / Emma
+3: Mel C / Melanie Chisholm / Sporty / Sporty Spice
+
+Q: Name a member of One Direction
+1: Harry Styles / Harry / Styles
+2: Niall Horan / Niall / Horan
+2: Louis Tomlinson / Louis / Tomlinson
+2: Zayn Malik / Zayn / Malik
+3: Liam Payne / Liam / Payne
+
+Q: Name a Teletubby
+1: Tinky Winky
+1: Po
+2: Laa-Laa / Laa Laa / Lala / La La
+2: Dipsy
+
+Q: Name one of the Brontë siblings
+1: Charlotte / Charlotte Bronte
+1: Emily / Emily Bronte
+2: Anne / Anne Bronte
+5: Branwell / Branwell Bronte
+6: Maria / Maria Bronte
+6: Elizabeth / Elizabeth Bronte
+
+Q: Name a Hogwarts house
+1: Gryffindor
+1: Slytherin
+2: Hufflepuff
+3: Ravenclaw
+
+Q: Name a Tudor monarch
+1: Henry VIII / Henry the Eighth / Henry 8
+1: Elizabeth I / Elizabeth the First / Elizabeth 1
+2: Henry VII / Henry the Seventh / Henry 7
+3: Mary I / Mary Tudor / Bloody Mary / Mary 1 / Mary the First
+4: Edward VI / Edward the Sixth / Edward 6
+6: Lady Jane Grey / Jane Grey
+
+Q: Name a member of Monty Python
+1: John Cleese / Cleese
+2: Michael Palin / Palin
+2: Eric Idle / Idle
+3: Terry Jones
+3: Terry Gilliam / Gilliam
+4: Graham Chapman / Chapman
+
+Q: Name a member of Take That (any line-up)
+1: Gary Barlow / Barlow / Gary
+1: Robbie Williams / Robbie
+2: Mark Owen / Owen
+3: Howard Donald / Howard
+3: Jason Orange / Orange / Jason
+
+Q: Name one of Enid Blyton's Famous Five
+1: Timmy
+2: George / Georgina
+2: Julian
+3: Dick
+3: Anne
+
+Q: Name a suspect in Cluedo (any edition)
+1: Colonel Mustard / Mustard
+1: Miss Scarlett / Miss Scarlet / Scarlett / Scarlet
+2: Professor Plum / Plum
+2: Mrs Peacock / Peacock
+3: Reverend Green / Rev Green / Mr Green / Green
+3: Mrs White / White
+6: Dr Orchid / Doctor Orchid / Orchid
+
+Q: Name a weapon in Cluedo (UK edition)
+1: Candlestick
+1: Rope
+2: Dagger / Knife
+2: Revolver / Gun / Pistol
+3: Lead Piping / Lead Pipe
+3: Spanner / Wrench
+
+Q: Name a UK coin in circulation today
+1: £1 / One pound / Pound coin / Pound
+1: £2 / Two pound / Two pounds
+2: 50p / Fifty pence
+2: 20p / Twenty pence
+2: 10p / Ten pence
+3: 5p / Five pence
+3: 2p / Two pence / Tuppence
+3: 1p / One penny / Penny
+
+Q: Name a club that has won the Premier League
+1: Manchester United / Man Utd / Man United
+1: Liverpool
+1: Arsenal
+1: Chelsea
+1: Manchester City / Man City
+4: Leicester City / Leicester
+5: Blackburn Rovers / Blackburn
+
+Q: Name a play by William Shakespeare
+1: Romeo and Juliet / Romeo & Juliet
+1: Hamlet
+1: Macbeth
+2: Othello
+2: King Lear
+2: A Midsummer Night's Dream / Midsummer Night's Dream
+2: The Merchant of Venice / Merchant of Venice
+2: Julius Caesar
+2: Twelfth Night
+2: The Tempest
+2: Much Ado About Nothing
+3: As You Like It
+3: Richard III
+3: Henry V
+3: The Taming of the Shrew / Taming of the Shrew
+3: Antony and Cleopatra / Antony & Cleopatra
+3: The Winter's Tale / Winter's Tale
+3: The Comedy of Errors / Comedy of Errors
+3: Measure for Measure
+3: The Merry Wives of Windsor / Merry Wives of Windsor
+4: Henry IV / Henry IV Part 1 / Henry IV Part 2
+4: Richard II
+4: King John
+4: Coriolanus
+4: Titus Andronicus
+4: Troilus and Cressida
+4: All's Well That Ends Well
+4: Love's Labour's Lost
+4: Cymbeline
+4: The Two Gentlemen of Verona / Two Gentlemen of Verona
+4: Henry VI / Henry VI Part 1 / Henry VI Part 2 / Henry VI Part 3
+4: Henry VIII
+5: Timon of Athens
+5: Pericles / Pericles, Prince of Tyre
+6: The Two Noble Kinsmen / Two Noble Kinsmen
+6: Edward III
+
+Q: Name a Wallace and Gromit film
+1: The Wrong Trousers
+1: A Close Shave
+2: A Grand Day Out
+2: The Curse of the Were-Rabbit / Curse of the Were-Rabbit / Curse of the Were Rabbit
+3: A Matter of Loaf and Death
+3: Vengeance Most Fowl
+
+Q: Name a country that shares a land border with France
+1: Spain
+1: Germany
+1: Italy
+1: Belgium
+2: Switzerland
+3: Luxembourg
+3: Monaco
+4: Andorra
+6: Brazil
+6: Suriname
+6: Netherlands / The Netherlands
+
+Q: Name a national park in England
+1: Lake District
+1: Peak District
+2: Yorkshire Dales
+2: Dartmoor
+2: New Forest
+3: North York Moors
+3: South Downs
+3: Exmoor
+4: Northumberland
+5: The Broads / Norfolk Broads / Broads
+
+Q: Name a London mainline railway terminus
+1: King's Cross / Kings Cross
+1: Paddington
+1: Waterloo
+1: Euston
+2: Victoria
+2: Liverpool Street
+2: St Pancras / Saint Pancras
+3: London Bridge
+3: Charing Cross
+3: Marylebone
+4: Cannon Street
+4: Fenchurch Street
+5: Blackfriars
+5: Moorgate
+
+Q: Name a British Prime Minister who served in the 20th century
+1: Winston Churchill / Churchill
+1: Margaret Thatcher / Thatcher
+1: Tony Blair / Blair
+2: John Major / Major
+2: Harold Wilson / Wilson
+2: Clement Attlee / Attlee
+2: Neville Chamberlain / Chamberlain
+3: Edward Heath / Ted Heath / Heath
+3: James Callaghan / Jim Callaghan / Callaghan
+3: Harold Macmillan / Macmillan
+3: Anthony Eden / Eden
+3: David Lloyd George / Lloyd George
+4: Stanley Baldwin / Baldwin
+4: Ramsay MacDonald / MacDonald
+4: Alec Douglas-Home / Douglas-Home / Alec Douglas Home
+4: H. H. Asquith / Herbert Asquith / Asquith
+5: Arthur Balfour / Balfour
+5: Bonar Law / Andrew Bonar Law
+5: Henry Campbell-Bannerman / Campbell-Bannerman
+5: Lord Salisbury / Salisbury
+
+Q: Name a county that borders Greater London
+1: Kent
+1: Surrey
+1: Essex
+2: Hertfordshire
+3: Buckinghamshire
+5: Berkshire
+
+Q: Name a character from A. A. Milne's Winnie-the-Pooh books
+1: Winnie-the-Pooh / Winnie the Pooh / Pooh / Pooh Bear
+1: Tigger
+1: Eeyore
+1: Piglet
+2: Christopher Robin
+2: Owl
+2: Rabbit
+3: Kanga
+3: Roo

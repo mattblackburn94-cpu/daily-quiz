@@ -9,6 +9,17 @@ import { writeQuiz, readJson, today, ROOT, QUIZ_DIR } from "./store.mjs";
 const BANK = path.join(ROOT, "bank");
 const USED_FILE = path.join(ROOT, "generator", "bank-used.json");
 const PLAN = { easy: 3, medium: 4, hard: 3, picture: 5, music: 5 };
+// The quiz gets harder through the week: [easy, medium, hard] general knowledge questions per day
+const WEEK = [
+  { day: "Sunday", label: "Brutal", mix: [1, 3, 6] },
+  { day: "Monday", label: "Gentle", mix: [5, 3, 2] },
+  { day: "Tuesday", label: "Steady", mix: [4, 4, 2] },
+  { day: "Wednesday", label: "Tricky", mix: [3, 4, 3] },
+  { day: "Thursday", label: "Tough", mix: [3, 3, 4] },
+  { day: "Friday", label: "Hard", mix: [2, 4, 4] },
+  { day: "Saturday", label: "Very hard", mix: [2, 3, 5] },
+];
+const ZONE_POINTS = { 1: 10, 2: 25, 3: 40, 4: 60, 5: 80, 6: 100 };
 const SPARES = 8; // extra candidates in case a picture or song can't be found
 
 async function readLines(file) {
@@ -59,10 +70,31 @@ export async function loadBank() {
   const pictures = (await readLines("pictures.txt")).map(([group, title, answer]) => ({
     key: `pic:${title}`, group, wikipediaTitle: title, answer: answer || title,
   }));
+  const rare = await loadRare();
   const music = (await readLines("music.txt")).map(([artist, title, year]) => ({
     key: `music:${artist}|${title}`, artist, title, year: Number(year),
   }));
-  return { gk, pictures, music };
+  return { gk, pictures, music, rare };
+}
+
+// Rare answer questions: a "Q:" line, then "zone: Answer / alternative / ..." lines
+async function loadRare() {
+  const text = await fs.readFile(path.join(BANK, "rare.txt"), "utf8");
+  const questions = [];
+  for (const raw of text.split("\n")) {
+    const l = raw.trim();
+    if (!l || l.startsWith("#")) continue;
+    if (l.startsWith("Q:")) {
+      const question = l.slice(2).trim();
+      questions.push({ key: `rare:${question}`, question, answers: [] });
+      continue;
+    }
+    const m = l.match(/^([1-6])\s*:\s*(.+)$/);
+    if (!m || !questions.length) throw new Error(`rare.txt: can't read line "${l}"`);
+    const [name, ...alts] = m[2].split("/").map((x) => x.trim()).filter(Boolean);
+    questions.at(-1).answers.push({ name, alts, zone: Number(m[1]), points: ZONE_POINTS[m[1]] });
+  }
+  return questions;
 }
 
 const PICTURE_PROMPTS = {
@@ -78,17 +110,20 @@ const PICTURE_PROMPTS = {
 
 export async function buildFromBank(date, bank, used) {
   const rand = seeded(date);
+  const week = WEEK[new Date(date + "T12:00:00Z").getUTCDay()];
+  const mix = { easy: week.mix[0], medium: week.mix[1], hard: week.mix[2] };
 
   const general = [];
   for (const level of ["easy", "medium", "hard"]) {
-    const pool = shuffle(fresh(bank.gk[level], used, PLAN[level], `${level} questions`), rand);
+    if (!mix[level]) continue;
+    const pool = shuffle(fresh(bank.gk[level], used, mix[level], `${level} questions`), rand);
     // Prefer a spread of categories within the day
     const picked = [];
     for (const q of pool) {
-      if (picked.length === PLAN[level]) break;
+      if (picked.length === mix[level]) break;
       if (!general.concat(picked).some((p) => p.category === q.category)) picked.push(q);
     }
-    for (const q of pool) if (picked.length < PLAN[level] && !picked.includes(q)) picked.push(q);
+    for (const q of pool) if (picked.length < mix[level] && !picked.includes(q)) picked.push(q);
     general.push(...picked);
   }
 
@@ -129,9 +164,12 @@ export async function buildFromBank(date, bank, used) {
     enrichMusic(musicItems, PLAN.music, (item) => failed.push(item.key)),
   ]);
 
+  const rarePick = shuffle(fresh(bank.rare, used, 1, "rare answer questions"), rand)[0];
+
   const quiz = {
     date,
     theme: "",
+    difficulty: { day: week.day, label: week.label },
     rounds: [
       {
         id: "general",
@@ -140,6 +178,11 @@ export async function buildFromBank(date, bank, used) {
       },
       { id: "picture", name: "Picture Round", questions: pictures },
       { id: "music", name: "Guess the Song", questions: music },
+      {
+        id: "rare",
+        name: "Rare Answer",
+        questions: [{ type: "rare", key: rarePick.key, question: rarePick.question, answers: rarePick.answers }],
+      },
     ],
   };
   return { quiz, failed };

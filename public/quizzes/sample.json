@@ -1,6 +1,10 @@
 {
   "date": "2026-11-29",
   "theme": "Sample quiz (placeholder media)",
+  "difficulty": {
+    "day": "Sunday",
+    "label": "Brutal"
+  },
   "rounds": [
     {
       "id": "general",
@@ -12,12 +16,12 @@
           "question": "What is the longest river in the United Kingdom?",
           "fact": "The Severn runs about 220 miles from Wales to the Bristol Channel.",
           "options": [
-            "River Severn",
-            "River Tay",
             "River Thames",
+            "River Tay",
+            "River Severn",
             "River Trent"
           ],
-          "answerIndex": 0
+          "answerIndex": 2
         },
         {
           "type": "text",
@@ -26,9 +30,9 @@
           "fact": "EastEnders first aired on 19 February 1985.",
           "options": [
             "EastEnders",
-            "Hollyoaks",
+            "Coronation Street",
             "Emmerdale",
-            "Coronation Street"
+            "Hollyoaks"
           ],
           "answerIndex": 0
         },
@@ -38,12 +42,12 @@
           "question": "At which ground is the Ashes urn kept?",
           "fact": "The urn rarely leaves the MCC Museum at Lord's.",
           "options": [
-            "Lord's",
+            "Edgbaston",
             "The Oval",
-            "Headingley",
-            "Edgbaston"
+            "Lord's",
+            "Headingley"
           ],
-          "answerIndex": 0
+          "answerIndex": 2
         },
         {
           "type": "text",
@@ -52,9 +56,9 @@
           "fact": "The Domesday Book followed twenty years later, in 1086.",
           "options": [
             "1066",
+            "1215",
             "1415",
-            "1086",
-            "1215"
+            "1086"
           ],
           "answerIndex": 0
         },
@@ -65,11 +69,11 @@
           "fact": "By law Stilton can only be made in Leicestershire, Derbyshire and Nottinghamshire.",
           "options": [
             "Somerset",
+            "Leicestershire",
             "Cheshire",
-            "Derbyshire",
-            "Leicestershire"
+            "Derbyshire"
           ],
-          "answerIndex": 3
+          "answerIndex": 1
         },
         {
           "type": "text",
@@ -77,12 +81,12 @@
           "question": "What was the name of Queen Elizabeth II's royal yacht?",
           "fact": "HMY Britannia is now moored in Leith, Edinburgh.",
           "options": [
-            "Sovereign",
-            "Albion",
             "Victoria",
-            "Britannia"
+            "Britannia",
+            "Albion",
+            "Sovereign"
           ],
-          "answerIndex": 3
+          "answerIndex": 1
         },
         {
           "type": "text",
@@ -90,12 +94,12 @@
           "question": "Which Scottish scientist discovered penicillin?",
           "fact": "Fleming noticed the mould in 1928 at St Mary's Hospital, London.",
           "options": [
-            "James Watt",
-            "John Logie Baird",
+            "Alexander Fleming",
             "Joseph Lister",
-            "Alexander Fleming"
+            "John Logie Baird",
+            "James Watt"
           ],
-          "answerIndex": 3
+          "answerIndex": 0
         },
         {
           "type": "text",
@@ -103,12 +107,12 @@
           "question": "In Cockney rhyming slang, what are your 'plates of meat'?",
           "fact": "Often shortened to just 'plates'.",
           "options": [
-            "Hands",
-            "Eyes",
+            "Teeth",
             "Feet",
-            "Teeth"
+            "Hands",
+            "Eyes"
           ],
-          "answerIndex": 2
+          "answerIndex": 1
         },
         {
           "type": "text",
@@ -116,12 +120,12 @@
           "question": "Who was the first female Prime Minister of the United Kingdom?",
           "fact": "She served from 1979 to 1990.",
           "options": [
+            "Liz Truss",
             "Barbara Castle",
-            "Margaret Thatcher",
             "Theresa May",
-            "Liz Truss"
+            "Margaret Thatcher"
           ],
-          "answerIndex": 1
+          "answerIndex": 3
         },
         {
           "type": "text",
@@ -129,12 +133,12 @@
           "question": "What is the smallest city in the UK by population?",
           "fact": "St Davids in Pembrokeshire has fewer than 2,000 residents.",
           "options": [
-            "St Davids",
             "Armagh",
+            "Ely",
             "Wells",
-            "Ely"
+            "St Davids"
           ],
-          "answerIndex": 0
+          "answerIndex": 3
         }
       ]
     },
@@ -149,12 +153,12 @@
           "credit": "Placeholder image",
           "fact": "In the real quiz this is a Wikipedia photo.",
           "options": [
-            "Big Ben",
             "The Shard",
-            "St Paul's Cathedral",
-            "Tower Bridge"
+            "Tower Bridge",
+            "Big Ben",
+            "St Paul's Cathedral"
           ],
-          "answerIndex": 0
+          "answerIndex": 2
         },
         {
           "type": "picture",
@@ -163,9 +167,9 @@
           "credit": "Placeholder image",
           "fact": "In the real quiz this is a Wikipedia photo.",
           "options": [
-            "Toad in the hole",
-            "Ploughman's lunch",
             "Cornish pasty",
+            "Ploughman's lunch",
+            "Toad in the hole",
             "Full English breakfast"
           ],
           "answerIndex": 3
@@ -177,12 +181,12 @@
           "credit": "Placeholder image",
           "fact": "In the real quiz this is a Wikipedia photo.",
           "options": [
-            "Edinburgh Castle",
-            "Stirling Castle",
             "Balmoral",
+            "Stirling Castle",
+            "Edinburgh Castle",
             "Eilean Donan"
           ],
-          "answerIndex": 0
+          "answerIndex": 2
         },
         {
           "type": "picture",
@@ -206,9 +210,9 @@
           "fact": "In the real quiz this is a Wikipedia photo.",
           "options": [
             "Snowdon (Yr Wyddfa)",
-            "Pen y Fan",
             "Ben Nevis",
-            "Scafell Pike"
+            "Scafell Pike",
+            "Pen y Fan"
           ],
           "answerIndex": 0
         }
@@ -223,70 +227,130 @@
           "question": "Which song is this?",
           "audio": "sample/tune0.wav",
           "year": 1995,
-          "fact": "In the real quiz this is a Deezer preview clip.",
+          "fact": "In the real quiz this is an Apple Music preview.",
           "options": [
-            "Wonderwall — Oasis",
-            "Parklife — Blur",
+            "Bitter Sweet Symphony — The Verve",
             "Common People — Pulp",
-            "Bitter Sweet Symphony — The Verve"
+            "Parklife — Blur",
+            "Wonderwall — Oasis"
           ],
-          "answerIndex": 0
+          "answerIndex": 3
         },
         {
           "type": "music",
           "question": "Which song is this?",
           "audio": "sample/tune1.wav",
           "year": 1996,
-          "fact": "In the real quiz this is a Deezer preview clip.",
+          "fact": "In the real quiz this is an Apple Music preview.",
           "options": [
-            "Don't Look Back in Anger — Oasis",
-            "Disco 2000 — Pulp",
             "Song 2 — Blur",
-            "Alright — Supergrass"
+            "Alright — Supergrass",
+            "Disco 2000 — Pulp",
+            "Don't Look Back in Anger — Oasis"
           ],
-          "answerIndex": 0
+          "answerIndex": 3
         },
         {
           "type": "music",
           "question": "Which song is this?",
           "audio": "sample/tune2.wav",
           "year": 2004,
-          "fact": "In the real quiz this is a Deezer preview clip.",
+          "fact": "In the real quiz this is an Apple Music preview.",
           "options": [
-            "I Predict a Riot — Kaiser Chiefs",
             "Mr. Brightside — The Killers",
             "Chelsea Dagger — The Fratellis",
+            "I Predict a Riot — Kaiser Chiefs",
             "Take Me Out — Franz Ferdinand"
           ],
-          "answerIndex": 1
+          "answerIndex": 0
         },
         {
           "type": "music",
           "question": "Which song is this?",
           "audio": "sample/tune3.wav",
           "year": 1967,
-          "fact": "In the real quiz this is a Deezer preview clip.",
+          "fact": "In the real quiz this is an Apple Music preview.",
           "options": [
             "Penny Lane — The Beatles",
-            "Waterloo Sunset — The Kinks",
+            "My Generation — The Who",
             "Paint It Black — The Rolling Stones",
-            "My Generation — The Who"
+            "Waterloo Sunset — The Kinks"
           ],
-          "answerIndex": 1
+          "answerIndex": 3
         },
         {
           "type": "music",
           "question": "Which song is this?",
           "audio": "sample/tune4.wav",
           "year": 2017,
-          "fact": "In the real quiz this is a Deezer preview clip.",
+          "fact": "In the real quiz this is an Apple Music preview.",
           "options": [
             "Shape of You — Ed Sheeran",
+            "As It Was — Harry Styles",
             "Someone You Loved — Lewis Capaldi",
-            "Watermelon Sugar — Harry Styles",
-            "As It Was — Harry Styles"
+            "Watermelon Sugar — Harry Styles"
           ],
           "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "rare",
+      "name": "Rare Answer",
+      "questions": [
+        {
+          "type": "rare",
+          "question": "Name one of Henry VIII's six wives",
+          "answers": [
+            {
+              "name": "Anne Boleyn",
+              "alts": [
+                "Boleyn"
+              ],
+              "zone": 2,
+              "points": 25
+            },
+            {
+              "name": "Catherine of Aragon",
+              "alts": [
+                "Aragon"
+              ],
+              "zone": 2,
+              "points": 25
+            },
+            {
+              "name": "Jane Seymour",
+              "alts": [
+                "Seymour"
+              ],
+              "zone": 3,
+              "points": 40
+            },
+            {
+              "name": "Anne of Cleves",
+              "alts": [
+                "Cleves"
+              ],
+              "zone": 4,
+              "points": 60
+            },
+            {
+              "name": "Catherine Parr",
+              "alts": [
+                "Parr"
+              ],
+              "zone": 4,
+              "points": 60
+            },
+            {
+              "name": "Catherine Howard",
+              "alts": [
+                "Howard"
+              ],
+              "zone": 5,
+              "points": 80
+            }
+          ]
         }
       ]
     }

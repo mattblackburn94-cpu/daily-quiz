@@ -45,11 +45,15 @@ const gk = [
   ["Geography", "What is the smallest city in the UK by population?", "St Davids", ["Wells", "Ely", "Armagh"], "St Davids in Pembrokeshire has fewer than 2,000 residents."],
 ];
 const quiz = {
-  date: "2026-11-29", theme: "Sample quiz (placeholder media)",
+  date: "2026-11-29", theme: "Sample quiz (placeholder media)", difficulty: { day: "Sunday", label: "Brutal" },
   rounds: [
     { id: "general", name: "General Knowledge", questions: gk.map(([category, question, a, d, fact]) => ({ type: "text", category, question, fact, ...opts(a, d) })) },
     { id: "picture", name: "Picture Round", questions: pics.map(([question, a, d], i) => ({ type: "picture", question, image: `sample/pic${i}.svg`, credit: "Placeholder image", fact: "In the real quiz this is a Wikipedia photo.", ...opts(a, d) })) },
-    { id: "music", name: "Guess the Song", questions: songs.map(([a, year, d], i) => ({ type: "music", question: "Which song is this?", audio: `sample/tune${i}.wav`, year, fact: "In the real quiz this is a Deezer preview clip.", ...opts(a, d) })) },
+    { id: "music", name: "Guess the Song", questions: songs.map(([a, year, d], i) => ({ type: "music", question: "Which song is this?", audio: `sample/tune${i}.wav`, year, fact: "In the real quiz this is an Apple Music preview.", ...opts(a, d) })) },
+    { id: "rare", name: "Rare Answer", questions: [{ type: "rare", question: "Name one of Henry VIII's six wives", answers: [
+      { name: "Anne Boleyn", alts: ["Boleyn"], zone: 2, points: 25 }, { name: "Catherine of Aragon", alts: ["Aragon"], zone: 2, points: 25 },
+      { name: "Jane Seymour", alts: ["Seymour"], zone: 3, points: 40 }, { name: "Anne of Cleves", alts: ["Cleves"], zone: 4, points: 60 },
+      { name: "Catherine Parr", alts: ["Parr"], zone: 4, points: 60 }, { name: "Catherine Howard", alts: ["Howard"], zone: 5, points: 80 } ] }] },
   ],
 };
 fs.writeFileSync("public/quizzes/sample.json", JSON.stringify(quiz, null, 2));
