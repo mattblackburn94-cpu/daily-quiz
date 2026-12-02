@@ -1,6 +1,10 @@
 {
   "date": "2026-12-02",
   "theme": "",
+  "difficulty": {
+    "day": "Wednesday",
+    "label": "Tricky"
+  },
   "rounds": [
     {
       "id": "general",
@@ -150,6 +154,7 @@
           "credit": "Image: Wikipedia — Cutty Sark",
           "creditUrl": "https://en.wikipedia.org/wiki/Cutty_Sark",
           "fact": "Cutty Sark is a British clipper ship.",
+          "alts": [],
           "options": [
             "Stonehenge",
             "Eden Project",
@@ -166,6 +171,7 @@
           "credit": "Image: Wikipedia — St Michael's Mount",
           "creditUrl": "https://en.wikipedia.org/wiki/St_Michael's_Mount",
           "fact": "St Michael's Mount is a tidal island in Mount's Bay, near Penzance, in Cornwall, England.",
+          "alts": [],
           "options": [
             "The Needles",
             "Aira Force",
@@ -182,6 +188,7 @@
           "credit": "Image: Wikipedia — Jam roly-poly",
           "creditUrl": "https://en.wikipedia.org/wiki/Jam_roly-poly",
           "fact": "Jam roly-poly, shirt-sleeve pudding, dead man's arm or dead man's leg is a traditional British pudding probably first created in the early 19th century.",
+          "alts": [],
           "options": [
             "Scotch egg",
             "Beef Wellington",
@@ -198,6 +205,7 @@
           "credit": "Image: Wikipedia — Dua Lipa",
           "creditUrl": "https://en.wikipedia.org/wiki/Dua_Lipa",
           "fact": "Dua Lipa is an English singer and songwriter.",
+          "alts": [],
           "options": [
             "David Bowie",
             "Paul McCartney",
@@ -214,6 +222,7 @@
           "credit": "Image: Wikipedia — Coventry Cathedral",
           "creditUrl": "https://en.wikipedia.org/wiki/Coventry_Cathedral",
           "fact": "The Cathedral Church of Saint Michael, commonly known as Coventry Cathedral, is the seat of the Bishop of Coventry and the Diocese of Coventry within the Church of England.",
+          "alts": [],
           "options": [
             "Canterbury Cathedral",
             "St Davids Cathedral",
@@ -307,6 +316,86 @@
             "Ballroom Blitz — Sweet"
           ],
           "answerIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "rare",
+      "name": "Rare Answer",
+      "questions": [
+        {
+          "type": "rare",
+          "question": "Name a country that shares a land border with France",
+          "answers": [
+            {
+              "name": "Spain",
+              "alts": [],
+              "zone": 6,
+              "points": 10
+            },
+            {
+              "name": "Germany",
+              "alts": [],
+              "zone": 6,
+              "points": 10
+            },
+            {
+              "name": "Italy",
+              "alts": [],
+              "zone": 6,
+              "points": 10
+            },
+            {
+              "name": "Belgium",
+              "alts": [],
+              "zone": 6,
+              "points": 10
+            },
+            {
+              "name": "Switzerland",
+              "alts": [],
+              "zone": 5,
+              "points": 25
+            },
+            {
+              "name": "Luxembourg",
+              "alts": [],
+              "zone": 4,
+              "points": 40
+            },
+            {
+              "name": "Monaco",
+              "alts": [],
+              "zone": 4,
+              "points": 40
+            },
+            {
+              "name": "Andorra",
+              "alts": [],
+              "zone": 3,
+              "points": 60
+            },
+            {
+              "name": "Brazil",
+              "alts": [],
+              "zone": 1,
+              "points": 100
+            },
+            {
+              "name": "Suriname",
+              "alts": [],
+              "zone": 1,
+              "points": 100
+            },
+            {
+              "name": "Netherlands",
+              "alts": [
+                "The Netherlands"
+              ],
+              "zone": 1,
+              "points": 100
+            }
+          ]
         }
       ]
     }
