@@ -81,7 +81,7 @@ begin
   if d not between uk_today - 1 and uk_today then
     raise exception 'Scores can only be saved for today''s quiz';
   end if;
-  if mx < 1 or mx > 100 or s < 0 or s > mx then
+  if mx < 1 or mx > 10000 or s < 0 or s > mx then
     raise exception 'Score out of range';
   end if;
   insert into public.scores (user_id, quiz_date, score, max_score, rounds)

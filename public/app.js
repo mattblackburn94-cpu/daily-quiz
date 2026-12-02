@@ -1,8 +1,14 @@
 import { initAccounts, accountsEnabled, signedIn, onAccountChange, openAccountDialog, submitScore, describeRank } from "./account.js";
 
-const CLIP_STEPS = [2, 5, 10, 30]; // seconds of audio unlocked at each step
-const MUSIC_POINTS = [3, 2, 1, 1];
-const PICTURE_POINTS = 2; // per correct picture
+// Scoring: every question has a 15-second clock. A correct answer is worth 100 points instantly,
+// falling steadily to 10 points at 15 seconds. Wrong answers and running out of time score 0.
+const TIME_LIMIT = 15;
+const MAX_POINTS = 100;
+const MIN_POINTS = 10;
+// Joker: played on one question, chosen before seeing it. Correct doubles the points; wrong or out of time loses 100.
+const JOKER_PENALTY = 100;
+const STATE_VERSION = 2;
+
 // Each round is a Tube line
 const LINES = {
   general: { name: "General Knowledge line", colour: "var(--central)" },
@@ -14,7 +20,7 @@ const $screen = document.getElementById("screen");
 const $dateLine = document.getElementById("date-line");
 const $toolbar = document.getElementById("toolbar");
 const audio = new Audio();
-let stopTimer, countdownTimer;
+let countdownTimer, clockTimer;
 
 const londonToday = () => new Date().toLocaleDateString("en-CA", { timeZone: "Europe/London" });
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -37,35 +43,40 @@ async function loadQuiz() {
   return res.json();
 }
 
+const freshState = () => ({ v: STATE_VERSION, round: 0, q: -1, answers: {}, started: {}, joker: null });
 function save() { store.set(`quiz:${quiz.date}`, state); }
 const line = (r) => LINES[quiz.rounds[r].id] ?? LINES.general;
+const keyOf = (r, i) => `${r}:${i}`;
+const questionCount = () => quiz.rounds.reduce((n, r) => n + r.questions.length, 0);
 
-function maxPoints(q) {
-  return q.type === "music" ? MUSIC_POINTS[0] : q.type === "picture" ? PICTURE_POINTS : 1;
+function stopAudio() { audio.pause(); }
+function stopClock() { clearInterval(clockTimer); clockTimer = null; }
+
+/* ---------- Scoring and history ---------- */
+
+function pointsFor(elapsedSecs) {
+  const t = Math.min(Math.max(elapsedSecs, 0), TIME_LIMIT);
+  return Math.round(MAX_POINTS - ((MAX_POINTS - MIN_POINTS) * t) / TIME_LIMIT);
 }
 
-function stopAudio() { clearTimeout(stopTimer); audio.pause(); }
-
-/* ---------- Scoring, joker and history ---------- */
-
-// Joker: all or nothing on one round, chosen before the quiz starts.
-// Answer every question in that round correctly to double its points; one wrong answer and it scores zero.
 function roundScore(r) {
   const round = quiz.rounds[r];
-  const raw = round.questions.reduce((s, _, i) => s + (state.answers[`${r}:${i}`]?.points ?? 0), 0);
-  const max = round.questions.reduce((s, q) => s + maxPoints(q), 0);
-  const joker = state.joker === r;
-  const anyWrong = round.questions.some((_, i) => state.answers[`${r}:${i}`] && state.answers[`${r}:${i}`].points === 0);
-  const allAnswered = round.questions.every((_, i) => state.answers[`${r}:${i}`]);
-  const won = joker && allAnswered && !anyWrong;
-  return { raw, max, joker, won, anyWrong, got: joker ? (won ? raw * 2 : 0) : raw };
+  const got = round.questions.reduce((s, _, i) => s + (state.answers[keyOf(r, i)]?.points ?? 0), 0);
+  return { got, max: round.questions.length * MAX_POINTS };
 }
 
 function totals() {
   const rounds = quiz.rounds.map((_, r) => roundScore(r));
-  const got = rounds.reduce((s, x) => s + x.got, 0);
+  const got = Math.max(0, rounds.reduce((s, x) => s + x.got, 0));
   const max = rounds.reduce((s, x) => s + x.max, 0);
   return { rounds, got, max };
+}
+
+function jokerResult() {
+  if (!state.joker) return null;
+  const a = state.answers[state.joker];
+  if (!a) return null;
+  return { won: a.points > 0, points: a.points };
 }
 
 const history = () => store.get("history") ?? {};
@@ -74,8 +85,9 @@ function recordResult() {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(quiz.date)) return; // the sample quiz doesn't count
   const h = history();
   if (h[quiz.date]) return; // first finished attempt counts
-  const { got, max, rounds } = totals();
-  h[quiz.date] = { score: got, max, joker: state.joker ?? null, jokerWon: state.joker != null ? rounds[state.joker].won : null };
+  const { got, max } = totals();
+  const j = jokerResult();
+  h[quiz.date] = { score: got, max, joker: state.joker, jokerWon: j ? j.won : null };
   store.set("history", h);
 }
 
@@ -101,7 +113,7 @@ function streaks() {
   return { current, best };
 }
 
-/* ---------- Header toolbar ---------- */
+/* ---------- Header toolbar and stats ---------- */
 
 function renderToolbar() {
   const { current } = streaks();
@@ -112,15 +124,13 @@ function renderToolbar() {
 }
 
 function openStats() {
-  const h = history();
-  const games = Object.values(h);
+  const games = Object.values(history());
   const { current, best } = streaks();
   const pcts = games.map((g) => Math.round((g.score / g.max) * 100));
   const avg = pcts.length ? Math.round(pcts.reduce((a, b) => a + b, 0) / pcts.length) : 0;
   const top = pcts.length ? Math.max(...pcts) : 0;
   const jokers = games.filter((g) => g.joker != null);
   const jokerWins = jokers.filter((g) => g.jokerWon).length;
-  // Score distribution in 20% bands (scores above 100% thanks to the joker go in the top band)
   const bands = ["0–19%", "20–39%", "40–59%", "60–79%", "80%+"];
   const counts = bands.map((_, i) => pcts.filter((p) => Math.min(4, Math.floor(p / 20)) === i).length);
   const biggest = Math.max(1, ...counts);
@@ -152,12 +162,10 @@ function openStats() {
 
 function render() {
   stopAudio();
+  stopClock();
   clearInterval(countdownTimer);
   renderToolbar();
   if (state.round >= quiz.rounds.length) return renderResults();
-  // Quizzes started before the joker screen existed skip it
-  if (state.jokerDecided === undefined) state.jokerDecided = state.round > 0 || state.q > -1 || state.joker != null;
-  if (!state.jokerDecided) return renderJokerPick();
   const round = quiz.rounds[state.round];
   if (state.q === -1) return renderRoundIntro(round);
   renderQuestion(round, round.questions[state.q]);
@@ -168,44 +176,24 @@ function lineBadge(r) {
   return `<span class="line-badge" style="--line:${l.colour}">${esc(l.name)}</span>`;
 }
 
-function renderJokerPick() {
-  const blurb = { general: "10 questions", picture: "5 pictures", music: "5 songs" };
-  $screen.innerHTML = `
-    <div class="card joker-pick">
-      <p class="eyebrow">Before you set off</p>
-      <h2>Play your joker?</h2>
-      <p>Pick one round to play your joker on. It's all or nothing: <strong>answer every question in that round correctly and its points are doubled</strong>. Get even one wrong and the whole round scores nothing.</p>
-      <fieldset class="joker-options">
-        <legend class="visually-hidden">Choose a round for your joker</legend>
-        ${quiz.rounds.map((round, r) => `
-          <label class="joker-option" style="--line:${line(r).colour}">
-            <input type="radio" name="joker" value="${r}">
-            <span class="dot"></span>
-            <span class="label"><strong>${esc(round.name)}</strong><span class="muted">${blurb[round.id] ?? ""}</span></span>
-          </label>`).join("")}
-        <label class="joker-option none">
-          <input type="radio" name="joker" value="none" checked>
-          <span class="dot"></span>
-          <span class="label"><strong>No joker today</strong><span class="muted">Play it safe</span></span>
-        </label>
-      </fieldset>
-      <button class="primary" id="start-quiz">Start the quiz</button>
-    </div>`;
-  document.getElementById("start-quiz").onclick = () => {
-    const pick = document.querySelector('input[name="joker"]:checked')?.value;
-    state.joker = pick && pick !== "none" ? Number(pick) : null;
-    state.jokerDecided = true;
-    save();
-    render();
-  };
+// The joker box offered before the next question, while the joker is unused
+function jokerBox() {
+  if (state.joker) return "";
+  return `
+    <label class="joker-toggle" for="joker">
+      <input type="checkbox" id="joker">
+      <span><strong>Play my joker on the next question</strong>
+      Get it right for double points. Get it wrong, or run out of time, and lose ${JOKER_PENALTY} points. One joker per quiz.</span>
+    </label>`;
 }
+const takeJoker = (r, i) => { if (document.getElementById("joker")?.checked) state.joker = keyOf(r, i); };
 
 function renderRoundIntro(round) {
   const r = state.round;
   const blurb = {
-    general: "Ten questions, a point each. Easy to start, tougher as you go.",
-    picture: "Five pictures, 2 points each. Name what you can see.",
-    music: "Hear 2 seconds of a song. Need more? Each extra listen costs a point (3, 2, 1).",
+    general: "Ten questions, easy to start and tougher as you go.",
+    picture: "Five pictures. The clock starts once each picture appears.",
+    music: "Five songs. Tap play to start the song, and the clock.",
   }[round.id];
   $screen.innerHTML = `
     <div class="card round-intro" style="--line:${line(r).colour}">
@@ -213,10 +201,12 @@ function renderRoundIntro(round) {
       ${lineBadge(r)}
       <h2>${esc(round.name)}</h2>
       <p>${blurb}</p>
-      ${state.joker === r ? `<p class="joker-note"><span class="joker-pill">Joker</span> All or nothing: get every question right to double this round.</p>` : ""}
+      <p class="rules"><strong>${TIME_LIMIT} seconds a question.</strong> Answer instantly for ${MAX_POINTS} points. The points fall as the clock runs down, to ${MIN_POINTS} at the buzzer.</p>
+      ${jokerBox()}
       <button class="primary" id="go">Start round</button>
     </div>`;
   document.getElementById("go").onclick = () => {
+    takeJoker(r, 0);
     state.q = 0;
     save();
     render();
@@ -235,14 +225,18 @@ function stations(r, done) {
     <div class="tube-line" style="--line:${line(r).colour}" role="img" aria-label="Question ${state.q + 1} of ${total}">
       <div class="track" style="--done:${(Math.max(0, passed - 1) / Math.max(1, total - 1)) * 100}%"></div>${dots}
     </div>
-    <div class="stops"><span>${esc(quiz.rounds[r].name)}</span><span>Stop ${state.q + 1} of ${total}</span></div>`;
+    <div class="stops"><span>${esc(quiz.rounds[r].name)}</span><span>Score ${quiz.rounds.reduce((s, _, i) => s + roundScore(i).got, 0)}</span><span>Stop ${state.q + 1} of ${total}</span></div>`;
 }
 
 function renderQuestion(round, q) {
-  const key = `${state.round}:${state.q}`;
+  const r = state.round;
+  const key = keyOf(r, state.q);
   const done = state.answers[key];
-  const stage = state.stage[key] ?? 0;
+  const isJoker = state.joker === key;
+  const started = state.started[key];
   const total = round.questions.length;
+  const lastInRound = state.q + 1 >= total;
+  const lastOverall = lastInRound && r + 1 >= quiz.rounds.length;
 
   let media = "";
   if (q.type === "picture") {
@@ -250,98 +244,131 @@ function renderQuestion(round, q) {
       <div class="frame"><img class="picture" id="pic" src="${esc(q.image)}" alt="Mystery picture"></div>
       ${done ? `<p class="credit muted">${q.creditUrl ? `<a href="${esc(q.creditUrl)}" target="_blank" rel="noopener">${esc(q.credit)}</a>` : esc(q.credit ?? "")}</p>` : ""}`;
   } else if (q.type === "music") {
-    const secs = done ? CLIP_STEPS.at(-1) : CLIP_STEPS[stage];
     media = `
       <div class="player">
-        <div class="clip-steps" aria-label="Clip length">${CLIP_STEPS.map((s, i) => `<span class="${i <= (done ? CLIP_STEPS.length - 1 : stage) ? "on" : ""}">${s}s</span>`).join("")}</div>
-        <div class="player-row">
-          <button class="secondary" id="play">▶ Play ${secs}s</button>
-          ${!done && stage < CLIP_STEPS.length - 1 ? `<button class="secondary" id="more">Longer clip (−1 pt)</button>` : ""}
-        </div>
+        <button class="secondary play-btn" id="play">${done ? "▶ Play again" : started ? "▶ Play the song" : "▶ Play the song and start the clock"}</button>
       </div>`;
   }
 
-  const isLast = state.q + 1 >= total;
+  // The clock is waiting until a song is played or a picture has loaded
+  const waiting = !done && !started;
+  let verdict = "";
+  if (done) {
+    const timedOut = done.choice === -1;
+    verdict = done.points > 0
+      ? `Correct, +${done.points}${isJoker ? " (joker doubled)" : ""} in ${done.secs.toFixed(1)}s.`
+      : isJoker
+        ? `${timedOut ? "Out of time" : "Not quite"}. Joker lost: −${JOKER_PENALTY}.`
+        : timedOut ? "Out of time." : "Not quite.";
+  }
+
   $screen.innerHTML = `
-    ${stations(state.round, done)}
-    <div class="card" style="--line:${line(state.round).colour}">
+    ${stations(r, done)}
+    <div class="card" style="--line:${line(r).colour}">
       <div class="q-head">
         ${q.category ? `<span class="category">${esc(q.category)}</span>` : `<span></span>`}
-        ${state.joker === state.round ? (roundScore(state.round).anyWrong ? `<span class="joker-pill lost">Joker lost</span>` : `<span class="joker-pill">Joker</span>`) : ""}
+        ${isJoker ? `<span class="joker-pill${done && done.points <= 0 ? " lost" : ""}">Joker</span>` : ""}
       </div>
+      ${done ? "" : `
+        <div class="clock ${waiting ? "waiting" : ""}" role="timer" aria-live="off">
+          <div class="clock-track"><div class="clock-fill" id="clock-fill"></div></div>
+          <div class="clock-text"><span id="clock-secs">${TIME_LIMIT}s</span><span id="clock-points">${MAX_POINTS * (isJoker ? 2 : 1)} pts</span></div>
+        </div>`}
       ${done && q.cover ? `<img class="cover" src="${esc(q.cover)}" alt="">` : ""}
       <div class="question">${esc(q.question)}</div>
       ${media}
       <div class="options">
         ${q.options.map((o, i) => {
           const cls = done ? (i === q.answerIndex ? "correct" : i === done.choice ? "wrong" : "") : "";
-          return `<button class="opt ${cls}" data-i="${i}" ${done ? "disabled" : ""}>${esc(o)}</button>`;
+          return `<button class="opt ${cls}" data-i="${i}" ${done || waiting ? "disabled" : ""}>${esc(o)}</button>`;
         }).join("")}
       </div>
       ${done ? `
-        <div class="fact"><strong>${done.points > 0 ? `Correct, +${done.points}` : "Not quite."}</strong>
+        <div class="fact"><strong>${verdict}</strong>
           ${q.year ? ` (${q.year})` : ""} ${esc(q.fact ?? "")}</div>
-        <button class="primary" id="next">${!isLast ? "Next stop" : state.round + 1 < quiz.rounds.length ? "Change for the next line" : "End of the line: see results"}</button>` : ""}
+        ${!lastInRound ? jokerBox() : ""}
+        <button class="primary" id="next">${!lastInRound ? "Next stop" : !lastOverall ? "Change for the next line" : "End of the line: see results"}</button>` : ""}
     </div>`;
 
   $screen.querySelectorAll(".opt").forEach((b) => (b.onclick = () => answer(q, key, Number(b.dataset.i))));
   const on = (id, fn) => { const el = document.getElementById(id); if (el) el.onclick = fn; };
-  on("more", () => { state.stage[key] = stage + 1; save(); render(); play(q, CLIP_STEPS[stage + 1]); });
-  on("play", () => play(q, done ? CLIP_STEPS.at(-1) : CLIP_STEPS[stage]));
-  on("next", next);
+  on("next", () => {
+    if (!lastInRound) takeJoker(r, state.q + 1);
+    next();
+  });
+
+  if (q.type === "music") {
+    if (audio.src !== q.audio) { audio.src = q.audio; audio.load(); }
+    on("play", () => {
+      audio.currentTime = 0;
+      const p = audio.play();
+      if (!done && !state.started[key]) beginClock(q, key);
+      p?.catch(() => {
+        // The song didn't play, so don't charge time for it: stop the clock and let them try again
+        if (!state.answers[key]) { delete state.started[key]; save(); }
+        render();
+        document.querySelector(".player")?.insertAdjacentHTML("beforeend", `<p class="notice">Couldn't play the song. Check your connection and tap play again.</p>`);
+      });
+    });
+  }
 
   const pic = document.getElementById("pic");
-  if (pic) pic.onerror = () => {
-    if (q.imageFallback && pic.src !== q.imageFallback) pic.src = q.imageFallback;
-    else pic.insertAdjacentHTML("afterend", `<p class="notice">This picture didn't load. Try refreshing the page.</p>`);
-  };
-  if (q.type === "music") prepareAudio(q);
-}
-
-// Deezer preview links expire after about 15 minutes, so fetch a fresh one when the song comes up.
-// Deezer's API has no CORS support, so this uses its JSONP output.
-const freshLinks = {};
-function refreshDeezer(id) {
-  return (freshLinks[id] ??= new Promise((resolve) => {
-    const cb = `dz${id}_${Date.now()}`;
-    const s = document.createElement("script");
-    const done = (url) => { delete window[cb]; s.remove(); resolve(url); };
-    window[cb] = (data) => done(data?.preview || null);
-    s.onerror = () => done(null);
-    setTimeout(() => done(null), 8000);
-    s.src = `https://api.deezer.com/track/${encodeURIComponent(id)}?output=jsonp&callback=${cb}`;
-    document.head.appendChild(s);
-  }));
-}
-
-async function prepareAudio(q) {
-  if (q.deezerId) {
-    const url = await refreshDeezer(q.deezerId);
-    if (url) q.audio = url;
+  if (pic) {
+    const ready = () => { if (!state.answers[key] && !state.started[key]) beginClock(q, key); };
+    pic.addEventListener("load", ready);
+    pic.addEventListener("error", () => {
+      if (q.imageFallback && pic.src !== q.imageFallback) pic.src = q.imageFallback;
+      else { pic.insertAdjacentHTML("afterend", `<p class="notice">This picture didn't load. Try refreshing the page.</p>`); ready(); }
+    });
+    if (pic.complete && pic.naturalWidth) ready();
   }
-  if (audio.src !== q.audio && audio.paused) { audio.src = q.audio; audio.load(); }
+
+  if (!done && q.type === "text" && !started) beginClock(q, key);
+  else if (!done && started) runClock(q, key); // carries on after a refresh, without restarting
 }
 
-function play(q, secs) {
-  stopAudio();
-  if (audio.src !== q.audio) audio.src = q.audio;
-  audio.currentTime = 0;
-  audio.play().catch(() => {
-    const n = document.querySelector(".player");
-    if (n && !n.querySelector(".notice")) n.insertAdjacentHTML("beforeend", `<p class="notice">Couldn't play the clip. Check your connection and try again.</p>`);
-  });
-  stopTimer = setTimeout(() => audio.pause(), secs * 1000);
+function beginClock(q, key) {
+  state.started[key] = Date.now();
+  save();
+  $screen.querySelector(".clock")?.classList.remove("waiting");
+  $screen.querySelectorAll(".opt").forEach((b) => (b.disabled = false));
+  const btn = document.getElementById("play");
+  if (btn) btn.textContent = "▶ Play the song";
+  runClock(q, key);
+}
+
+function runClock(q, key) {
+  stopClock();
+  const fill = document.getElementById("clock-fill");
+  const secsEl = document.getElementById("clock-secs");
+  const ptsEl = document.getElementById("clock-points");
+  const clock = $screen.querySelector(".clock");
+  const multiplier = state.joker === key ? 2 : 1;
+  const tick = () => {
+    const elapsed = (Date.now() - state.started[key]) / 1000;
+    const left = Math.max(0, TIME_LIMIT - elapsed);
+    if (fill) fill.style.width = `${(left / TIME_LIMIT) * 100}%`;
+    if (secsEl) secsEl.textContent = `${Math.ceil(left)}s`;
+    if (ptsEl) ptsEl.textContent = `${pointsFor(elapsed) * multiplier} pts`;
+    clock?.classList.toggle("urgent", left <= 5);
+    if (left <= 0) { stopClock(); answer(q, key, -1); }
+  };
+  tick();
+  clockTimer = setInterval(tick, 100);
 }
 
 function answer(q, key, choice) {
-  const stage = state.stage[key] ?? 0;
-  let points = 0;
-  if (choice === q.answerIndex) {
-    points = q.type === "music" ? MUSIC_POINTS[stage] : q.type === "picture" ? PICTURE_POINTS : 1;
-  }
-  state.answers[key] = { choice, text: q.options[choice], points };
+  if (state.answers[key]) return;
+  stopClock();
+  const secs = Math.min(TIME_LIMIT, (Date.now() - (state.started[key] ?? Date.now())) / 1000);
+  const correct = choice === q.answerIndex;
+  let points = correct ? pointsFor(secs) : 0;
+  if (state.joker === key) points = correct ? points * 2 : -JOKER_PENALTY;
+  state.answers[key] = { choice, text: q.options[choice] ?? null, points, secs };
   save();
+  const keepPlaying = q.type === "music" && !audio.paused;
   render();
+  if (keepPlaying) audio.play().catch(() => {});
 }
 
 function next() {
@@ -357,9 +384,8 @@ function next() {
 
 // Time until the next quiz at midnight UK time
 function untilMidnightUK() {
-  const now = new Date();
   const parts = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "numeric", minute: "numeric", second: "numeric", hourCycle: "h23" })
-    .formatToParts(now).map((p) => [p.type, Number(p.value)]));
+    .formatToParts(new Date()).map((p) => [p.type, Number(p.value)]));
   const secs = 86400 - (parts.hour * 3600 + parts.minute * 60 + parts.second);
   return { h: Math.floor(secs / 3600), m: Math.floor((secs % 3600) / 60), s: secs % 60 };
 }
@@ -375,26 +401,30 @@ function renderResults() {
   recordResult();
   const { rounds, got, max } = totals();
   const { current } = streaks();
+  const j = jokerResult();
+  const answered = Object.values(state.answers).filter((a) => a.points > 0);
+  const avgSecs = answered.length ? answered.reduce((s, a) => s + a.secs, 0) / answered.length : 0;
+  // Green: quick and right (70+ points). Yellow: right but slower. Red: wrong or out of time.
   const grid = quiz.rounds
-    .map((round, r) => round.questions.map((q, i) => {
-      const p = state.answers[`${r}:${i}`]?.points ?? 0;
-      return p === 0 ? "🟥" : p === maxPoints(q) ? "🟩" : "🟨";
-    }).join("") + (rounds[r].joker ? (rounds[r].won ? " 🃏✅" : " 🃏❌") : ""))
+    .map((round, r) => round.questions.map((_, i) => {
+      const a = state.answers[keyOf(r, i)];
+      const base = a ? (state.joker === keyOf(r, i) ? a.points / 2 : a.points) : 0;
+      return !a || a.points <= 0 ? "🟥" : base >= 70 ? "🟩" : "🟨";
+    }).join(""))
     .join("\n");
+  const jokerLine = j ? `🃏 Joker ${j.won ? `+${j.points}` : `−${JOKER_PENALTY}`}` : "";
   const shortDate = new Date(quiz.date + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" });
   const link = location.origin + location.pathname;
-  const share = [`The Daily Quiz · ${shortDate}`, `${got}/${max}${current > 1 ? ` · 🔥 ${current}-day streak` : ""}`, grid, link].join("\n");
+  const share = [`The Daily Quiz · ${shortDate}`, `${got} points${current > 1 ? ` · 🔥 ${current}-day streak` : ""}`, grid, jokerLine, link].filter(Boolean).join("\n");
 
   $screen.innerHTML = `
     <div class="card results">
       <p class="eyebrow">End of the line</p>
       <div class="score-big">${got}<small> / ${max}</small></div>
+      <p class="muted small">${answered.length} of ${questionCount()} right${answered.length ? `, average ${avgSecs.toFixed(1)}s per correct answer` : ""}.</p>
       <ul class="round-scores">
-        ${quiz.rounds.map((round, r) => {
-          const x = rounds[r];
-          const jokerNote = x.joker ? `<span class="joker-pill ${x.won ? "won" : "lost"}">${x.won ? "Joker ×2" : "Joker lost"}</span>` : "";
-          return `<li style="--line:${line(r).colour}"><span class="dot"></span><span class="name">${esc(round.name)} ${jokerNote}</span><strong>${x.got} / ${x.max}</strong></li>`;
-        }).join("")}
+        ${quiz.rounds.map((round, r) => `<li style="--line:${line(r).colour}"><span class="dot"></span><span class="name">${esc(round.name)}</span><strong>${rounds[r].got} / ${rounds[r].max}</strong></li>`).join("")}
+        ${j ? `<li><span class="joker-pill${j.won ? "" : " lost"}">Joker</span><span class="name">${j.won ? "Doubled" : "Lost"}</span><strong>${j.won ? `+${j.points}` : `−${JOKER_PENALTY}`}</strong></li>` : ""}
       </ul>
       <div class="grid">${grid}</div>
       <div class="rank" id="rank" ${accountsEnabled() ? "" : "hidden"}></div>
@@ -424,9 +454,8 @@ async function showRank(got, max, rounds) {
   }
   box.innerHTML = `<p class="muted">Saving your score…</p>`;
   try {
-    // With the joker, a score can exceed the base maximum by that round's points
-    const ceiling = max + (state.joker != null ? rounds[state.joker].max : 0);
-    const detail = quiz.rounds.map((r, i) => ({ id: r.id, score: rounds[i].got, max: rounds[i].max, joker: rounds[i].joker }));
+    const ceiling = max + MAX_POINTS; // the joker can add up to one extra question's worth
+    const detail = quiz.rounds.map((r, i) => ({ id: r.id, score: rounds[i].got, max: rounds[i].max }));
     const rank = await submitScore(quiz.date, got, ceiling, detail);
     box.innerHTML = describeRank(rank, got);
   } catch (err) {
@@ -441,15 +470,15 @@ function realignAnswers() {
     const [r, i] = key.split(":").map(Number);
     const q = quiz.rounds[r]?.questions[i];
     if (!q) { delete state.answers[key]; continue; }
-    if (!ans.text) continue; // saved before answer text was recorded
+    if (ans.choice === -1) continue; // timed out
     const idx = q.options.indexOf(ans.text);
-    if (idx === -1) delete state.answers[key];
+    if (idx === -1) { delete state.answers[key]; delete state.started[key]; }
     else ans.choice = idx;
   }
   // Don't leave the player past a question that now needs answering
   if (state.round < quiz.rounds.length && state.q > -1) {
     const round = quiz.rounds[state.round];
-    const firstOpen = round.questions.findIndex((_, i) => !state.answers[`${state.round}:${i}`]);
+    const firstOpen = round.questions.findIndex((_, i) => !state.answers[keyOf(state.round, i)]);
     if (firstOpen !== -1 && firstOpen < state.q) state.q = firstOpen;
   }
 }
@@ -468,7 +497,9 @@ try {
     params.delete("reset");
     window.history.replaceState(null, "", location.pathname + (params.size ? `?${params}` : "") + location.hash);
   }
-  state = store.get(`quiz:${quiz.date}`) ?? { round: 0, q: -1, answers: {}, stage: {}, joker: null, jokerDecided: false };
+  state = store.get(`quiz:${quiz.date}`);
+  // Progress saved by the older, untimed version of the game can't carry over
+  if (state?.v !== STATE_VERSION) state = freshState();
   realignAnswers();
   render();
 } catch (err) {

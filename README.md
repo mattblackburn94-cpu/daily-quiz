@@ -2,14 +2,15 @@
 
 A UK-leaning daily quiz in three rounds:
 
-1. **General Knowledge**: 10 multiple-choice questions, easy to hard (1 pt each)
-2. **Picture Round**: 5 images, starting blurred (2 pts blurred, 1 pt after revealing)
-3. **Guess the Song**: 5 songs, heard in growing clips of 2s → 5s → 10s → 30s (3 / 2 / 1 pts)
+1. **General Knowledge**: 10 multiple-choice questions, easy to hard
+2. **Picture Round**: 5 pictures to identify
+3. **Guess the Song**: 5 songs from 30-second previews
 
 Everyone gets the same quiz each day. Each round is styled as a London Underground line, and each question is a stop.
 
 Also included, all saved on the player's device:
-- **Joker:** before the quiz starts, a player can pick one round for their joker, or play without one. It's all or nothing: answer every question in that round correctly and its points are doubled; one wrong answer and the round scores zero.
+- **Timer:** every question has 15 seconds. A correct answer is worth 100 points instantly, falling steadily to 10 points at 15 seconds. Wrong answers and timeouts score 0. For pictures, the clock starts once the image loads; for songs, it starts when the player taps play.
+- **Joker:** once per quiz, before seeing the next question, a player can tick "Play my joker on the next question". Correct doubles the points; wrong or out of time loses 100 points.
 - **Streaks and stats:** a daily streak, plus games played, average and best scores, and a score chart.
 - **Countdown** to the next quiz at midnight UK time.
 - **Share:** score, streak, emoji grid and a link.
