@@ -1,0 +1,314 @@
+{
+  "date": "2026-12-02",
+  "theme": "",
+  "rounds": [
+    {
+      "id": "general",
+      "name": "General Knowledge",
+      "questions": [
+        {
+          "type": "text",
+          "question": "Who is the patron saint of Wales?",
+          "category": "Culture",
+          "fact": "",
+          "options": [
+            "St David",
+            "St Patrick",
+            "St Andrew",
+            "St George"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "type": "text",
+          "question": "Which Spice Girl was known as Posh Spice?",
+          "category": "Music",
+          "fact": "",
+          "options": [
+            "Victoria Beckham",
+            "Geri Halliwell",
+            "Melanie Chisholm",
+            "Emma Bunton"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "type": "text",
+          "question": "Who was Prime Minister for most of the Second World War?",
+          "category": "History",
+          "fact": "",
+          "options": [
+            "Neville Chamberlain",
+            "Anthony Eden",
+            "Winston Churchill",
+            "Clement Attlee"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "type": "text",
+          "question": "What coats the boiled egg in a Scotch egg?",
+          "category": "Food",
+          "fact": "",
+          "options": [
+            "Pastry",
+            "Sausage meat",
+            "Bacon",
+            "Mashed potato"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "type": "text",
+          "question": "What is the annual rugby union championship between England, France, Ireland, Italy, Scotland and Wales?",
+          "category": "Sport",
+          "fact": "",
+          "options": [
+            "Tri Nations",
+            "Home Nations",
+            "Six Nations",
+            "Heineken Cup"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "type": "text",
+          "question": "Which Scottish-born inventor is credited with the telephone?",
+          "category": "Science",
+          "fact": "",
+          "options": [
+            "James Watt",
+            "James Clerk Maxwell",
+            "John Logie Baird",
+            "Alexander Graham Bell"
+          ],
+          "answerIndex": 3
+        },
+        {
+          "type": "text",
+          "question": "Which poet wrote \"I wandered lonely as a cloud\"?",
+          "category": "Literature",
+          "fact": "",
+          "options": [
+            "William Wordsworth",
+            "John Keats",
+            "Lord Byron",
+            "Samuel Taylor Coleridge"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "type": "text",
+          "question": "Which TV chef first found fame as \"The Naked Chef\"?",
+          "category": "TV",
+          "fact": "",
+          "options": [
+            "Gordon Ramsay",
+            "Gary Rhodes",
+            "Jamie Oliver",
+            "Hugh Fearnley-Whittingstall"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "type": "text",
+          "question": "Which engineer designed the Pontcysyllte Aqueduct in Wales?",
+          "category": "Transport",
+          "fact": "",
+          "options": [
+            "Thomas Telford",
+            "John Rennie",
+            "James Brindley",
+            "Isambard Kingdom Brunel"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "type": "text",
+          "question": "Which bird gathers in huge swirling flocks called murmurations?",
+          "category": "Nature",
+          "fact": "",
+          "options": [
+            "Lapwing",
+            "House sparrow",
+            "Starling",
+            "Swallow"
+          ],
+          "answerIndex": 2
+        }
+      ]
+    },
+    {
+      "id": "picture",
+      "name": "Picture Round",
+      "questions": [
+        {
+          "type": "picture",
+          "question": "Name this landmark",
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Northeast_View_of_the_Cutty_Sark_in_Greenwich.jpg/960px-Northeast_View_of_the_Cutty_Sark_in_Greenwich.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "imageFallback": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Northeast_View_of_the_Cutty_Sark_in_Greenwich.jpg/500px-Northeast_View_of_the_Cutty_Sark_in_Greenwich.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "credit": "Image: Wikipedia — Cutty Sark",
+          "creditUrl": "https://en.wikipedia.org/wiki/Cutty_Sark",
+          "fact": "Cutty Sark is a British clipper ship.",
+          "options": [
+            "Stonehenge",
+            "Eden Project",
+            "Cutty Sark",
+            "Nelson's Column"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "type": "picture",
+          "question": "Name this natural landmark",
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/St_Michael%27s_Mount_View.jpg/960px-St_Michael%27s_Mount_View.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "imageFallback": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/St_Michael%27s_Mount_View.jpg/500px-St_Michael%27s_Mount_View.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "credit": "Image: Wikipedia — St Michael's Mount",
+          "creditUrl": "https://en.wikipedia.org/wiki/St_Michael's_Mount",
+          "fact": "St Michael's Mount is a tidal island in Mount's Bay, near Penzance, in Cornwall, England.",
+          "options": [
+            "The Needles",
+            "Aira Force",
+            "Lulworth Cove",
+            "St Michael's Mount"
+          ],
+          "answerIndex": 3
+        },
+        {
+          "type": "picture",
+          "question": "Name this dish",
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Jam_roly-poly02.jpg/960px-Jam_roly-poly02.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "imageFallback": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Jam_roly-poly02.jpg/500px-Jam_roly-poly02.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "credit": "Image: Wikipedia — Jam roly-poly",
+          "creditUrl": "https://en.wikipedia.org/wiki/Jam_roly-poly",
+          "fact": "Jam roly-poly, shirt-sleeve pudding, dead man's arm or dead man's leg is a traditional British pudding probably first created in the early 19th century.",
+          "options": [
+            "Scotch egg",
+            "Beef Wellington",
+            "Fish and chips",
+            "Jam roly-poly"
+          ],
+          "answerIndex": 3
+        },
+        {
+          "type": "picture",
+          "question": "Who is this?",
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Dua_Lipa-69798_%28cropped%29.jpg/960px-Dua_Lipa-69798_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "imageFallback": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Dua_Lipa-69798_%28cropped%29.jpg/500px-Dua_Lipa-69798_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "credit": "Image: Wikipedia — Dua Lipa",
+          "creditUrl": "https://en.wikipedia.org/wiki/Dua_Lipa",
+          "fact": "Dua Lipa is an English singer and songwriter.",
+          "options": [
+            "David Bowie",
+            "Paul McCartney",
+            "Mick Jagger",
+            "Dua Lipa"
+          ],
+          "answerIndex": 3
+        },
+        {
+          "type": "picture",
+          "question": "Name this cathedral or abbey",
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Coventry_Cathedral_2018.jpg/960px-Coventry_Cathedral_2018.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "imageFallback": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Coventry_Cathedral_2018.jpg/500px-Coventry_Cathedral_2018.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "credit": "Image: Wikipedia — Coventry Cathedral",
+          "creditUrl": "https://en.wikipedia.org/wiki/Coventry_Cathedral",
+          "fact": "The Cathedral Church of Saint Michael, commonly known as Coventry Cathedral, is the seat of the Bishop of Coventry and the Diocese of Coventry within the Church of England.",
+          "options": [
+            "Canterbury Cathedral",
+            "St Davids Cathedral",
+            "Salisbury Cathedral",
+            "Coventry Cathedral"
+          ],
+          "answerIndex": 3
+        }
+      ]
+    },
+    {
+      "id": "music",
+      "name": "Guess the Song",
+      "questions": [
+        {
+          "type": "music",
+          "question": "Which song is this?",
+          "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5e/a6/38/5ea638ea-e9ec-cc61-d33c-e6b579cd6687/mzaf_10947671666500034620.plus.aac.p.m4a",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/cd/23/b6/cd23b66b-02bb-a1dc-5d38-ff6b24f0729e/13UABIM73974.rgb.jpg/300x300bb.jpg",
+          "link": "https://music.apple.com/gb/album/naive/724160495?i=724160600&uo=4",
+          "year": 2006,
+          "fact": "",
+          "options": [
+            "Down with the Trumpets — Rizzle Kicks",
+            "Paradise — Coldplay",
+            "Dog Days Are Over — Florence + The Machine",
+            "Naive — The Kooks"
+          ],
+          "answerIndex": 3
+        },
+        {
+          "type": "music",
+          "question": "Which song is this?",
+          "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/65/58/31/6558315a-06ad-30c8-37c0-387f23cc1810/mzaf_5542073893797542842.plus.aac.p.m4a",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/43/4f/15/434f15c0-6be8-8b37-5282-2c6f36c13fdd/888880934833.jpg/300x300bb.jpg",
+          "link": "https://music.apple.com/gb/album/thats-not-my-name/297579306?i=297579317&uo=4",
+          "year": 2008,
+          "fact": "",
+          "options": [
+            "That's Not My Name — The Ting Tings",
+            "Do I Wanna Know? — Arctic Monkeys",
+            "Feel Good Inc. — Gorillaz",
+            "Naive — The Kooks"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "type": "music",
+          "question": "Which song is this?",
+          "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/27/33/05/273305ca-15ff-be2c-091f-54da6c33c7f4/mzaf_8961670725076409893.plus.aac.p.m4a",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/f2/98/fb/f298fb48-1e0e-6ad4-4cff-fb824b77f02e/15UMGIM59587.rgb.jpg/300x300bb.jpg",
+          "link": "https://music.apple.com/gb/album/help/1440833098?i=1440833560&uo=4",
+          "year": 1965,
+          "fact": "",
+          "options": [
+            "Space Oddity — David Bowie",
+            "Help! — The Beatles",
+            "Needles and Pins — The Searchers",
+            "My Generation — The Who"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "type": "music",
+          "question": "Which song is this?",
+          "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f6/4c/f4/f64cf4a7-80c3-0665-bdcc-f47c8b9e3fe6/mzaf_10088780768820771900.plus.aac.p.m4a",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music71/v4/5e/9c/3a/5e9c3aec-3e54-69e0-f11f-78b2236cff2f/886443224346.jpg/300x300bb.jpg",
+          "link": "https://music.apple.com/gb/album/wake-me-up-before-you-go-go/478343722?i=478343731&uo=4",
+          "year": 1984,
+          "fact": "",
+          "options": [
+            "Wake Me Up Before You Go-Go — Wham!",
+            "Two Tribes — Frankie Goes To Hollywood",
+            "She Drives Me Crazy — Fine Young Cannibals",
+            "Gold — Spandau Ballet"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "type": "music",
+          "question": "Which song is this?",
+          "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b5/80/4e/b5804e02-f228-06ac-f64e-1a6cb49887aa/mzaf_6068822772492981129.plus.aac.p.m4a",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/bb/3c/55/bb3c55e5-9244-a75c-b4f6-47b01b5b0b0a/00602567825999.rgb.jpg/300x300bb.jpg",
+          "link": "https://music.apple.com/gb/album/maggie-may/1426968248?i=1426968402&uo=4",
+          "year": 1971,
+          "fact": "",
+          "options": [
+            "Bohemian Rhapsody — Queen",
+            "Maggie May — Rod Stewart",
+            "A Whiter Shade of Pale — Procol Harum",
+            "Ballroom Blitz — Sweet"
+          ],
+          "answerIndex": 1
+        }
+      ]
+    }
+  ]
+}
