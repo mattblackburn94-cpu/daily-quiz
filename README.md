@@ -13,7 +13,7 @@ Also included, all saved on the player's device:
 - **Typed answers:** players type their answer. Spelling slips, surnames and alternative names are accepted (see `public/match.js`). Showing the four options halves the points.
 - **Harder through the week:** Monday's general knowledge is mostly easy questions and Sunday's mostly hard (`WEEK` in `generator/from-bank.mjs`).
 - **Streak multiplier:** consecutive correct answers score ×1.2, then ×1.5, then ×2. A miss resets it.
-- **Timer:** every question has 15 seconds. A correct answer is worth 100 points instantly, falling steadily to 10 points at 15 seconds. Wrong answers and timeouts score 0. For pictures, the clock starts once the image loads; for songs, it starts when the player taps play.
+- **Timer:** every question has 25 seconds. A correct answer is worth 100 points instantly, falling steadily to 10 points at 25 seconds. Wrong answers and timeouts score 0. For pictures, the clock starts once the image loads; for songs, it starts when the player taps play.
 - **Joker:** once per quiz, before seeing the next question, a player can tick "Play my joker on the next question". Correct doubles the points; wrong or out of time loses 100 points.
 - **Streaks and stats:** a daily streak, plus games played, average and best scores, and a score chart.
 - **Countdown** to the next quiz at midnight UK time.

@@ -2,13 +2,13 @@ import { initAccounts, accountsEnabled, signedIn, onAccountChange, openAccountDi
 import { isCorrect, findRare } from "./match.js";
 
 // Scoring
-// - Every question has a 15-second clock. Type the answer for up to 100 points, falling to 10 at the buzzer.
+// - Every question has a 25-second clock. Type the answer for up to 100 points, falling to 10 at the buzzer.
 // - Stuck? Show the four options for half points. Wrong typed guesses can be retried while the clock runs.
 // - Streak multiplier: consecutive correct answers score x1.2, then x1.5, then x2. A miss resets it.
 // - Joker: chosen before seeing a question. Correct doubles the points; wrong or out of time loses 100.
 // - Rare Answer round: one open question, 30 seconds, one answer. Rarer valid answers score more:
 //   Zone 1 (central London, the rarest) is worth 100 points, out to Zone 6 (the most common) at 10.
-const TIME_LIMIT = 15;
+const TIME_LIMIT = 25;
 const RARE_TIME_LIMIT = 30;
 const MAX_POINTS = 100;
 const MIN_POINTS = 10;
