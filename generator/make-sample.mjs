@@ -51,9 +51,9 @@ const quiz = {
     { id: "picture", name: "Picture Round", questions: pics.map(([question, a, d], i) => ({ type: "picture", question, image: `sample/pic${i}.svg`, credit: "Placeholder image", fact: "In the real quiz this is a Wikipedia photo.", ...opts(a, d) })) },
     { id: "music", name: "Guess the Song", questions: songs.map(([a, year, d], i) => ({ type: "music", question: "Which song is this?", audio: `sample/tune${i}.wav`, year, fact: "In the real quiz this is an Apple Music preview.", ...opts(a, d) })) },
     { id: "rare", name: "Rare Answer", questions: [{ type: "rare", question: "Name one of Henry VIII's six wives", answers: [
-      { name: "Anne Boleyn", alts: ["Boleyn"], zone: 2, points: 25 }, { name: "Catherine of Aragon", alts: ["Aragon"], zone: 2, points: 25 },
-      { name: "Jane Seymour", alts: ["Seymour"], zone: 3, points: 40 }, { name: "Anne of Cleves", alts: ["Cleves"], zone: 4, points: 60 },
-      { name: "Catherine Parr", alts: ["Parr"], zone: 4, points: 60 }, { name: "Catherine Howard", alts: ["Howard"], zone: 5, points: 80 } ] }] },
+      { name: "Anne Boleyn", alts: ["Boleyn"], zone: 5, points: 25 }, { name: "Catherine of Aragon", alts: ["Aragon"], zone: 5, points: 25 },
+      { name: "Jane Seymour", alts: ["Seymour"], zone: 4, points: 40 }, { name: "Anne of Cleves", alts: ["Cleves"], zone: 3, points: 60 },
+      { name: "Catherine Parr", alts: ["Parr"], zone: 3, points: 60 }, { name: "Catherine Howard", alts: ["Howard"], zone: 2, points: 80 } ] }] },
   ],
 };
 fs.writeFileSync("public/quizzes/sample.json", JSON.stringify(quiz, null, 2));

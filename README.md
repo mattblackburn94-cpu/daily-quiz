@@ -5,7 +5,7 @@ A UK-leaning daily quiz in three rounds:
 1. **General Knowledge**: 10 multiple-choice questions, easy to hard
 2. **Picture Round**: 5 pictures to identify
 3. **Guess the Song**: 5 songs from 30-second previews
-4. **Rare Answer**: one open question with many right answers. Rarer answers score more, from Zone 1 (10 points) to Zone 6 (100)
+4. **Rare Answer**: one open question with many right answers. Rarer answers score more: Zone 1 (central London, the rarest) is worth 100 points, out to Zone 6 (the most common) at 10
 
 Everyone gets the same quiz each day. Each round is styled as a London Underground line, and each question is a stop.
 

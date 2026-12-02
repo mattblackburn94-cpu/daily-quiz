@@ -19,7 +19,8 @@ const WEEK = [
   { day: "Friday", label: "Hard", mix: [2, 4, 4] },
   { day: "Saturday", label: "Very hard", mix: [2, 3, 5] },
 ];
-const ZONE_POINTS = { 1: 10, 2: 25, 3: 40, 4: 60, 5: 80, 6: 100 };
+// Zone 1 (central London) is the rarest and best; Zone 6 is the most common
+const ZONE_POINTS = { 1: 100, 2: 80, 3: 60, 4: 40, 5: 25, 6: 10 };
 const SPARES = 8; // extra candidates in case a picture or song can't be found
 
 async function readLines(file) {

@@ -6,7 +6,8 @@ import { isCorrect, findRare } from "./match.js";
 // - Stuck? Show the four options for half points. Wrong typed guesses can be retried while the clock runs.
 // - Streak multiplier: consecutive correct answers score x1.2, then x1.5, then x2. A miss resets it.
 // - Joker: chosen before seeing a question. Correct doubles the points; wrong or out of time loses 100.
-// - Rare Answer round: one open question, 30 seconds, one answer. Rarer valid answers score more.
+// - Rare Answer round: one open question, 30 seconds, one answer. Rarer valid answers score more:
+//   Zone 1 (central London, the rarest) is worth 100 points, out to Zone 6 (the most common) at 10.
 const TIME_LIMIT = 15;
 const RARE_TIME_LIMIT = 30;
 const MAX_POINTS = 100;
@@ -217,7 +218,7 @@ function renderRoundIntro(round) {
     general: "Ten questions. Today's mix gets tougher as you go.",
     picture: "Five pictures. The clock starts once each picture appears.",
     music: "Five songs. Tap play to start the song, and the clock. Type the song title.",
-    rare: "One open question with lots of right answers. Any correct answer scores, but the rarer it is, the more points you get: from Zone 1 (10 points) out to Zone 6 (100 points). You have 30 seconds and one answer.",
+    rare: "One open question with lots of right answers. Any correct answer scores, but the rarer it is, the closer you get to central London: obvious answers are out in Zone 6 (10 points), the rarest are in Zone 1 (100 points). You have 30 seconds and one answer.",
   }[round.id];
   const d = quiz.difficulty;
   const rare = round.id === "rare";
@@ -505,7 +506,7 @@ function renderRare(q) {
       </form>
       <p class="muted small">One answer only. The rarer it is, the more it scores.</p>`;
   } else {
-    const byZone = [6, 5, 4, 3, 2, 1].map((z) => ({ z, list: q.answers.filter((a) => a.zone === z) })).filter((x) => x.list.length);
+    const byZone = [1, 2, 3, 4, 5, 6].map((z) => ({ z, list: q.answers.filter((a) => a.zone === z) })).filter((x) => x.list.length);
     const verdict = done.mode === "timeout"
       ? "Out of time."
       : done.correct

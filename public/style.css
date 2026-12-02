@@ -211,11 +211,11 @@ div.opt { cursor: default; }
 
 /* Rare Answer zones */
 .zone-chip { display: inline-block; font-weight: 800; font-size: .75rem; letter-spacing: .04em; padding: 2px 8px; border-radius: 999px; color: #fff; background: #8a9399; white-space: nowrap; vertical-align: middle; }
-.zone-chip[data-zone="2"] { background: #00a4a7; }
-.zone-chip[data-zone="3"] { background: #0098d4; }
-.zone-chip[data-zone="4"] { background: #6950a1; }
-.zone-chip[data-zone="5"] { background: #dc241f; }
-.zone-chip[data-zone="6"] { background: var(--warn); color: var(--warn-ink); }
+.zone-chip[data-zone="1"] { background: var(--warn); color: var(--warn-ink); }
+.zone-chip[data-zone="2"] { background: #dc241f; }
+.zone-chip[data-zone="3"] { background: #6950a1; }
+.zone-chip[data-zone="4"] { background: #0098d4; }
+.zone-chip[data-zone="5"] { background: #00a4a7; }
 .zones-title { margin: 16px 0 8px; font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
 .zones { display: grid; gap: 8px; }
 .zone-row { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; font-size: .92rem; }
