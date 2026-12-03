@@ -1,0 +1,400 @@
+{
+  "date": "2026-12-03",
+  "theme": "",
+  "difficulty": {
+    "day": "Thursday",
+    "label": "Tough"
+  },
+  "rounds": [
+    {
+      "id": "general",
+      "name": "General Knowledge",
+      "questions": [
+        {
+          "type": "text",
+          "question": "In which Roald Dahl book does Willy Wonka appear?",
+          "category": "Literature",
+          "fact": "",
+          "options": [
+            "The BFG",
+            "James and the Giant Peach",
+            "Matilda",
+            "Charlie and the Chocolate Factory"
+          ],
+          "answerIndex": 3
+        },
+        {
+          "type": "text",
+          "question": "What is the trophy contested by England and Australia in Test cricket?",
+          "category": "Sport",
+          "fact": "",
+          "options": [
+            "The Calcutta Cup",
+            "The Wisden Trophy",
+            "The Ashes",
+            "The Webb Ellis Cup"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "type": "text",
+          "question": "Which crimped pastry is most associated with Cornwall?",
+          "category": "Food",
+          "fact": "The Cornish pasty has had protected status since 2011.",
+          "options": [
+            "Pasty",
+            "Pork pie",
+            "Scotch egg",
+            "Sausage roll"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "type": "text",
+          "question": "The Scottish Parliament is often called by the name of its Edinburgh location. What is it?",
+          "category": "Politics",
+          "fact": "",
+          "options": [
+            "Stormont",
+            "Senedd",
+            "Holyrood",
+            "Westminster"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "type": "text",
+          "question": "Which BBC drama follows the anti-corruption unit AC-12?",
+          "category": "TV",
+          "fact": "",
+          "options": [
+            "Spooks",
+            "Happy Valley",
+            "Line of Duty",
+            "Bodyguard"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "type": "text",
+          "question": "What is the longest river in the UK?",
+          "category": "Geography",
+          "fact": "The Severn runs about 220 miles from mid Wales to the Bristol Channel.",
+          "options": [
+            "River Severn",
+            "River Tay",
+            "River Trent",
+            "River Thames"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "type": "text",
+          "question": "Which king of Wessex is the only English monarch known as \"the Great\"?",
+          "category": "History",
+          "fact": "",
+          "options": [
+            "Egbert",
+            "Æthelstan",
+            "Alfred",
+            "Edgar"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "type": "text",
+          "question": "Who composed \"The Planets\" suite?",
+          "category": "Music",
+          "fact": "",
+          "options": [
+            "Gustav Holst",
+            "Benjamin Britten",
+            "Frederick Delius",
+            "Edward Elgar"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "type": "text",
+          "question": "In Cockney rhyming slang, what is your \"loaf\"?",
+          "category": "Language",
+          "fact": "From \"loaf of bread\".",
+          "options": [
+            "Back",
+            "Head",
+            "Belly",
+            "Hand"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "type": "text",
+          "question": "Which English physician described the circulation of the blood in 1628?",
+          "category": "Science",
+          "fact": "",
+          "options": [
+            "Edward Jenner",
+            "Thomas Sydenham",
+            "William Harvey",
+            "John Snow"
+          ],
+          "answerIndex": 2
+        }
+      ]
+    },
+    {
+      "id": "picture",
+      "name": "Picture Round",
+      "questions": [
+        {
+          "type": "picture",
+          "question": "Name this animal",
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Pine_Marten_%2848173751702%29.jpg/960px-Pine_Marten_%2848173751702%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "imageFallback": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Pine_Marten_%2848173751702%29.jpg/500px-Pine_Marten_%2848173751702%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "credit": "Image: Wikipedia — European pine marten",
+          "creditUrl": "https://en.wikipedia.org/wiki/European_pine_marten",
+          "fact": "The European pine marten, also known as the pine marten, is a mustelid native to and widespread in most of Europe, Asia Minor, the Caucasus, and parts of Iran, Iraq, and Syria.",
+          "alts": [
+            "European pine marten"
+          ],
+          "options": [
+            "Badger",
+            "Pine marten",
+            "Robin",
+            "Red deer"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "type": "picture",
+          "question": "Who is this?",
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/2022_FIFA_World_Cup_United_States_1%E2%80%931_Wales_-_%2832%29_%28cropped%29.jpg/330px-2022_FIFA_World_Cup_United_States_1%E2%80%931_Wales_-_%2832%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "imageFallback": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/2022_FIFA_World_Cup_United_States_1%E2%80%931_Wales_-_%2832%29_%28cropped%29.jpg/330px-2022_FIFA_World_Cup_United_States_1%E2%80%931_Wales_-_%2832%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "credit": "Image: Wikipedia — Gareth Bale",
+          "creditUrl": "https://en.wikipedia.org/wiki/Gareth_Bale",
+          "fact": "Gareth Frank Bale is a Welsh former professional footballer who played as a right winger, most notably for Tottenham Hotspur, Real Madrid, and the Wales national team.",
+          "alts": [],
+          "options": [
+            "Bobby Moore",
+            "Lewis Hamilton",
+            "Phil Taylor",
+            "Gareth Bale"
+          ],
+          "answerIndex": 3
+        },
+        {
+          "type": "picture",
+          "question": "Name this castle",
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Warwick_Castle_May_2016.jpg/960px-Warwick_Castle_May_2016.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "imageFallback": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Warwick_Castle_May_2016.jpg/500px-Warwick_Castle_May_2016.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "credit": "Image: Wikipedia — Warwick Castle",
+          "creditUrl": "https://en.wikipedia.org/wiki/Warwick_Castle",
+          "fact": "Warwick Castle is a medieval castle developed from a wooden fort originally built by William the Conqueror during 1068.",
+          "alts": [],
+          "options": [
+            "Carrickfergus Castle",
+            "Warwick Castle",
+            "Pembroke Castle",
+            "Arundel Castle"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "type": "picture",
+          "question": "Name this natural landmark",
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/The_Storr_by_Grinner.jpg/960px-The_Storr_by_Grinner.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "imageFallback": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/The_Storr_by_Grinner.jpg/500px-The_Storr_by_Grinner.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "credit": "Image: Wikipedia — The Storr",
+          "creditUrl": "https://en.wikipedia.org/wiki/The_Storr",
+          "fact": "The Storr is a mountain on the Trotternish peninsula of the Isle of Skye in Scotland.",
+          "alts": [],
+          "options": [
+            "Snowdon",
+            "Old Man of Storr",
+            "Durdle Door",
+            "Fingal's Cave"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "type": "picture",
+          "question": "Who is this?",
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Helen_Mirren_-_Tribute_Awards_-_TIFF_2026-2.jpg/960px-Helen_Mirren_-_Tribute_Awards_-_TIFF_2026-2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "imageFallback": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Helen_Mirren_-_Tribute_Awards_-_TIFF_2026-2.jpg/500px-Helen_Mirren_-_Tribute_Awards_-_TIFF_2026-2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "credit": "Image: Wikipedia — Helen Mirren",
+          "creditUrl": "https://en.wikipedia.org/wiki/Helen_Mirren",
+          "fact": "Dame Helen Mirren is an English actor.",
+          "alts": [],
+          "options": [
+            "Michael Caine",
+            "Helen Mirren",
+            "Benedict Cumberbatch",
+            "David Attenborough"
+          ],
+          "answerIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "music",
+      "name": "Guess the Song",
+      "questions": [
+        {
+          "type": "music",
+          "question": "Which song is this?",
+          "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/95/f0/e2/95f0e2e3-ac39-324b-625e-222ff5090aea/mzaf_12971959662795611856.plus.aac.p.m4a",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/50/d4/0a/50d40a9c-8332-6b1a-862a-25276beb55e2/0724359410852.jpg/300x300bb.jpg",
+          "link": "https://music.apple.com/gb/album/a-little-respect/1436488204?i=1436488391&uo=4",
+          "year": 1988,
+          "fact": "",
+          "options": [
+            "Relax — Frankie Goes To Hollywood",
+            "A Little Respect — Erasure",
+            "Smalltown Boy — Bronski Beat",
+            "Total Eclipse of the Heart — Bonnie Tyler"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "type": "music",
+          "question": "Which song is this?",
+          "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1f/18/e2/1f18e22b-264e-88f8-ee89-c196fa9abd7a/mzaf_14184372154331980897.plus.aac.p.m4a",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/28/7a/7c/287a7ca9-ed95-1a21-e3bb-4559a1a0ac0e/191404134351.png/300x300bb.jpg",
+          "link": "https://music.apple.com/gb/album/creep-acoustic/1679849414?i=1679849823&uo=4",
+          "year": 1992,
+          "fact": "",
+          "options": [
+            "Creep — Radiohead",
+            "Never Ever — All Saints",
+            "Tubthumping — Chumbawamba",
+            "Kiss from a Rose — Seal"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "type": "music",
+          "question": "Which song is this?",
+          "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ea/ed/70/eaed70b1-26d6-9e69-7be4-1a9e854a22d3/mzaf_5161542663373079692.plus.aac.p.m4a",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e1/09/b8/e109b81c-6c1c-e30e-0089-df8a6cc3d209/cover.jpg/300x300bb.jpg",
+          "link": "https://music.apple.com/gb/album/baggy-trousers/1776996440?i=1776996608&uo=4",
+          "year": 1980,
+          "fact": "",
+          "options": [
+            "Teenage Kicks — The Undertones",
+            "Last Christmas — Wham!",
+            "Baggy Trousers — Madness",
+            "Message in a Bottle — The Police"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "type": "music",
+          "question": "Which song is this?",
+          "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/69/14/52/691452ce-cf65-73cc-df96-343d862c8057/mzaf_17317412459942412207.plus.aac.p.m4a",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/99/a9/0b/99a90b54-33c7-bf3d-bf8e-969aa2a94160/0698458870285.jpg/300x300bb.jpg",
+          "link": "https://music.apple.com/gb/album/teenage-kicks/1806624270?i=1806624271&uo=4",
+          "year": 1978,
+          "fact": "",
+          "options": [
+            "Cars — Gary Numan",
+            "Teenage Kicks — The Undertones",
+            "Sweet Dreams (Are Made of This) — Eurythmics",
+            "Bohemian Rhapsody — Queen"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "type": "music",
+          "question": "Which song is this?",
+          "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d2/9b/17/d29b173f-546a-606b-378f-8f3c333e81f1/mzaf_3952108508633208951.plus.aac.p.m4a",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/b9/b4/2a/b9b42ad1-1e25-5096-da43-497a247e69a3/190295978051.jpg/300x300bb.jpg",
+          "link": "https://music.apple.com/gb/album/clocks/1122775993?i=1122776156&uo=4",
+          "year": 2002,
+          "fact": "",
+          "options": [
+            "Acceptable in the 80s — Calvin Harris",
+            "Teardrop — Massive Attack",
+            "Can't Stand Me Now — The Libertines",
+            "Clocks — Coldplay"
+          ],
+          "answerIndex": 3
+        }
+      ]
+    },
+    {
+      "id": "rare",
+      "name": "Rare Answer",
+      "questions": [
+        {
+          "type": "rare",
+          "question": "Name a national park in England",
+          "answers": [
+            {
+              "name": "Lake District",
+              "alts": [],
+              "zone": 6,
+              "points": 10
+            },
+            {
+              "name": "Peak District",
+              "alts": [],
+              "zone": 6,
+              "points": 10
+            },
+            {
+              "name": "Yorkshire Dales",
+              "alts": [],
+              "zone": 5,
+              "points": 25
+            },
+            {
+              "name": "Dartmoor",
+              "alts": [],
+              "zone": 5,
+              "points": 25
+            },
+            {
+              "name": "New Forest",
+              "alts": [],
+              "zone": 5,
+              "points": 25
+            },
+            {
+              "name": "North York Moors",
+              "alts": [],
+              "zone": 4,
+              "points": 40
+            },
+            {
+              "name": "South Downs",
+              "alts": [],
+              "zone": 4,
+              "points": 40
+            },
+            {
+              "name": "Exmoor",
+              "alts": [],
+              "zone": 4,
+              "points": 40
+            },
+            {
+              "name": "Northumberland",
+              "alts": [],
+              "zone": 3,
+              "points": 60
+            },
+            {
+              "name": "The Broads",
+              "alts": [
+                "Norfolk Broads",
+                "Broads"
+              ],
+              "zone": 2,
+              "points": 80
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
