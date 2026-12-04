@@ -1,0 +1,375 @@
+{
+  "date": "2026-12-04",
+  "theme": "",
+  "difficulty": {
+    "day": "Friday",
+    "label": "Hard"
+  },
+  "rounds": [
+    {
+      "id": "general",
+      "name": "General Knowledge",
+      "questions": [
+        {
+          "type": "text",
+          "question": "What is the chemical symbol for gold?",
+          "category": "Science",
+          "fact": "",
+          "options": [
+            "Gd",
+            "Go",
+            "Au",
+            "Ag"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "type": "text",
+          "question": "Who wrote the Harry Potter books?",
+          "category": "Literature",
+          "fact": "",
+          "options": [
+            "Philip Pullman",
+            "J.K. Rowling",
+            "Terry Pratchett",
+            "Roald Dahl"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "type": "text",
+          "question": "Which Scottish king defeated the English at Bannockburn in 1314?",
+          "category": "History",
+          "fact": "",
+          "options": [
+            "David I",
+            "Robert the Bruce",
+            "William Wallace",
+            "James IV"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "type": "text",
+          "question": "What is the Welsh Parliament called?",
+          "category": "Politics",
+          "fact": "",
+          "options": [
+            "Stormont",
+            "Dáil",
+            "Holyrood",
+            "Senedd"
+          ],
+          "answerIndex": 3
+        },
+        {
+          "type": "text",
+          "question": "Which detective did David Suchet play for 24 years?",
+          "category": "TV",
+          "fact": "",
+          "options": [
+            "Hercule Poirot",
+            "Sherlock Holmes",
+            "Jonathan Creek",
+            "Inspector Morse"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "type": "text",
+          "question": "Who scored a hat-trick in the 1966 World Cup final?",
+          "category": "Sport",
+          "fact": "",
+          "options": [
+            "Martin Peters",
+            "Geoff Hurst",
+            "Bobby Charlton",
+            "Roger Hunt"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "type": "text",
+          "question": "Which Castleford-born sculptor is famous for large reclining figures?",
+          "category": "Art",
+          "fact": "",
+          "options": [
+            "Jacob Epstein",
+            "Antony Gormley",
+            "Barbara Hepworth",
+            "Henry Moore"
+          ],
+          "answerIndex": 3
+        },
+        {
+          "type": "text",
+          "question": "Which was the world's first underground railway, opened in London in 1863?",
+          "category": "Transport",
+          "fact": "",
+          "options": [
+            "Metropolitan Railway",
+            "District Railway",
+            "Circle line",
+            "City and South London Railway"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "type": "text",
+          "question": "Who directed \"Lawrence of Arabia\"?",
+          "category": "Film",
+          "fact": "",
+          "options": [
+            "David Lean",
+            "Carol Reed",
+            "Richard Attenborough",
+            "Michael Powell"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "type": "text",
+          "question": "Who was the last monarch of the House of Stuart?",
+          "category": "Royalty",
+          "fact": "",
+          "options": [
+            "William III",
+            "Mary II",
+            "Anne",
+            "James II"
+          ],
+          "answerIndex": 2
+        }
+      ]
+    },
+    {
+      "id": "picture",
+      "name": "Picture Round",
+      "questions": [
+        {
+          "type": "picture",
+          "question": "Name this landmark",
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Elizabeth_Tower_and_the_north_front_of_the_Palace_of_Westminster%2C_London.jpg/960px-Elizabeth_Tower_and_the_north_front_of_the_Palace_of_Westminster%2C_London.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "imageFallback": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Elizabeth_Tower_and_the_north_front_of_the_Palace_of_Westminster%2C_London.jpg/500px-Elizabeth_Tower_and_the_north_front_of_the_Palace_of_Westminster%2C_London.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "credit": "Image: Wikipedia — Big Ben",
+          "creditUrl": "https://en.wikipedia.org/wiki/Big_Ben",
+          "fact": "Big Ben is the nickname for the Great Bell of the Great Clock of Westminster, and, by extension, for the clock tower that stands at the north end of the Palace of Westminster in London, England.",
+          "alts": [],
+          "options": [
+            "Spinnaker Tower",
+            "Big Ben",
+            "Tate Modern",
+            "The Kelpies"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "type": "picture",
+          "question": "Name this British icon",
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Number_4468_Mallard_in_York.jpg/960px-Number_4468_Mallard_in_York.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "imageFallback": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Number_4468_Mallard_in_York.jpg/500px-Number_4468_Mallard_in_York.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "credit": "Image: Wikipedia — LNER Class A4 4468 Mallard",
+          "creditUrl": "https://en.wikipedia.org/wiki/LNER_Class_A4_4468_Mallard",
+          "fact": "LNER Class A4 4468 Mallard is a 4-6-2 (\"Pacific\") steam locomotive built in 1938 for operation on the London and North Eastern Railway (LNER) at Doncaster Works to a design of Nigel Gresley.",
+          "alts": [
+            "LNER Class A4 4468 Mallard"
+          ],
+          "options": [
+            "Mallard",
+            "Imperial State Crown",
+            "Black cab",
+            "Spitfire"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "type": "picture",
+          "question": "Name this dish",
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/PORK_PIES.jpg/960px-PORK_PIES.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "imageFallback": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/PORK_PIES.jpg/500px-PORK_PIES.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "credit": "Image: Wikipedia — Pork pie",
+          "creditUrl": "https://en.wikipedia.org/wiki/Pork_pie",
+          "fact": "A pork pie is a traditional English meat pie, usually served at room temperature, although occasionally served hot.",
+          "alts": [],
+          "options": [
+            "Pork pie",
+            "Kedgeree",
+            "Bread and butter pudding",
+            "Crumble"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "type": "picture",
+          "question": "Name this castle",
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Stirling_Castle_Aerial_Photo.jpg/960px-Stirling_Castle_Aerial_Photo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "imageFallback": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Stirling_Castle_Aerial_Photo.jpg/500px-Stirling_Castle_Aerial_Photo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "credit": "Image: Wikipedia — Stirling Castle",
+          "creditUrl": "https://en.wikipedia.org/wiki/Stirling_Castle",
+          "fact": "Stirling Castle is one of the largest and most historically and architecturally important castles in Scotland.",
+          "alts": [],
+          "options": [
+            "Arundel Castle",
+            "Stirling Castle",
+            "Balmoral Castle",
+            "Bodiam Castle"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "type": "picture",
+          "question": "Name this cathedral or abbey",
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Bath_Abbey_from_the_South_West.jpg/960px-Bath_Abbey_from_the_South_West.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "imageFallback": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Bath_Abbey_from_the_South_West.jpg/500px-Bath_Abbey_from_the_South_West.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "credit": "Image: Wikipedia — Bath Abbey",
+          "creditUrl": "https://en.wikipedia.org/wiki/Bath_Abbey",
+          "fact": "The Abbey Church of Saint Peter and Saint Paul, commonly known as Bath Abbey, is a parish church of the Church of England and former Benedictine monastery in Bath, Somerset, England.",
+          "alts": [],
+          "options": [
+            "Exeter Cathedral",
+            "York Minster",
+            "Bath Abbey",
+            "Coventry Cathedral"
+          ],
+          "answerIndex": 2
+        }
+      ]
+    },
+    {
+      "id": "music",
+      "name": "Guess the Song",
+      "questions": [
+        {
+          "type": "music",
+          "question": "Which song is this?",
+          "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c3/10/5c/c3105c0a-a247-87fa-1133-5ad51904c0d2/mzaf_1673197610470094674.plus.aac.p.m4a",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/1f/84/6e/1f846e84-32a3-cb11-c7e8-2d71f99ca776/dj.hkdxeoxk.jpg/300x300bb.jpg",
+          "link": "https://music.apple.com/gb/album/figure-it-out/891695026?i=891695029&uo=4",
+          "year": 2014,
+          "fact": "",
+          "options": [
+            "New Rules — Dua Lipa",
+            "2002 — Anne-Marie",
+            "Figure It Out — Royal Blood",
+            "Another Love — Tom Odell"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "type": "music",
+          "question": "Which song is this?",
+          "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/66/f3/1a/66f31a76-a6ed-cb4c-f353-23310a7ae9a8/mzaf_10593596652344378873.plus.aac.p.m4a",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f5/93/8c/f5938c49-964c-31d1-4b33-78b634f71fb7/190295978075.jpg/300x300bb.jpg",
+          "link": "https://music.apple.com/gb/album/yellow/1122782080?i=1122782283&uo=4",
+          "year": 2000,
+          "fact": "",
+          "options": [
+            "Insomnia — Faithless",
+            "I Predict a Riot — Kaiser Chiefs",
+            "Can't Stand Me Now — The Libertines",
+            "Yellow — Coldplay"
+          ],
+          "answerIndex": 3
+        },
+        {
+          "type": "music",
+          "question": "Which song is this?",
+          "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a4/c3/2e/a4c32e6e-072e-5e77-e1b6-c9ee02b6049d/mzaf_12573414546518601945.plus.aac.p.m4a",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music/3c/91/b8/mzi.accmbshr.jpg/300x300bb.jpg",
+          "link": "https://music.apple.com/gb/album/mr-blue-sky/309850101?i=309850136&uo=4",
+          "year": 1978,
+          "fact": "",
+          "options": [
+            "Total Eclipse of the Heart — Bonnie Tyler",
+            "Mr. Blue Sky — Electric Light Orchestra",
+            "Don't Stop Me Now — Queen",
+            "Blue Monday — New Order"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "type": "music",
+          "question": "Which song is this?",
+          "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1d/d9/19/1dd91930-a814-74a3-618c-e2a9f3a534e9/mzaf_9012782360322821808.plus.aac.p.m4a",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/2f/ff/79/2fff79b7-0fa2-99fb-83b4-50a983107dad/mzi.wfovewrb.jpg/300x300bb.jpg",
+          "link": "https://music.apple.com/gb/album/movin-on-up/262848981?i=262849031&uo=4",
+          "year": 1991,
+          "fact": "",
+          "options": [
+            "Step On — Happy Mondays",
+            "Firestarter — The Prodigy",
+            "Movin' On Up — Primal Scream",
+            "Live Forever — Oasis"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "type": "music",
+          "question": "Which song is this?",
+          "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e7/0d/2c/e70d2c62-b10a-333e-7289-1032482a5242/mzaf_380233244515330166.plus.aac.p.m4a",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/34/2e/cb/342ecb17-ef19-816a-4ce5-e60b9ceec161/5051961073164.jpg/300x300bb.jpg",
+          "link": "https://music.apple.com/gb/album/dont-look-back-in-anger-remastered/1525933483?i=1525933492&uo=4",
+          "year": 1996,
+          "fact": "",
+          "options": [
+            "Kiss from a Rose — Seal",
+            "Animal Nitrate — Suede",
+            "Don't Look Back in Anger — Oasis",
+            "Common People — Pulp"
+          ],
+          "answerIndex": 2
+        }
+      ]
+    },
+    {
+      "id": "rare",
+      "name": "Rare Answer",
+      "questions": [
+        {
+          "type": "rare",
+          "question": "Name one of the six cities in Northern Ireland",
+          "answers": [
+            {
+              "name": "Belfast",
+              "alts": [],
+              "zone": 6,
+              "points": 10
+            },
+            {
+              "name": "Derry",
+              "alts": [
+                "Londonderry"
+              ],
+              "zone": 5,
+              "points": 25
+            },
+            {
+              "name": "Armagh",
+              "alts": [],
+              "zone": 4,
+              "points": 40
+            },
+            {
+              "name": "Newry",
+              "alts": [],
+              "zone": 3,
+              "points": 60
+            },
+            {
+              "name": "Lisburn",
+              "alts": [],
+              "zone": 3,
+              "points": 60
+            },
+            {
+              "name": "Bangor",
+              "alts": [],
+              "zone": 1,
+              "points": 100
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
