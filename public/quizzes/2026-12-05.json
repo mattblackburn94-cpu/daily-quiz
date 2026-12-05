@@ -1,0 +1,392 @@
+{
+  "date": "2026-12-05",
+  "theme": "",
+  "difficulty": {
+    "day": "Saturday",
+    "label": "Very hard"
+  },
+  "rounds": [
+    {
+      "id": "general",
+      "name": "General Knowledge",
+      "questions": [
+        {
+          "type": "text",
+          "question": "Which city hosted the 2012 Summer Olympics?",
+          "category": "Sport",
+          "fact": "",
+          "options": [
+            "London",
+            "Manchester",
+            "Glasgow",
+            "Birmingham"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "type": "text",
+          "question": "Which planet is known as the Red Planet?",
+          "category": "Science",
+          "fact": "",
+          "options": [
+            "Mercury",
+            "Jupiter",
+            "Mars",
+            "Venus"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "type": "text",
+          "question": "Which locomotive was the first to be officially recorded at 100mph, in 1934?",
+          "category": "Transport",
+          "fact": "",
+          "options": [
+            "Mallard",
+            "Evening Star",
+            "Flying Scotsman",
+            "Rocket"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "type": "text",
+          "question": "In northern dialect, what is a \"ginnel\"?",
+          "category": "Language",
+          "fact": "",
+          "options": [
+            "A small stream",
+            "A pub",
+            "A narrow alleyway",
+            "A sandwich"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "type": "text",
+          "question": "What is spotted dick?",
+          "category": "Food",
+          "fact": "",
+          "options": [
+            "A sausage",
+            "A suet pudding with dried fruit",
+            "A fried bread",
+            "A blue cheese"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "type": "text",
+          "question": "Which ship carried the Pilgrim Fathers from Plymouth in 1620?",
+          "category": "History",
+          "fact": "",
+          "options": [
+            "Bounty",
+            "Endeavour",
+            "Golden Hind",
+            "Mayflower"
+          ],
+          "answerIndex": 3
+        },
+        {
+          "type": "text",
+          "question": "Which stretch of water separates Anglesey from mainland Wales?",
+          "category": "Geography",
+          "fact": "",
+          "options": [
+            "Menai Strait",
+            "Bristol Channel",
+            "Cardigan Bay",
+            "The Solent"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "type": "text",
+          "question": "Thomas Hardy's \"Wessex\" is largely based on which county?",
+          "category": "Literature",
+          "fact": "",
+          "options": [
+            "Dorset",
+            "Devon",
+            "Wiltshire",
+            "Somerset"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "type": "text",
+          "question": "In which year was the Scottish independence referendum held?",
+          "category": "Politics",
+          "fact": "",
+          "options": [
+            "2016",
+            "2014",
+            "2011",
+            "1997"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "type": "text",
+          "question": "Which singer was born Reginald Dwight?",
+          "category": "Music",
+          "fact": "",
+          "options": [
+            "Cliff Richard",
+            "Elton John",
+            "David Bowie",
+            "Rod Stewart"
+          ],
+          "answerIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "picture",
+      "name": "Picture Round",
+      "questions": [
+        {
+          "type": "picture",
+          "question": "Name this animal",
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/European_badger_%28Meles_meles_taxus%29_Drenthe.jpg/960px-European_badger_%28Meles_meles_taxus%29_Drenthe.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "imageFallback": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/European_badger_%28Meles_meles_taxus%29_Drenthe.jpg/500px-European_badger_%28Meles_meles_taxus%29_Drenthe.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "credit": "Image: Wikipedia — European badger",
+          "creditUrl": "https://en.wikipedia.org/wiki/European_badger",
+          "fact": "The European badger, also known as the Eurasian badger, is a species of badger in the family Mustelidae native to Europe and West Asia and parts of Central Asia.",
+          "alts": [
+            "European badger"
+          ],
+          "options": [
+            "Corgi",
+            "Puffin",
+            "Otter",
+            "Badger"
+          ],
+          "answerIndex": 3
+        },
+        {
+          "type": "picture",
+          "question": "Name this cathedral or abbey",
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Durham_MMB_02_Cathedral.jpg/960px-Durham_MMB_02_Cathedral.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "imageFallback": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Durham_MMB_02_Cathedral.jpg/500px-Durham_MMB_02_Cathedral.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "credit": "Image: Wikipedia — Durham Cathedral",
+          "creditUrl": "https://en.wikipedia.org/wiki/Durham_Cathedral",
+          "fact": "Durham Cathedral, formally the Cathedral Church of Christ, Blessed Mary the Virgin and St Cuthbert of Durham, is a Church of England cathedral in the city of Durham, England.",
+          "alts": [],
+          "options": [
+            "Durham Cathedral",
+            "St Paul's Cathedral",
+            "Canterbury Cathedral",
+            "Hereford Cathedral"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "type": "picture",
+          "question": "Name this landmark",
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Brighton_royal_pavilion_Qmin.jpg/960px-Brighton_royal_pavilion_Qmin.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "imageFallback": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Brighton_royal_pavilion_Qmin.jpg/500px-Brighton_royal_pavilion_Qmin.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "credit": "Image: Wikipedia — Royal Pavilion",
+          "creditUrl": "https://en.wikipedia.org/wiki/Royal_Pavilion",
+          "fact": "The Royal Pavilion and its surrounding gardens form a Grade I listed former royal residence in Brighton, England.",
+          "alts": [
+            "Royal Pavilion"
+          ],
+          "options": [
+            "The Shard",
+            "Glenfinnan Viaduct",
+            "Millennium Bridge",
+            "Royal Pavilion, Brighton"
+          ],
+          "answerIndex": 3
+        },
+        {
+          "type": "picture",
+          "question": "Name this dish",
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Cullen_Skink.JPG/960px-Cullen_Skink.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "imageFallback": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Cullen_Skink.JPG/500px-Cullen_Skink.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "credit": "Image: Wikipedia — Cullen skink",
+          "creditUrl": "https://en.wikipedia.org/wiki/Cullen_skink",
+          "fact": "Cullen skink is a thick Scottish soup typically made of at least smoked haddock, potatoes, and onions.",
+          "alts": [],
+          "options": [
+            "Scotch egg",
+            "Welsh rarebit",
+            "Cullen skink",
+            "Jellied eels"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "type": "picture",
+          "question": "Name this British icon",
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/RM8_AEC_Routemaster.jpg/500px-RM8_AEC_Routemaster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "imageFallback": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/RM8_AEC_Routemaster.jpg/330px-RM8_AEC_Routemaster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "credit": "Image: Wikipedia — AEC Routemaster",
+          "creditUrl": "https://en.wikipedia.org/wiki/AEC_Routemaster",
+          "fact": "The AEC Routemaster is a front-engined double-decker bus that was designed by London Transport and built by the Associated Equipment Company (AEC) and Park Royal Vehicles.",
+          "alts": [
+            "AEC Routemaster"
+          ],
+          "options": [
+            "Bagpipes",
+            "Imperial State Crown",
+            "Routemaster bus",
+            "Mallard"
+          ],
+          "answerIndex": 2
+        }
+      ]
+    },
+    {
+      "id": "music",
+      "name": "Guess the Song",
+      "questions": [
+        {
+          "type": "music",
+          "question": "Which song is this?",
+          "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7e/ab/a0/7eaba0bb-1c08-abcd-e685-571f20639e08/mzaf_11839448058287270683.plus.aac.p.m4a",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/f6/86/f7/f686f726-a8d6-ed60-b012-02684566e901/dj.vifysolm.jpg/300x300bb.jpg",
+          "link": "https://music.apple.com/gb/album/feel-so-close-radio-edit/563923351?i=563923509&uo=4",
+          "year": 2011,
+          "fact": "",
+          "options": [
+            "Story of My Life — One Direction",
+            "Feel So Close — Calvin Harris",
+            "Valerie — Mark Ronson",
+            "Little Lion Man — Mumford & Sons"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "type": "music",
+          "question": "Which song is this?",
+          "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/62/c3/5a/62c35a5d-ab7a-af18-f875-c6c3a91db12b/mzaf_9368140328119557579.plus.aac.p.m4a",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/0b/cd/18/0bcd18c7-92db-f282-53bf-61e1c8131108/196589358943.jpg/300x300bb.jpg",
+          "link": "https://music.apple.com/gb/album/karma-chameleon-remastered-2002/1650521513?i=1650521694&uo=4",
+          "year": 1983,
+          "fact": "",
+          "options": [
+            "Cars — Gary Numan",
+            "Karma Chameleon — Culture Club",
+            "London Calling — The Clash",
+            "Mr. Blue Sky — Electric Light Orchestra"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "type": "music",
+          "question": "Which song is this?",
+          "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/cb/e4/b9/cbe4b96c-42aa-8cd5-9ce2-8e9143dfd231/mzaf_3647393895763078467.plus.aac.p.m4a",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/79/d0/42/79d04253-47ff-f88e-4990-85a583c70080/825646347636.jpg/300x300bb.jpg",
+          "link": "https://music.apple.com/gb/album/rather-be-feat-jess-glynne/742117623?i=742117652&uo=4",
+          "year": 2014,
+          "fact": "",
+          "options": [
+            "Pass Out — Tinie Tempah",
+            "Rather Be — Clean Bandit",
+            "Shotgun — George Ezra",
+            "Feel So Close — Calvin Harris"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "type": "music",
+          "question": "Which song is this?",
+          "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/47/2b/0f/472b0f03-b62e-eff2-52d7-131acb555cb7/mzaf_1416666723217258953.plus.aac.p.m4a",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/2c/51/eb/2c51eb0d-b8b5-c1d8-fa2a-6270136dd4d0/mzi.dmqyurbz.jpg/300x300bb.jpg",
+          "link": "https://music.apple.com/gb/album/a-design-for-life/211440430?i=211440492&uo=4",
+          "year": 1996,
+          "fact": "",
+          "options": [
+            "A Design for Life — Manic Street Preachers",
+            "The Day We Caught the Train — Ocean Colour Scene",
+            "Bitter Sweet Symphony — The Verve",
+            "Spice Up Your Life — Spice Girls"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "type": "music",
+          "question": "Which song is this?",
+          "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c3/81/13/c38113ba-0d56-ebf1-6d2a-d1c00b2974c1/mzaf_8984010216670998432.plus.aac.p.m4a",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/76/1a/e8/761ae875-6ea7-1465-a08d-220f40a10748/886446208510.jpg/300x300bb.jpg",
+          "link": "https://music.apple.com/gb/album/human/1173599790?i=1173600551&uo=4",
+          "year": 2016,
+          "fact": "",
+          "options": [
+            "Summer — Calvin Harris",
+            "Shut Up — Stormzy",
+            "Human — Rag'n'Bone Man",
+            "Little Bit of Love — Tom Grennan"
+          ],
+          "answerIndex": 2
+        }
+      ]
+    },
+    {
+      "id": "rare",
+      "name": "Rare Answer",
+      "questions": [
+        {
+          "type": "rare",
+          "question": "Name a member of the Beatles (any line-up)",
+          "answers": [
+            {
+              "name": "John Lennon",
+              "alts": [
+                "Lennon",
+                "John"
+              ],
+              "zone": 6,
+              "points": 10
+            },
+            {
+              "name": "Paul McCartney",
+              "alts": [
+                "McCartney",
+                "Paul"
+              ],
+              "zone": 6,
+              "points": 10
+            },
+            {
+              "name": "Ringo Starr",
+              "alts": [
+                "Ringo",
+                "Starr"
+              ],
+              "zone": 5,
+              "points": 25
+            },
+            {
+              "name": "George Harrison",
+              "alts": [
+                "Harrison",
+                "George"
+              ],
+              "zone": 4,
+              "points": 40
+            },
+            {
+              "name": "Pete Best",
+              "alts": [],
+              "zone": 1,
+              "points": 100
+            },
+            {
+              "name": "Stuart Sutcliffe",
+              "alts": [
+                "Stu Sutcliffe",
+                "Sutcliffe"
+              ],
+              "zone": 1,
+              "points": 100
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

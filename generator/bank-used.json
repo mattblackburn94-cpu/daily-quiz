@@ -92,9 +92,32 @@
     "music:Electric Light Orchestra|Mr. Blue Sky": "2026-12-04",
     "music:Primal Scream|Movin' On Up": "2026-12-04",
     "music:Oasis|Don't Look Back in Anger": "2026-12-04",
-    "rare:Name one of the six cities in Northern Ireland": "2026-12-04"
+    "rare:Name one of the six cities in Northern Ireland": "2026-12-04",
+    "gk:Which city hosted the 2012 Summer Olympics?": "2026-12-05",
+    "gk:Which planet is known as the Red Planet?": "2026-12-05",
+    "gk:Which locomotive was the first to be officially recorded at 100mph, in 1934?": "2026-12-05",
+    "gk:In northern dialect, what is a \"ginnel\"?": "2026-12-05",
+    "gk:What is spotted dick?": "2026-12-05",
+    "gk:Which ship carried the Pilgrim Fathers from Plymouth in 1620?": "2026-12-05",
+    "gk:Which stretch of water separates Anglesey from mainland Wales?": "2026-12-05",
+    "gk:Thomas Hardy's \"Wessex\" is largely based on which county?": "2026-12-05",
+    "gk:In which year was the Scottish independence referendum held?": "2026-12-05",
+    "gk:Which singer was born Reginald Dwight?": "2026-12-05",
+    "pic:European badger": "2026-12-05",
+    "pic:Durham Cathedral": "2026-12-05",
+    "pic:Royal Pavilion": "2026-12-05",
+    "pic:Cullen skink": "2026-12-05",
+    "pic:AEC Routemaster": "2026-12-05",
+    "music:Calvin Harris|Feel So Close": "2026-12-05",
+    "music:Culture Club|Karma Chameleon": "2026-12-05",
+    "music:Clean Bandit|Rather Be": "2026-12-05",
+    "music:Manic Street Preachers|A Design for Life": "2026-12-05",
+    "music:Rag'n'Bone Man|Human": "2026-12-05",
+    "rare:Name a member of the Beatles (any line-up)": "2026-12-05"
   },
   "broken": [
-    "music:Muse|Starlight"
+    "music:Muse|Starlight",
+    "music:S Club 7|Reach",
+    "music:Mumford & Sons|Little Lion Man"
   ]
 }
