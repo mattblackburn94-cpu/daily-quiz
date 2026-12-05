@@ -19,6 +19,17 @@ Also included, all saved on the player's device:
 - **Countdown** to the next quiz at midnight UK time.
 - **Share:** score, streak, emoji grid and a link.
 
+## Career Line (football)
+
+A second daily game at `football.html`, linked from the top of the quiz: guess the footballer from their club career.
+
+- The career is drawn as a Tube line, with each club as a stop. Loans are shown as small stops.
+- Only the first quarter of the line is showing at the start. Each wrong guess (or skip) opens more, so the whole career is showing by the 4th guess. After 4 wrong guesses the position and nationality appear, and after 5 the year of birth and initials.
+- Six guesses in all. Typed answers use the same forgiving matching as the quiz, so surnames and small spelling slips count.
+- Streaks, a guess distribution, a countdown and a shareable result (e.g. `🟥🟥⚽⬜⬜⬜`) are saved on the player's device.
+- Players are in `public/football/players.txt` (the format is explained at the top of the file). The game uses one line per day, in order, starting on 5 December 2026, and goes back to the top when it runs out. Add new players at the bottom so earlier days don't change. Check careers before adding them, since every club and year is shown to players.
+- To test: `football.html?date=2026-12-20` plays another day, and `?reset` restarts the day.
+
 ## How it works
 
 ```

@@ -29,5 +29,10 @@ await stamp("app.js", [
   ['from "./account.js"', `from "./account.js?v=${version}"`],
   ['from "./match.js"', `from "./match.js?v=${version}"`],
 ]);
+await stamp("football.html", [
+  ['href="style.css"', `href="style.css?v=${version}"`],
+  ['src="football.js"', `src="football.js?v=${version}"`],
+]);
+await stamp("football.js", [['from "./match.js"', `from "./match.js?v=${version}"`]]);
 await stamp("account.js", [['from "./config.js"', `from "./config.js?v=${version}"`]]);
 console.log(`Built _site (version ${version})`);

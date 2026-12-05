@@ -1,0 +1,69 @@
+# Career Line: one footballer a day, guessed from the clubs they played for.
+# The game works through this list in order, one line per day from 5 December 2026,
+# and starts again from the top when it runs out. Add new players at the bottom
+# so earlier days don't change.
+#
+# Format (fields separated by |):
+#   name | other accepted answers, comma-separated | nationality | position | year born | clubs
+# Clubs are separated by ; and each is "years Club", with "(loan)" after loans:
+#   1995–2001 West Ham United; 1995–1996 Swansea City (loan); 2001–2014 Chelsea
+# Years can be one year ("2012 Juventus") or a range ("2001–2014 Chelsea").
+# Senior club careers only (no youth teams).
+Frank Lampard|Lampard, Lamps|English|Midfielder|1978|1995–2001 West Ham United; 1995–1996 Swansea City (loan); 2001–2014 Chelsea; 2014–2015 Manchester City; 2015–2016 New York City FC
+Nicolas Anelka||French|Forward|1979|1996–1997 Paris Saint-Germain; 1997–1999 Arsenal; 1999–2000 Real Madrid; 2000–2002 Paris Saint-Germain; 2001–2002 Liverpool (loan); 2002–2005 Manchester City; 2005–2006 Fenerbahçe; 2006–2008 Bolton Wanderers; 2008–2012 Chelsea; 2012 Shanghai Shenhua; 2013 Juventus (loan); 2013–2014 West Bromwich Albion; 2014–2015 Mumbai City
+Peter Crouch||English|Forward|1981|1998–2000 Tottenham Hotspur; 2000–2001 Queens Park Rangers; 2001–2002 Portsmouth; 2002–2004 Aston Villa; 2003 Norwich City (loan); 2004–2005 Southampton; 2005–2008 Liverpool; 2008–2009 Portsmouth; 2009–2011 Tottenham Hotspur; 2011–2019 Stoke City; 2019 Burnley
+Edwin van der Sar|Van der Sar|Dutch|Goalkeeper|1970|1990–1999 Ajax; 1999–2001 Juventus; 2001–2005 Fulham; 2005–2011 Manchester United
+Craig Bellamy||Welsh|Forward|1979|1996–2000 Norwich City; 2000–2001 Coventry City; 2001–2005 Newcastle United; 2005 Celtic (loan); 2005–2006 Blackburn Rovers; 2006–2007 Liverpool; 2007–2009 West Ham United; 2009–2011 Manchester City; 2010–2011 Cardiff City (loan); 2011–2012 Liverpool; 2012–2014 Cardiff City
+Yaya Touré|Yaya|Ivorian|Midfielder|1983|2001–2003 Beveren; 2003–2005 Metalurh Donetsk; 2005–2006 Olympiacos; 2006–2007 Monaco; 2007–2010 Barcelona; 2010–2018 Manchester City; 2018 Olympiacos; 2019–2020 Qingdao Huanghai
+Jermain Defoe||English|Forward|1982|1999–2004 West Ham United; 2000–2001 AFC Bournemouth (loan); 2004–2008 Tottenham Hotspur; 2008–2009 Portsmouth; 2009–2014 Tottenham Hotspur; 2014–2015 Toronto FC; 2015–2017 Sunderland; 2017–2020 AFC Bournemouth; 2019–2022 Rangers; 2022 Sunderland
+Gianfranco Zola||Italian|Forward|1966|1984–1986 Nuorese; 1986–1989 Torres; 1989–1993 Napoli; 1993–1996 Parma; 1996–2003 Chelsea; 2003–2005 Cagliari
+Gareth Barry||English|Midfielder|1981|1998–2009 Aston Villa; 2009–2014 Manchester City; 2013–2017 Everton; 2017–2020 West Bromwich Albion
+Zlatan Ibrahimović|Zlatan|Swedish|Forward|1981|1999–2001 Malmö FF; 2001–2004 Ajax; 2004–2006 Juventus; 2006–2009 Inter Milan; 2009–2011 Barcelona; 2010–2012 AC Milan; 2012–2016 Paris Saint-Germain; 2016–2018 Manchester United; 2018–2019 LA Galaxy; 2020–2023 AC Milan
+David James||English|Goalkeeper|1970|1988–1992 Watford; 1992–1999 Liverpool; 1999–2001 Aston Villa; 2001–2004 West Ham United; 2004–2006 Manchester City; 2006–2010 Portsmouth; 2010–2012 Bristol City; 2012–2013 AFC Bournemouth; 2013 ÍBV; 2014 Kerala Blasters
+Robbie Keane||Irish|Forward|1980|1997–1999 Wolverhampton Wanderers; 1999–2000 Coventry City; 2000–2001 Inter Milan; 2001–2002 Leeds United; 2002–2008 Tottenham Hotspur; 2008–2009 Liverpool; 2009–2011 Tottenham Hotspur; 2010 Celtic (loan); 2011 West Ham United (loan); 2011–2016 LA Galaxy; 2012 Aston Villa (loan); 2017–2018 ATK
+Claude Makélélé||French|Midfielder|1973|1991–1997 Nantes; 1997–1998 Marseille; 1998–2000 Celta Vigo; 2000–2003 Real Madrid; 2003–2008 Chelsea; 2008–2011 Paris Saint-Germain
+Emile Heskey||English|Forward|1978|1995–2000 Leicester City; 2000–2004 Liverpool; 2004–2006 Birmingham City; 2006–2009 Wigan Athletic; 2009–2012 Aston Villa; 2012–2014 Newcastle Jets; 2014–2016 Bolton Wanderers
+Dimitar Berbatov||Bulgarian|Forward|1981|1998–2001 CSKA Sofia; 2001–2006 Bayer Leverkusen; 2006–2008 Tottenham Hotspur; 2008–2012 Manchester United; 2012–2014 Fulham; 2014–2015 Monaco; 2015–2016 PAOK; 2017–2018 Kerala Blasters
+Scott Parker||English|Midfielder|1980|1997–2004 Charlton Athletic; 2000 Norwich City (loan); 2004–2005 Chelsea; 2005–2007 Newcastle United; 2007–2011 West Ham United; 2011–2013 Tottenham Hotspur; 2013–2017 Fulham
+Mark Viduka||Australian|Forward|1975|1993–1995 Melbourne Knights; 1995–1998 Croatia Zagreb; 1998–2000 Celtic; 2000–2004 Leeds United; 2004–2007 Middlesbrough; 2007–2009 Newcastle United
+Andy Cole|Andrew Cole|English|Forward|1971|1989–1992 Arsenal; 1991 Fulham (loan); 1992–1993 Bristol City; 1993–1995 Newcastle United; 1995–2001 Manchester United; 2001–2004 Blackburn Rovers; 2004–2005 Fulham; 2005–2006 Manchester City; 2006–2007 Portsmouth; 2007 Birmingham City (loan); 2007–2008 Sunderland; 2008 Burnley (loan); 2008 Nottingham Forest
+Mesut Özil|Ozil|German|Midfielder|1988|2006–2008 Schalke 04; 2008–2010 Werder Bremen; 2010–2013 Real Madrid; 2013–2021 Arsenal; 2021–2022 Fenerbahçe; 2022–2023 İstanbul Başakşehir
+Joe Cole||English|Midfielder|1981|1998–2003 West Ham United; 2003–2010 Chelsea; 2010–2013 Liverpool; 2011–2012 Lille (loan); 2013–2014 West Ham United; 2014–2015 Aston Villa; 2015–2016 Coventry City; 2016–2018 Tampa Bay Rowdies
+Jay-Jay Okocha|Okocha, Augustine Okocha|Nigerian|Midfielder|1973|1990–1992 Borussia Neunkirchen; 1992–1996 Eintracht Frankfurt; 1996–1998 Fenerbahçe; 1998–2002 Paris Saint-Germain; 2002–2006 Bolton Wanderers; 2006–2007 Qatar SC; 2007–2008 Hull City
+Kevin Phillips||English|Forward|1973|1994–1997 Watford; 1997–2003 Sunderland; 2003–2005 Southampton; 2005–2006 Aston Villa; 2006–2008 West Bromwich Albion; 2008–2011 Birmingham City; 2011–2013 Blackpool; 2013–2014 Crystal Palace; 2014 Leicester City
+Fernando Torres||Spanish|Forward|1984|2001–2007 Atlético Madrid; 2007–2011 Liverpool; 2011–2015 Chelsea; 2014–2015 AC Milan (loan); 2015–2018 Atlético Madrid; 2018–2019 Sagan Tosu
+Gary Cahill||English|Defender|1985|2004–2008 Aston Villa; 2004–2005 Burnley (loan); 2007 Sheffield United (loan); 2008–2012 Bolton Wanderers; 2012–2019 Chelsea; 2019–2021 Crystal Palace; 2021–2022 AFC Bournemouth
+Paolo Di Canio|Di Canio|Italian|Forward|1968|1985–1990 Lazio; 1986–1987 Ternana (loan); 1990–1993 Juventus; 1993–1994 Napoli (loan); 1994–1996 AC Milan; 1996–1997 Celtic; 1997–1999 Sheffield Wednesday; 1999–2003 West Ham United; 2003–2004 Charlton Athletic; 2004–2006 Lazio; 2006–2008 Cisco Roma
+Tim Cahill||Australian|Midfielder|1979|1997–2004 Millwall; 2004–2012 Everton; 2012–2015 New York Red Bulls; 2015 Shanghai Shenhua; 2016 Hangzhou Greentown; 2016–2017 Melbourne City; 2018 Millwall; 2018–2019 Jamshedpur
+Michael Owen||English|Forward|1979|1996–2004 Liverpool; 2004–2005 Real Madrid; 2005–2009 Newcastle United; 2009–2012 Manchester United; 2012–2013 Stoke City
+Carlos Tevez|Tevez|Argentine|Forward|1984|2001–2004 Boca Juniors; 2005–2006 Corinthians; 2006–2007 West Ham United; 2007–2009 Manchester United; 2009–2013 Manchester City; 2013–2015 Juventus; 2015–2016 Boca Juniors; 2017–2018 Shanghai Shenhua; 2018–2021 Boca Juniors
+Shay Given||Irish|Goalkeeper|1976|1994–1997 Blackburn Rovers; 1995 Swindon Town (loan); 1995–1996 Sunderland (loan); 1997–2009 Newcastle United; 2009–2011 Manchester City; 2011–2015 Aston Villa; 2014 Middlesbrough (loan); 2015–2017 Stoke City
+Nwankwo Kanu|Kanu|Nigerian|Forward|1976|1992–1993 Iwuanyanwu Nationale; 1993–1996 Ajax; 1996–1999 Inter Milan; 1999–2004 Arsenal; 2004–2006 West Bromwich Albion; 2006–2012 Portsmouth
+Shaun Wright-Phillips|Wright-Phillips, SWP|English|Winger|1981|1999–2005 Manchester City; 2005–2008 Chelsea; 2008–2011 Manchester City; 2011–2015 Queens Park Rangers; 2015–2016 New York Red Bulls; 2017 Phoenix Rising
+Patrick Vieira||French|Midfielder|1976|1993–1995 Cannes; 1995–1996 AC Milan; 1996–2005 Arsenal; 2005–2006 Juventus; 2006–2010 Inter Milan; 2010–2011 Manchester City
+Darren Bent||English|Forward|1984|2001–2005 Ipswich Town; 2005–2007 Charlton Athletic; 2007–2009 Tottenham Hotspur; 2009–2011 Sunderland; 2011–2015 Aston Villa; 2013–2014 Fulham (loan); 2015 Brighton & Hove Albion (loan); 2015–2018 Derby County; 2018 Burton Albion (loan)
+Ruud van Nistelrooy|Van Nistelrooy, Ruud|Dutch|Forward|1976|1993–1997 Den Bosch; 1997–1998 Heerenveen; 1998–2001 PSV Eindhoven; 2001–2006 Manchester United; 2006–2010 Real Madrid; 2010–2011 Hamburger SV; 2011–2012 Málaga
+Ashley Cole||English|Defender|1980|1999–2006 Arsenal; 2000 Crystal Palace (loan); 2006–2014 Chelsea; 2014–2016 Roma; 2016–2018 LA Galaxy; 2019 Derby County
+Teddy Sheringham|Edward Sheringham|English|Forward|1966|1983–1991 Millwall; 1985 Aldershot (loan); 1991–1992 Nottingham Forest; 1992–1997 Tottenham Hotspur; 1997–2001 Manchester United; 2001–2003 Tottenham Hotspur; 2003–2004 Portsmouth; 2004–2007 West Ham United; 2007–2008 Colchester United
+Mikel Arteta|Arteta|Spanish|Midfielder|1982|1999–2002 Barcelona B; 2001–2002 Paris Saint-Germain (loan); 2002–2004 Rangers; 2004–2005 Real Sociedad; 2005–2011 Everton; 2011–2016 Arsenal
+Danny Murphy||English|Midfielder|1977|1993–1997 Crewe Alexandra; 1997–2004 Liverpool; 1999 Crewe Alexandra (loan); 2004–2006 Charlton Athletic; 2006–2007 Tottenham Hotspur; 2007–2012 Fulham; 2012–2013 Blackburn Rovers
+Didier Drogba||Ivorian|Forward|1978|1998–2002 Le Mans; 2002–2003 Guingamp; 2003–2004 Marseille; 2004–2012 Chelsea; 2012 Shanghai Shenhua; 2013–2014 Galatasaray; 2014–2015 Chelsea; 2015–2016 Montreal Impact; 2017–2018 Phoenix Rising
+Wayne Bridge||English|Defender|1980|1998–2003 Southampton; 2003–2009 Chelsea; 2006 Fulham (loan); 2009–2012 Manchester City; 2011 West Ham United (loan); 2011–2012 Sunderland (loan); 2012–2013 Brighton & Hove Albion (loan); 2013–2014 Reading
+Cesc Fàbregas|Fabregas, Cesc|Spanish|Midfielder|1987|2003–2011 Arsenal; 2011–2014 Barcelona; 2014–2019 Chelsea; 2019–2022 Monaco; 2022–2023 Como
+Louis Saha||French|Forward|1978|1997–2000 Metz; 1999 Newcastle United (loan); 2000–2004 Fulham; 2004–2008 Manchester United; 2008–2012 Everton; 2012 Tottenham Hotspur; 2012 Sunderland; 2012–2013 Lazio
+Andriy Shevchenko|Shevchenko, Sheva|Ukrainian|Forward|1976|1994–1999 Dynamo Kyiv; 1999–2006 AC Milan; 2006–2009 Chelsea; 2008–2009 AC Milan (loan); 2009–2012 Dynamo Kyiv
+Glen Johnson||English|Defender|1984|2002–2003 West Ham United; 2002 Millwall (loan); 2003–2007 Chelsea; 2006–2009 Portsmouth; 2009–2015 Liverpool; 2015–2018 Stoke City
+Robbie Fowler||English|Forward|1975|1993–2001 Liverpool; 2001–2003 Leeds United; 2003–2006 Manchester City; 2006–2007 Liverpool; 2007–2008 Cardiff City; 2008 Blackburn Rovers; 2009–2010 North Queensland Fury; 2010–2011 Perth Glory; 2011–2012 Muangthong United
+Javier Mascherano|Mascherano|Argentine|Midfielder|1984|2003–2005 River Plate; 2005–2007 Corinthians; 2006–2007 West Ham United; 2007–2010 Liverpool; 2010–2018 Barcelona; 2018–2019 Hebei China Fortune; 2019–2020 Estudiantes
+Brad Friedel||American|Goalkeeper|1971|1995–1996 Galatasaray; 1996–1997 Columbus Crew; 1997–2000 Liverpool; 2000–2008 Blackburn Rovers; 2008–2011 Aston Villa; 2011–2015 Tottenham Hotspur
+Thierry Henry||French|Forward|1977|1994–1999 Monaco; 1999 Juventus; 1999–2007 Arsenal; 2007–2010 Barcelona; 2010–2014 New York Red Bulls; 2012 Arsenal (loan)
+Jermaine Jenas||English|Midfielder|1983|2000–2002 Nottingham Forest; 2002–2005 Newcastle United; 2005–2013 Tottenham Hotspur; 2011 Aston Villa (loan); 2012 Nottingham Forest (loan); 2013–2014 Queens Park Rangers
+Xabi Alonso||Spanish|Midfielder|1981|1999–2004 Real Sociedad; 2000–2001 Eibar (loan); 2004–2009 Liverpool; 2009–2014 Real Madrid; 2014–2017 Bayern Munich
+Joey Barton||English|Midfielder|1982|2002–2007 Manchester City; 2007–2011 Newcastle United; 2011–2015 Queens Park Rangers; 2012–2013 Marseille (loan); 2015–2016 Burnley; 2016 Rangers; 2017 Burnley
+Robin van Persie|Van Persie, RVP|Dutch|Forward|1983|2001–2004 Feyenoord; 2004–2012 Arsenal; 2012–2015 Manchester United; 2015–2018 Fenerbahçe; 2018–2019 Feyenoord
+Sol Campbell|Sulzeer Campbell|English|Defender|1974|1992–2001 Tottenham Hotspur; 2001–2006 Arsenal; 2006–2009 Portsmouth; 2009 Notts County; 2010 Arsenal; 2010–2011 Newcastle United
+Gareth Bale||Welsh|Winger|1989|2006–2007 Southampton; 2007–2013 Tottenham Hotspur; 2013–2022 Real Madrid; 2020–2021 Tottenham Hotspur (loan); 2022 Los Angeles FC
+Kevin Davies||English|Forward|1977|1993–1997 Chesterfield; 1997–1998 Southampton; 1998–1999 Blackburn Rovers; 1999–2003 Southampton; 2003–2013 Bolton Wanderers; 2013–2014 Preston North End
+Dennis Bergkamp||Dutch|Forward|1969|1986–1993 Ajax; 1993–1995 Inter Milan; 1995–2006 Arsenal
+Clint Dempsey||American|Midfielder|1983|2004–2006 New England Revolution; 2007–2012 Fulham; 2012–2013 Tottenham Hotspur; 2013–2018 Seattle Sounders; 2013–2014 Fulham (loan)
+Wayne Rooney||English|Forward|1985|2002–2004 Everton; 2004–2017 Manchester United; 2017–2018 Everton; 2018–2019 DC United; 2020–2021 Derby County

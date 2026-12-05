@@ -222,3 +222,47 @@ div.opt { cursor: default; }
 .zone-answers { min-width: 0; }
 .zone-answers .picked { font-weight: 800; text-decoration: underline; text-decoration-thickness: 2px; }
 @media (prefers-reduced-motion: reduce) { .shake { animation: none; } }
+
+/* ---------- Career Line (football.html): a footballer's career as a Tube line ---------- */
+.career-roundel { border-color: var(--good); }
+.career-card { --line: var(--good); }
+a.chip, a.secondary { color: var(--ink); text-decoration: none; }
+.pips { display: flex; gap: 5px; }
+.pips span { width: 14px; height: 14px; border-radius: 50%; border: 3px solid var(--line-grey); }
+.pips span.wrong { border-color: var(--bad); background: var(--bad); }
+.pips span.right { border-color: var(--good); background: var(--good); }
+.career { list-style: none; margin: 0 0 16px; padding: 0 0 0 4px; position: relative; }
+.career .stop { position: relative; display: grid; grid-template-columns: 6.2em 1fr; gap: 10px; align-items: baseline; padding: 7px 0 7px 30px; }
+.career .stop::before { content: ""; position: absolute; left: 6px; top: 0; bottom: 0; width: 6px; background: var(--line); }
+.career .stop:first-child::before { top: 50%; }
+.career .stop:last-child::before { bottom: 50%; }
+.career .stop:only-child::before { display: none; }
+.career .stop::after { content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; border-radius: 50%; background: var(--card); border: 4px solid var(--line); box-sizing: border-box; }
+.career .years { font-size: .85rem; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; }
+.career .club { font-weight: 700; }
+.career .loan .club { font-weight: 600; color: var(--muted); }
+.career .loan::after { width: 12px; height: 12px; left: 3px; border-width: 3px; }
+.loan-tag { display: inline-block; font-size: .68rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 1px 6px; border-radius: 3px; background: var(--line-grey); color: var(--ink); vertical-align: middle; }
+.career .hidden::before { background: repeating-linear-gradient(to bottom, var(--line-grey) 0 6px, transparent 6px 10px); }
+.career .hidden::after { border-color: var(--line-grey); }
+.career .hidden .club, .career .hidden .years { color: var(--muted); font-weight: 600; font-style: italic; }
+.clues { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 16px; }
+.clue { border: 2px solid var(--line); border-radius: var(--radius); padding: 8px 10px; display: flex; flex-direction: column; }
+.clue span { font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.clue b { font-size: 1rem; }
+.clue.locked { border-color: var(--line-grey); border-style: dashed; }
+.clue.locked b { font-size: .85rem; color: var(--muted); font-weight: 600; }
+.guess-list { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.guess-list li { font-size: .88rem; font-weight: 650; color: var(--bad); border: 2px solid var(--bad); border-radius: 999px; padding: 2px 10px; text-decoration: line-through; }
+.guess-list li i { text-decoration: none; color: var(--muted); font-style: normal; }
+.guess-list li:has(i) { border-color: var(--line-grey); text-decoration: none; }
+.rules-note { margin: 12px 0 0; text-align: center; }
+.result-head { margin: 0 0 4px; font-size: 1.7rem; letter-spacing: -.01em; }
+.answer-name { margin: 0 0 8px; font-size: 1.35rem; font-weight: 800; color: var(--good); }
+.career-card .grid { text-align: left; margin: 0 0 14px; }
+.back-link { display: block; margin-top: 10px; }
+.career-stats { margin-top: 14px; }
+.career-stats .bar-fill { background: var(--muted); }
+.career-stats .bar-fill.mine { background: var(--good); }
+.daily-extra { margin: 0; font-size: .9rem; font-weight: 700; }
+.daily-extra a { color: var(--ink); }
